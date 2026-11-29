@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.pyo
+*.db
+*.db.tmp
+.pytest_cache/
+tests/
+data/archive/*
+data/reports/*
+web/live/*
+web/bus3d/
+server/chalo_routes.json

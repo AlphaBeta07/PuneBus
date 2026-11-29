@@ -1,0 +1,816 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MTC, measured</title>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Chennai MTC Buses">
+  <meta property="og:title" content="MTC, measured">
+  <meta property="og:description" content="Chennai's MTC buses from their own GPS: how many are on the road, how fast they move, where they bunch, when they crowd.">
+  <meta property="og:url" content="https://mtc.reclaimchennai.city/db/">
+  <meta property="og:image" content="https://mtc.reclaimchennai.city/og/db.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MTC, measured">
+  <meta name="twitter:description" content="Chennai's MTC buses from their own GPS: how many are on the road, how fast they move, where they bunch, when they crowd.">
+  <meta name="twitter:image" content="https://mtc.reclaimchennai.city/og/db.png">
+<meta name="description" content="Chennai's MTC buses from their own GPS: how many are on the road, how fast they move, where they bunch, when they crowd.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<style>
+  :root {
+    --paper: #f9f5ed; --raised: #fffdf8; --sunken: #efe9dd; --ink: #1c1c1e; --soft: #5b5a57; --faint: #96938c;
+    --hair: rgba(28, 28, 30, .12); --red: #f01b48; --amber: #e0a100; --green: #2fa35a; --blue: #2c62b8; --purple: #5a2ad0;
+    --day: #e09400; --night: #3d33a0;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --paper: #101316; --raised: #171b1f; --sunken: #0b0d10; --ink: #ecebe6; --soft: #b0afaa; --faint: #74726c; --hair: rgba(236, 235, 230, .14);
+  } }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--paper); color: var(--ink); font-family: 'Schibsted Grotesk', -apple-system, 'Segoe UI', sans-serif; }
+  body { padding: 0 16px 64px; }
+  a { color: var(--red); }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  header { padding: 34px 0 10px; display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: flex-end; justify-content: space-between; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .badge { width: 44px; height: 44px; border-radius: 13px; background: var(--red); display: grid; place-items: center; color: #fff; flex: none; }
+  h1 { margin: 0; font-size: clamp(28px, 5vw, 42px); font-weight: 800; letter-spacing: -.02em; line-height: 1; }
+  .lede { margin: 6px 0 0; color: var(--soft); font-size: 15px; max-width: 640px; line-height: 1.45; }
+  .stamp { color: var(--faint); font-size: 12.5px; text-align: right; font-variant-numeric: tabular-nums; }
+  .stamp a { font-weight: 600; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 22px 0 8px; }
+  .kpi { background: var(--raised); border: 1px solid var(--hair); border-radius: 14px; padding: 13px 14px 12px; }
+  .kpi b { display: block; font-size: 26px; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .kpi span { font-size: 12px; color: var(--soft); }
+  section { margin-top: 34px; }
+  h2 { font-size: 21px; margin: 0 0 4px; letter-spacing: -.01em; }
+  .sub { color: var(--soft); font-size: 14px; margin: 0 0 14px; max-width: 760px; line-height: 1.45; }
+  .card { background: var(--raised); border: 1px solid var(--hair); border-radius: 16px; padding: 16px; }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 12px; }
+  .cap { color: var(--faint); font-size: 11.5px; margin-top: 10px; line-height: 1.4; }
+  .legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; color: var(--soft); margin-bottom: 8px; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+  svg.chart { width: 100%; height: auto; display: block; overflow: visible; }
+  svg.chart text { fill: var(--faint); font-size: 10.5px; font-family: inherit; }
+  svg.chart .lbl { fill: var(--ink); font-weight: 700; font-size: 11px; }
+  .grid-line { stroke: var(--hair); }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--faint); font-weight: 700; padding: 6px 8px; border-bottom: 1px solid var(--hair); }
+  td { padding: 7px 8px; border-bottom: 1px solid var(--hair); vertical-align: top; }
+  td.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  th.n { text-align: right; }
+  #t-rc-year { max-width: 620px; }
+  .chart .seg { transition: opacity .15s; }
+  .chart .col:hover .seg { opacity: .85; }
+  .sw { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+  .tag { display: inline-block; background: var(--blue); color: #fff; font-weight: 700; font-size: 11px; padding: 1px 6px; border-radius: 5px; margin: 0 3px 2px 0; }
+  .scroll { overflow-x: auto; }
+  #map { height: 430px; border-radius: 14px; overflow: hidden; border: 1px solid var(--hair); }
+  .tabs { display: inline-flex; background: var(--sunken); border-radius: 10px; padding: 3px; margin-bottom: 10px; }
+  .tabs button { border: 0; background: none; padding: 6px 12px; border-radius: 8px; font: inherit; font-size: 13px; font-weight: 600; color: var(--soft); cursor: pointer; }
+  .tabs button.on { background: var(--raised); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+  .note { background: var(--sunken); border-radius: 12px; padding: 12px 14px; font-size: 13px; color: var(--soft); line-height: 1.5; }
+  .tip { position: fixed; pointer-events: none; background: var(--ink); color: var(--paper); font-size: 12px; padding: 6px 9px; border-radius: 8px; z-index: 10; display: none; font-variant-numeric: tabular-nums; }
+  .busq { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+  .busq input { font: inherit; font-size: 16px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--hair); background: var(--raised); color: var(--ink); width: 170px; }
+  .busq button { font: inherit; font-size: 14px; font-weight: 700; border: 0; border-radius: 10px; padding: 10px 16px; background: var(--red); color: #fff; cursor: pointer; }
+  .busq .hint { font-size: 12.5px; color: var(--faint); }
+  .busq .hint a { cursor: pointer; font-weight: 600; }
+  #bus-out[hidden] { display: none; }
+  .part { color: var(--faint); font-style: italic; }
+  td.src-gov { color: var(--blue); }
+  .sel { font: inherit; font-size: 14px; font-weight: 600; padding: 7px 10px; border-radius: 10px; border: 1px solid var(--hair); background: var(--raised); color: var(--ink); max-width: 100%; }
+  #t-rp tr.row { cursor: pointer; } #t-rp tr.row:hover td { background: var(--sunken); }
+  #t-rp td.sp { width: 130px; padding: 4px 8px; } .rnote { color: var(--faint); font-size: 11.5px; }
+  #t-rp tr.det svg.chart { max-width: 760px; }
+  #t-rp tr.det td { background: var(--sunken); }
+  .flag { color: var(--red); font-weight: 700; }
+  #t-gl td, #t-gl th, #t-rp-tables td { white-space: nowrap; }
+  details > summary { list-style-position: inside; }
+  td.src-der { color: var(--blue); font-style: italic; }
+  footer { margin-top: 40px; color: var(--faint); font-size: 12.5px; line-height: 1.55; }
+  @media (max-width: 560px) { body { padding: 0 12px 48px; } .kpi b { font-size: 22px; } #map { height: 340px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="brand">
+        <div class="badge"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6v6M15 6v6M2 12h19.6M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"/><circle cx="7" cy="18" r="2"/><path d="M9 18h5"/><circle cx="16" cy="18" r="2"/></svg></div>
+        <h1>MTC, measured</h1>
+      </div>
+      <p class="lede">Chennai's city buses from their own GPS: how many are on the road, how fast they move, where they bunch, and when they are likely to be crowded.</p>
+    </div>
+    <div class="stamp" id="stamp">loading…</div>
+  </header>
+
+  <div class="kpis" id="kpis"></div>
+
+  <section>
+    <h2>On the road</h2>
+    <p class="sub">Distinct buses reporting their position in each hour, stacked by MTC's own service type, averaged over the days collected. <b>On a trip</b>: buses MTC's system has on a trip in that hour. <b>No trip</b>: buses it tracks with no trip at all in the hour (drawn as ghosts on the live map). Every AC bus MTC runs is electric.</p>
+    <div class="card">
+      <div class="tabs" id="fleet-mode"><button data-m="reporting" class="on">Reporting GPS</button><button data-m="on_trip">On a trip</button><button data-m="no_trip">No trip</button></div>
+      <div class="legend" id="fleet-legend"></div>
+      <svg class="chart" id="c-fleet" role="img" aria-label="Stacked bars: buses on the road by hour and MTC service type"></svg><div class="cap" id="cap-fleet"></div>
+      <details><summary>Table view</summary><div class="scroll"><table id="t-fleet"></table></div></details></div>
+  </section>
+
+  <section>
+    <h2>Buses with no trip</h2>
+    <p class="sub" id="ghost-sub"></p>
+    <div class="grid2">
+      <div class="card scroll"><table id="t-ghost-where"></table><div class="cap" id="cap-ghost-where"></div></div>
+      <div class="card scroll"><table id="t-ghost-buses"></table><div class="cap">Hours in the days collected with GPS but no trip at all, against hours with one. Tap a bus for its history.</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>How fast buses move</h2>
+    <p class="sub">Observed speed: the road distance a bus covers along its own route between two GPS fixes, over the time between them — stops and signals included, so this is the speed a rider gets. Parked and laid-over buses are left out.</p>
+    <div class="grid2">
+      <div class="card"><div class="legend"><span><i style="background:var(--red)"></i>City median speed by hour (km/h)</span></div><svg class="chart" id="c-speed"></svg></div>
+      <div class="card"><div class="legend"><span><i style="background:var(--ink)"></i>How often each speed is seen (km/h)</span></div><svg class="chart" id="c-hist"></svg></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Where it is slowest, and where buses bunch</h2>
+    <p class="sub">Red lines: the slowest stop-to-stop stretches at the peaks (8–11 am, 5–8 pm). Circles: where buses of the same route were caught nose-to-tail.</p>
+    <div class="tabs" id="maptabs"><button data-l="both" class="on">Both</button><button data-l="slow">Slow corridors</button><button data-l="bunch">Bunching</button></div>
+    <div id="map"></div>
+  </section>
+
+  <section>
+    <h2>Slowest corridors at the peaks</h2>
+    <div class="card scroll"><table id="t-slow"></table><div class="cap">Median peak-hour bus speed on each stretch, with the number of bus passes measured and the routes that use it. Stretches next to a route's terminus are excluded, so layovers do not read as jams.</div></div>
+  </section>
+
+  <section>
+    <h2>Bus bunching</h2>
+    <p class="sub" id="bunch-sub"></p>
+    <div class="grid2">
+      <div class="card"><div class="legend"><span><i style="background:var(--red)"></i>Bunched (&lt; 250 m apart)</span><span><i style="background:var(--amber)"></i>Close (&lt; 500 m)</span></div>
+        <svg class="chart" id="c-bunch"></svg><div class="cap">Share of consecutive buses on the same working that were that close, by hour.</div></div>
+      <div class="card scroll"><table id="t-bunch-routes"></table></div>
+    </div>
+    <div class="grid2" style="margin-top:12px">
+      <div class="card scroll"><table id="t-hot"></table></div>
+      <div class="card scroll"><table id="t-recent"></table></div>
+    </div>
+    <div class="note" style="margin-top:12px" id="bunch-method"></div>
+  </section>
+
+  <section>
+    <h2>When buses are likely to be crowded</h2>
+    <p class="sub">MTC does not publish ticket counts by hour, and the Chennai One app's crowd field is empty. What is real and hourly: when the city travels — Chennai Metro's ticket entries by hour — and how many buses are on the road. Their ratio says when there are the fewest buses per traveller. An estimate, not a passenger count.</p>
+    <div class="card"><div class="legend"><span><i style="background:var(--faint)"></i>Share of the day's travel (CMRL tickets)</span><span><i style="background:var(--red)"></i>Crowding index (travel share ÷ bus share)</span></div>
+      <svg class="chart" id="c-crowd"></svg><div class="cap" id="cap-crowd"></div></div>
+  </section>
+
+  <section>
+    <h2>Today's roster</h2>
+    <p class="sub">Today's trips that already had a bus rostered to them when Chennai One was read at 05:30 — a snapshot of the duty roster, not every trip of the day.</p>
+    <div class="grid2">
+      <div class="card"><div id="roster-kpis" class="kpis" style="margin:0"></div><svg class="chart" id="c-tier" style="margin-top:14px"></svg></div>
+      <div class="card"><div class="legend"><span><i style="background:var(--ink)"></i>Buses by trips they run today</span></div><svg class="chart" id="c-tpb"></svg></div>
+    </div>
+  </section>
+
+  <section id="single-bus">
+    <h2>Single bus</h2>
+    <p class="sub">Any one bus over the days we have archived: where it ran, how far and for how long, from its own GPS fixes. These are <b>observed GPS kilometres for buses that reported</b> — not MTC's planned, scheduled or ticketed kilometres, which are not published. A bus is seen every 10–15 minutes, gaps over 40 minutes count nothing, and buses that stop reporting vanish, so a day's figure is a floor. The archive starts on the evening of 19 Oct 2026.</p>
+    <div class="grid2">
+      <div class="card"><div class="legend"><span><i style="background:var(--ink)"></i>Buses reporting GPS, by day</span></div><svg class="chart" id="c-fl-buses"></svg></div>
+      <div class="card"><div class="legend"><span><i style="background:var(--red)"></i>Observed km per bus-day (median)</span><span><i style="background:var(--amber)"></i>Share of bus-days over 200 km</span></div><svg class="chart" id="c-fl-km"></svg></div>
+    </div>
+    <div class="cap" id="cap-fl"></div>
+    <div class="card" style="margin-top:12px">
+      <form class="busq" id="busq"><input id="bus-reg" list="bus-list" placeholder="K0677" autocomplete="off" spellcheck="false" aria-label="Bus registration"><datalist id="bus-list"></datalist><button>Show bus</button><span class="hint" id="bus-hint"></span></form>
+      <div id="bus-out" hidden>
+        <div class="kpis" id="bus-kpis" style="margin-top:4px"></div>
+        <div class="legend" style="margin-top:12px"><span><i style="background:var(--red)"></i>Observed km per day</span><span>label: the route it ran most that day</span></div>
+        <svg class="chart" id="c-bus-days"></svg>
+        <div class="grid2" style="margin-top:12px">
+          <div class="scroll"><table id="t-bus-routes"></table></div>
+          <div class="scroll"><table id="t-bus-work"></table></div>
+        </div>
+        <div class="scroll" style="margin-top:12px"><table id="t-bus-log"></table></div>
+        <div class="cap" id="cap-bus"></div>
+      </div>
+    </div>
+    <div class="note" style="margin-top:12px" id="bus-method"></div>
+  </section>
+
+  <section id="official">
+    <h2>MTC's own figures</h2>
+    <p class="sub" id="off-sub">What MTC publishes on its website, read every day and kept, with earlier years from the Internet Archive's copies of the site going back to 2006.</p>
+    <div class="kpis" id="off-kpis" style="margin-top:6px"></div>
+    <div class="card">
+      <div class="busq" style="margin-bottom:6px"><select id="off-ind" aria-label="Indicator" style="font:inherit;font-size:14px;font-weight:600;padding:7px 10px;border-radius:10px;border:1px solid var(--hair);background:var(--raised);color:var(--ink)"></select><span class="hint" id="off-ind-hint"></span></div>
+      <svg class="chart" id="c-off-perf"></svg><div class="cap" id="cap-off-perf"></div>
+    </div>
+    <div class="card scroll" style="margin-top:12px"><table id="t-off-perf"></table><div class="cap">Financial years (April–March). Black: MTC's own figures, from the latest copy of its performance page that lists the year (MTC revises recent years), else its annual report. <span style="color:var(--blue)">Blue</span>: Government figures where MTC's are not online — the Tamil Nadu Transport Department's policy notes, and the Ministry of Road Transport's yearly review of state transport undertakings (2008–09 to 2013–14); † computed (yearly passengers ÷ 365). Hover a value for its source. —: not published in any source found.</div></div>
+    <div class="grid2" style="margin-top:12px">
+      <div class="card"><div class="legend"><span><i style="background:var(--ink)"></i>Fleet</span><span><i style="background:var(--red)"></i>Scheduled services</span></div><svg class="chart" id="c-off-fleet"></svg><div class="cap" id="cap-off-fleet"></div></div>
+      <div class="card"><div class="legend"><span><i style="background:var(--red)"></i>routes at 31 March (MTC's count)</span><span><i style="background:var(--faint)"></i>mtcbus.org (old site)</span><span><i style="background:var(--blue)"></i>route search</span><span><i style="background:var(--amber)"></i>timing search (mtcbus.tn.gov.in)</span></div><svg class="chart" id="c-off-routes"></svg><div class="cap" id="cap-off-routes"></div></div>
+    </div>
+    <div class="grid2" style="margin-top:12px">
+      <div class="card scroll" style="max-height:520px;overflow-y:auto"><table id="t-off-depots"></table></div>
+      <div class="card scroll" style="max-height:520px;overflow-y:auto"><table id="t-off-services"></table></div>
+    </div>
+  </section>
+
+  <section id="route-changes">
+    <h2>Route changes</h2>
+    <p class="sub" id="rc-sub">Routes MTC adds, withdraws or reroutes, from its own route list and route pages. Nothing here is inferred from GPS: a route counts as added or withdrawn only when MTC's list gains or loses it.</p>
+    <div class="card scroll" id="rc-ann-card" hidden><table id="t-rc-ann"></table><div class="cap" id="cap-rc-ann"></div></div>
+    <div class="card scroll" style="margin-top:12px"><table id="t-rc-year"></table><div class="cap">From MTC's annual reports ("Select indicators on the performance"): routes opened and withdrawn during each financial year, and the count at its end. The reports online start with 2015-16, which also gives 2014-15.</div></div>
+    <div class="card scroll" style="margin-top:12px;max-height:520px;overflow-y:auto"><table id="t-rc-live"></table></div>
+    <div class="card scroll" style="margin-top:12px;max-height:520px;overflow-y:auto"><table id="t-rc-hist"></table><div class="cap">Between successive archived copies of MTC's route search page. Gaps between copies can be months long, so a change is dated only to that window. The old site (to 2017) and the current one (from 2020) number some routes differently, so they are not compared with each other.</div></div>
+  </section>
+
+  <section id="since-1972">
+    <h2>MTC since 1972</h2>
+    <p class="sub">From the "Performance at a glance" table at the back of every MTC annual report: one row a year since Pallavan Transport Corporation began in 1972–73. Financial years (April–March); money in rupees lakh (1 lakh = ₹1,00,000; 100 lakh = ₹1 crore).</p>
+    <div class="card"><div class="legend"><span><i style="background:var(--green)"></i>Total earnings</span><span><i style="background:var(--ink)"></i>Total cost</span><span><i style="background:var(--red)"></i>Profit / loss</span></div>
+      <svg class="chart" id="c-gl-money"></svg><div class="cap" id="cap-gl-money"></div></div>
+    <div class="card" style="margin-top:12px">
+      <div class="busq" style="margin-bottom:6px"><select id="gl-ind" aria-label="Indicator" class="sel"></select><span class="hint" id="gl-hint"></span></div>
+      <svg class="chart" id="c-gl"></svg><div class="cap" id="cap-gl"></div></div>
+    <details class="card" style="margin-top:12px"><summary style="cursor:pointer;font-weight:700">The whole table, 1972–73 on</summary><div class="scroll" style="margin-top:10px;max-height:560px;overflow-y:auto"><table id="t-gl"></table></div><div class="cap" id="cap-gl-t"></div></details>
+  </section>
+
+  <section id="reports">
+    <h2>Everything in the annual reports</h2>
+    <p class="sub" id="rp-sub">Every figure in MTC's annual reports, read line by line and lined up across the years.</p>
+    <div class="card"><div class="legend" id="lg-rp-cost"></div><svg class="chart" id="c-rp-cost"></svg><div class="cap" id="cap-rp-cost"></div></div>
+    <div class="card" style="margin-top:12px">
+      <div class="busq" style="margin-bottom:8px"><input id="rp-q" placeholder="Search: accidents, diesel, pension, MACT…" autocomplete="off" style="width:min(340px,100%);text-transform:none;letter-spacing:0;font-weight:500;font-size:15px"><select id="rp-part" class="sel" aria-label="Part of the report"></select><label class="hint" style="display:inline-flex;gap:6px;align-items:center"><input type="checkbox" id="rp-full">only series with every year</label></div>
+      <div class="hint" id="rp-count" style="margin-bottom:6px"></div>
+      <div class="scroll" style="max-height:640px;overflow-y:auto"><table id="t-rp"></table></div>
+      <div class="cap">Click a row for its chart and the report page of each figure. Each report gives its year and the year before; where a later report restates a figure, the later one is shown (↻ marks series with restated years). Labels as printed; the Tamil column of the bilingual tables is left out.</div>
+    </div>
+    <details class="card" style="margin-top:12px" id="rp-tables-card"><summary style="cursor:pointer;font-weight:700">Tables with more than two columns (reserves, loan schedules, assets), by report</summary>
+      <div class="busq" style="margin:10px 0 6px"><select id="rp-rep" class="sel" aria-label="Report"></select><input id="rp-tq" placeholder="Filter rows" autocomplete="off" style="width:min(260px,100%);text-transform:none;letter-spacing:0;font-weight:500;font-size:15px"></div>
+      <div class="scroll" style="max-height:560px;overflow-y:auto"><table id="t-rp-tables"></table></div></details>
+  </section>
+
+  <section>
+    <h2>Fares</h2>
+    <p class="sub">MTC's published stage fares for one adult, in force since 29 Jan 2018 (G.O. Ms. No. 48). A stage is about 2 km. Ordinary rises ₹1 a stage to stage 11, then ₹1 every two stages.</p>
+    <div class="card"><div class="legend"><span><i style="background:var(--green)"></i>Ordinary · Pink</span><span><i style="background:var(--amber)"></i>Express · Small</span><span><i style="background:var(--purple)"></i>Deluxe · Night · E/V Deluxe · Ula Vintage</span><span><i style="background:var(--blue)"></i>E/V A/C · Ula A/C</span></div>
+      <svg class="chart" id="c-fare"></svg><div class="cap">Fare in rupees by stages travelled; MTC notes a ₹1 cess collected per passenger. Premium: ₹50, 75, 100, 125, 150 for stages 1–5. Chennai Ula day pass: ₹50 Vintage, ₹100 A/C. Source: <a href="https://mtcbus.tn.gov.in/Home/fares">MTC fare list</a> · per-stop fares of every working: <a href="https://github.com/reclaimchennai/ChennaiGTFS/tree/chennai-one-feeds/data/chennai-one/fares">ChennaiGTFS fares</a>.</div></div>
+  </section>
+
+  <footer>
+    <p><b>How this is collected.</b> A collector polls the official MTC app's live feed (Chalo) route by route at 2 requests a second — until 20 Oct 2026 it read Chennai One — and archives each bus's GPS fix; this page is rebuilt from that archive every hour. Speeds and bunching need two fixes of the same bus, a few minutes apart. Buses that do not report GPS are not counted.</p>
+    <p>Data: CUMTA / MTC via the Chennai One app; live positions via the MTC app (Chalo); fares from MTC's published fare list; CMRL Commuter Archive for travel by hour. Code and data: <a href="https://github.com/reclaimchennai/mtc-bus-map">reclaimchennai/mtc-bus-map</a> · Live map: <a href="../">mtc.reclaimchennai.city</a> · By <a href="https://reclaimchennai.city">Reclaim Chennai</a>.</p>
+  </footer>
+</div>
+<div class="tip" id="tip"></div>
+<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const fmt = n => n == null ? '—' : Math.round(n).toLocaleString('en-IN');
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const H2 = h => String(h).padStart(2, '0');
+const tip = $('tip');
+function hover(el, html) {
+  el.addEventListener('mousemove', e => { tip.innerHTML = html; tip.style.display = 'block'; tip.style.left = (e.clientX + 12) + 'px'; tip.style.top = (e.clientY - 30) + 'px'; });
+  el.addEventListener('mouseleave', () => { tip.style.display = 'none'; });
+}
+const NS = 'http://www.w3.org/2000/svg';
+function S(tag, at, txt) { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (txt != null) e.textContent = txt; return e; }
+
+/* bars by hour: series = [{vals[24], color, label}], overlaid (first is the back) */
+function hourBars(svg, series, { h = 200, unit = '', max, W = 720 } = {}) {
+  const m = { l: 34, r: 8, t: 10, b: 22 };
+  svg.setAttribute('viewBox', `0 0 ${W} ${h}`); svg.innerHTML = '';
+  const all = series.flatMap(s => s.vals.filter(v => v != null));
+  const top = max || Math.max(1, ...all) * 1.08, bw = (W - m.l - m.r) / 24;
+  const y = v => m.t + (h - m.t - m.b) * (1 - v / top);
+  for (let k = 0; k <= 4; k++) { const v = top * k / 4; svg.append(S('line', { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), class: 'grid-line' })); svg.append(S('text', { x: m.l - 6, y: y(v) + 3.5, 'text-anchor': 'end' }, unit === '%' ? Math.round(v) + '%' : Math.round(v).toLocaleString('en-IN'))); }
+  series.forEach((s, si) => s.vals.forEach((v, hr) => {
+    // slot 0: full width; slots 1 and 2: side by side within the bar
+    const sl = s.slot || 0, x = m.l + hr * bw + bw * (sl === 2 ? 0.5 : 0.12), w = bw * (sl ? 0.38 : 0.76);
+    if (v == null) { if (si === 0) svg.append(S('rect', { x, y: h - m.b - 3, width: w, height: 3, fill: css('--hair') })); return; }
+    const r = S('rect', { x, y: y(v), width: w, height: Math.max(0, h - m.b - y(v)), rx: 3, fill: s.color, opacity: s.opacity || 1 });
+    hover(r, `${H2(hr)}:00 · ${s.label}: <b>${unit === '%' ? v.toFixed(1) + '%' : fmt(v) + (unit ? ' ' + unit : '')}</b>`);
+    svg.append(r);
+  }));
+  for (let hr = 0; hr < 24; hr += 3) svg.append(S('text', { x: m.l + hr * bw + bw / 2, y: h - 6, 'text-anchor': 'middle' }, H2(hr)));
+}
+/* stacked columns by hour, as on the TGSRTC dashboard: rows[24] of per-group counts (null = hour not collected) */
+const TCOL = { ordinary: '#d9468f', lf: '#6b3fc2', deluxe: '#e8772e', express: '#d4b106', small: '#6f8a3c', ladies: '#f490b8', devl: '#2f6fd6', acev: '#e2343c', premium: '#a8823a' };
+function stacked(svg, rows, groups, { W = 720, h = 280 } = {}) {
+  W = svg.clientWidth > 0 && svg.clientWidth < 560 ? 420 : W; h = W < 560 ? 260 : h;
+  const m = { l: 40, r: 6, t: 18, b: 22 };
+  svg.setAttribute('viewBox', `0 0 ${W} ${h}`); svg.innerHTML = '';
+  const tots = rows.map(r => r ? r.reduce((a, b) => a + b, 0) : null);
+  const raw = Math.max(1, ...tots.filter(v => v != null));
+  const step = [1, 2, 5].flatMap(k => [k, k * 10, k * 100, k * 1000, k * 10000]).sort((a, b) => a - b).find(s => raw / s <= 4.5);
+  const top = Math.ceil(raw * 1.06 / step) * step;
+  const y = v => m.t + (h - m.t - m.b) * (1 - v / top), base = h - m.b;
+  const slot = (W - m.l - m.r) / 24, bw = Math.min(24, slot * 0.72);
+  for (let v = 0; v <= top; v += step) {
+    svg.append(S('line', { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), class: 'grid-line' }));
+    svg.append(S('text', { x: m.l - 6, y: y(v) + 3.5, 'text-anchor': 'end' }, v.toLocaleString('en-IN')));
+  }
+  const best = tots.indexOf(Math.max(...tots.filter(v => v != null)));
+  rows.forEach((r, hr) => {
+    const x = m.l + hr * slot + (slot - bw) / 2, g = S('g', { class: 'col' });
+    if (!r) g.append(S('rect', { x, y: base - 2, width: bw, height: 2, fill: css('--hair') }));
+    else {
+      let acc = 0; const segs = r.map((v, i) => [v, i]).filter(([v]) => v > 0);
+      segs.forEach(([v, i], k) => {
+        const y0 = y(acc), y1 = y(acc + v); acc += v;
+        const hh = Math.max(0, y0 - y1 - (k ? 1.5 : 0)); if (hh <= 0) return;
+        if (k === segs.length - 1) {          // top segment: rounded end
+          const rr = Math.min(4, hh, bw / 2), yt = y1, yb = y1 + hh;
+          g.append(S('path', { class: 'seg', fill: TCOL[groups[i][0]], d: `M${x} ${yb}V${yt + rr}Q${x} ${yt} ${x + rr} ${yt}H${x + bw - rr}Q${x + bw} ${yt} ${x + bw} ${yt + rr}V${yb}Z` }));
+        } else g.append(S('rect', { class: 'seg', x, y: y1, width: bw, height: hh, fill: TCOL[groups[i][0]] }));
+      });
+      if (hr === best) svg.append(S('text', { x: x + bw / 2, y: y(tots[hr]) - 6, 'text-anchor': 'middle', style: 'font-weight:700;fill:var(--ink)' }, fmt(tots[hr])));
+    }
+    const hit = S('rect', { x: m.l + hr * slot, y: m.t, width: slot, height: base - m.t, fill: 'transparent' });
+    g.append(hit); svg.append(g);
+    hover(hit, r ? `<b>${H2(hr)}:00–${H2((hr + 1) % 24)}:00 · ${fmt(tots[hr])} buses</b><br>` + groups.map((gr, i) => [gr, i]).filter(([, i]) => r[i]).reverse()
+      .map(([gr, i]) => `<i class="sw" style="background:${TCOL[gr[0]]}"></i>${gr[1]}: ${fmt(r[i])}`).join('<br>') : `${H2(hr)}:00 · not yet collected`);
+  });
+  svg.append(S('line', { x1: m.l, x2: W - m.r, y1: base, y2: base, stroke: css('--faint'), 'stroke-opacity': .5 }));
+  for (let hr = 0; hr < 24; hr += (W < 560 ? 3 : 2)) svg.append(S('text', { x: m.l + hr * slot + slot / 2, y: h - 6, 'text-anchor': 'middle' }, H2(hr)));
+}
+function lineByHour(svg, vals, { h = 200, color = css('--red'), unit = 'km/h', min = 0, W = 720 } = {}) {
+  const m = { l: 34, r: 8, t: 12, b: 22 };
+  svg.setAttribute('viewBox', `0 0 ${W} ${h}`); svg.innerHTML = '';
+  const ok = vals.filter(v => v != null), top = Math.max(...ok) * 1.12, bot = min;
+  const x = hr => m.l + (W - m.l - m.r) * (hr + .5) / 24, y = v => m.t + (h - m.t - m.b) * (1 - (v - bot) / (top - bot));
+  for (let k = 0; k <= 4; k++) { const v = bot + (top - bot) * k / 4; svg.append(S('line', { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), class: 'grid-line' })); svg.append(S('text', { x: m.l - 6, y: y(v) + 3.5, 'text-anchor': 'end' }, Math.round(v))); }
+  let d = '', pen = false;
+  vals.forEach((v, hr) => { if (v == null || v < 3) { pen = false; return; } d += `${pen ? 'L' : 'M'}${x(hr)} ${y(v)}`; pen = true; });
+  svg.append(S('path', { d, fill: 'none', stroke: color, 'stroke-width': 2.5, 'stroke-linejoin': 'round' }));
+  vals.forEach((v, hr) => { if (v == null || v < 3) return; const c = S('circle', { cx: x(hr), cy: y(v), r: 4, fill: color }); hover(c, `${H2(hr)}:00 · <b>${v} ${unit}</b>`); svg.append(c); });
+  for (let hr = 0; hr < 24; hr += 3) svg.append(S('text', { x: x(hr), y: h - 6, 'text-anchor': 'middle' }, H2(hr)));
+}
+function plainBars(svg, labels, vals, { h = 200, color = css('--ink'), fmtv = fmt, labelEvery = 1, W = 720 } = {}) {
+  const m = { l: 34, r: 8, t: 14, b: 22 }, n = vals.length, bw = (W - m.l - m.r) / n;
+  svg.setAttribute('viewBox', `0 0 ${W} ${h}`); svg.innerHTML = '';
+  const top = Math.max(1, ...vals) * 1.1, y = v => m.t + (h - m.t - m.b) * (1 - v / top);
+  vals.forEach((v, i) => {
+    const r = S('rect', { x: m.l + i * bw + bw * .12, y: y(v), width: bw * .76, height: h - m.b - y(v), rx: 3, fill: Array.isArray(color) ? color[i] : color });
+    hover(r, `${labels[i]} · <b>${fmtv(v)}</b>`); svg.append(r);
+    if (i % labelEvery === 0) svg.append(S('text', { x: m.l + i * bw + bw / 2, y: h - 6, 'text-anchor': 'middle' }, labels[i]));
+  });
+}
+
+fetch('data.json?t=' + Math.floor(Date.now() / 600000)).then(r => r.json()).then(D => {
+  const cov = D.coverage, B = D.bunching, SP = D.speeds;
+  const days = D.days;
+  $('stamp').innerHTML = `Updated ${D.generated.slice(0, 16).replace('T', ' ')} IST<br>${days.length} day${days.length === 1 ? '' : 's'} of GPS: ${days[0]} – ${days[days.length - 1]}<br><a href="../">Live map →</a>`;
+  const peakFleet = Math.max(...D.fleet_by_hour.map(f => f[0]));
+  const kp = [[fmt(cov.buses), 'distinct buses tracked'], [fmt(peakFleet), 'on the road in the busiest hour'], [fmt(cov.fixes), 'GPS fixes archived'],
+    [SP.median + ' km/h', 'median bus speed'], [(100 * B.total_bunched / Math.max(1, B.total_pairs)).toFixed(1) + '%', 'of moving bus pairs bunched'], [fmt(cov.routes), 'workings seen running']];
+  $('kpis').innerHTML = kp.map(([b, s]) => `<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join('');
+
+  const F = D.fleet_by_hour, G = D.types || [], FT = D.fleet_by_type;
+  if (FT) {
+    // legend in stack order, largest type first in the table
+    $('fleet-legend').innerHTML = G.map(g => `<span><i style="background:${TCOL[g[0]]}"></i>${g[1]}</span>`).join('');
+    let fmode = 'reporting';
+    const drawFleet = () => {
+      const rows = FT[fmode];
+      stacked($('c-fleet'), rows, G);
+      const gaps = rows.map((r, h) => r ? null : H2(h)).filter(Boolean);
+      $('cap-fleet').textContent = gaps.length ? `Hours not yet collected: ${gaps.join(', ')}. The archive grows every day and this fills in.` : '';
+      $('t-fleet').innerHTML = `<tr><th>Hour</th>${G.map(g => `<th class="n">${g[1]}</th>`).join('')}<th class="n">All</th></tr>`
+        + rows.map((r, h) => r ? `<tr><td>${H2(h)}:00</td>${r.map(v => `<td class="n">${fmt(v)}</td>`).join('')}<td class="n"><b>${fmt(r.reduce((a, b) => a + b, 0))}</b></td></tr>` : '').join('');
+    };
+    drawFleet();
+    addEventListener('resize', () => { clearTimeout(drawFleet.t); drawFleet.t = setTimeout(drawFleet, 150); });
+    document.querySelectorAll('#fleet-mode button').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('#fleet-mode button').forEach(x => x.classList.toggle('on', x === b)); fmode = b.dataset.m; drawFleet();
+    }));
+  }
+  const GH = D.ghost;
+  if (GH) {
+    const tname = Object.fromEntries(G);
+    $('ghost-sub').innerHTML = `MTC's tracking reports some buses with a position but no trip: its own Track a Bus shows them going from "N/A" to "N/A". `
+      + `Over the days collected <b>${fmt(GH.buses_ever)}</b> buses spent at least one hour like this, and <b>${(100 * GH.share_of_fixes).toFixed(1)}%</b> of all GPS fixes had no trip. `
+      + `In the last ${GH.rule.now_min} minutes of the archive, <b>${fmt(GH.now)}</b> buses had no trip, ${fmt(GH.now_at_terminus)} of them standing at a terminus.`;
+    $('t-ghost-where').innerHTML = '<tr><th>Where buses with no trip stand now</th><th class="n">Buses</th></tr>'
+      + (GH.now_places.length ? GH.now_places.map(p => `<tr><td>${esc(p[0])}</td><td class="n"><b>${fmt(p[1])}</b></td></tr>`).join('') : '<tr><td colspan="2">None at a terminus right now.</td></tr>')
+      + (GH.now - GH.now_at_terminus > 0 ? `<tr><td><i>Away from any terminus</i></td><td class="n"><b>${fmt(GH.now - GH.now_at_terminus)}</b></td></tr>` : '');
+    $('cap-ghost-where').textContent = `A bus counts as at a terminus within ${GH.rule.terminus_m} m of the first or last stop of any route.`;
+    $('t-ghost-buses').innerHTML = '<tr><th>Bus</th><th>Type</th><th class="n">Hours, no trip</th><th class="n">On a trip</th></tr>'
+      + GH.most_hours.map(b => `<tr><td><a href="#bus=${esc(b[0])}" data-bus="${esc(b[0])}"><b>${esc(b[0])}</b></a></td><td><i class="sw" style="background:${TCOL[b[1]]}"></i>${esc(tname[b[1]] || b[1])}</td><td class="n"><b>${fmt(b[2])}</b></td><td class="n">${fmt(b[3])}</td></tr>`).join('');
+    $('t-ghost-buses').addEventListener('click', e => { const a = e.target.closest('a[data-bus]'); if (!a) return; e.preventDefault(); showBus(a.dataset.bus); $('busq').scrollIntoView({ behavior: 'smooth' }); });
+  }
+
+  lineByHour($('c-speed'), SP.city_by_hour, { W: 420, h: 230 });
+  plainBars($('c-hist'), SP.hist_4kmh.map((_, i) => `${i * 4}`), SP.hist_4kmh, { labelEvery: 2, fmtv: v => fmt(v) + ' passes', W: 420, h: 230 });
+
+  $('t-slow').innerHTML = '<tr><th>Stretch</th><th>Routes</th><th class="n">Peak km/h</th><th class="n">All-day</th><th class="n">Passes</th></tr>'
+    + SP.slowest_peak.slice(0, 20).map(s => `<tr><td>${s[3]} → ${s[4]}</td><td>${s[9].map(r => `<span class="tag">${r}</span>`).join('')}</td><td class="n"><b>${s[0]}</b></td><td class="n">${s[2]}</td><td class="n">${s[1]}</td></tr>`).join('');
+
+  const rate = B.by_hour.map(x => x[0] >= 30 ? 100 * x[1] / x[0] : null), near = B.by_hour.map(x => x[0] >= 30 ? 100 * x[2] / x[0] : null);
+  hourBars($('c-bunch'), [{ vals: near, color: css('--amber'), label: 'Close', opacity: .55 }, { vals: rate, color: css('--red'), label: 'Bunched' }], { unit: '%', W: 420, h: 240 });
+  $('bunch-sub').innerHTML = `When two buses of the same route arrive together, riders wait twice as long for the next one. Of <b>${fmt(B.total_pairs)}</b> pairs of consecutive moving buses on the same working, <b>${fmt(B.total_bunched)}</b> (${(100 * B.total_bunched / Math.max(1, B.total_pairs)).toFixed(1)}%) were less than ${B.rule.bunch_m} m apart.`;
+  $('t-bunch-routes').innerHTML = '<tr><th>Route</th><th>Working</th><th class="n">Bunched</th><th class="n">Pairs</th></tr>'
+    + B.top_routes.slice(0, 12).map(r => `<tr><td><span class="tag">${r[0]}</span></td><td>${r[2]}</td><td class="n"><b>${r[5]}%</b></td><td class="n">${r[3]}</td></tr>`).join('');
+  $('t-hot').innerHTML = '<tr><th>Where buses bunch</th><th>Routes</th><th class="n">Cases</th></tr>'
+    + B.hotspots.slice(0, 12).map(h => `<tr><td>${h[0]}</td><td>${h[4].map(r => `<span class="tag">${r}</span>`).join('')}</td><td class="n"><b>${h[1]}</b></td></tr>`).join('');
+  $('t-recent').innerHTML = '<tr><th>Latest cases</th><th>Route</th><th>Buses</th><th class="n">Gap</th></tr>'
+    + B.recent.slice(0, 12).map(c => `<tr><td>${c[0]}<br><span style="color:var(--soft)">${c[3]}</span></td><td><span class="tag">${c[1]}</span></td><td>${c[4]}<br>${c[5]}</td><td class="n">${c[6]} m</td></tr>`).join('');
+  $('bunch-method').innerHTML = `<b>How bunching is counted.</b> Each poll returns all the buses of one working at once. Ordered along the route, two consecutive buses less than ${B.rule.bunch_m} m apart are bunched (${B.rule.near_m} m: close). Both must have advanced at least 100 m along the route since their previous fix, so parked and waiting buses do not count; buses within ${B.rule.terminus_m} m of either terminus are left out (queues there are layovers), as are workings scheduled more often than every ${B.rule.min_headway} minutes, where buses are close by design.`;
+
+  const C = D.crowding;
+  const cw = C.index_by_hour;
+  hourBars($('c-crowd'), [{ vals: C.demand_profile.map(v => v ? v : null), color: css('--faint'), label: 'Share of the day\'s travel %', opacity: .5 }], { unit: '%', max: Math.max(...C.demand_profile) * 1.15 });
+  // overlay the crowding index as a line on its own scale
+  (() => {
+    const svg = $('c-crowd'), W = 720, h = 200, m = { l: 34, r: 8, t: 10, b: 22 }, top = Math.max(1.5, ...cw.filter(v => v != null)) * 1.1;
+    const x = hr => m.l + (W - m.l - m.r) * (hr + .5) / 24, y = v => m.t + (h - m.t - m.b) * (1 - v / top);
+    svg.append(S('line', { x1: m.l, x2: W - m.r, y1: y(1), y2: y(1), stroke: css('--red'), 'stroke-dasharray': '4 4', opacity: .5 }));
+    svg.append(S('text', { x: W - m.r, y: y(1) - 4, 'text-anchor': 'end', fill: css('--red') }, '1 = average'));
+    let d = '', pen = false;
+    cw.forEach((v, hr) => { if (v == null || !C.demand_profile[hr]) { pen = false; return; } d += `${pen ? 'L' : 'M'}${x(hr)} ${y(v)}`; pen = true; });
+    svg.append(S('path', { d, fill: 'none', stroke: css('--red'), 'stroke-width': 2.5 }));
+    cw.forEach((v, hr) => { if (v == null || !C.demand_profile[hr]) return; const c = S('circle', { cx: x(hr), cy: y(v), r: 4, fill: css('--red') }); hover(c, `${H2(hr)}:00 · crowding index <b>${v}</b>`); svg.append(c); });
+  })();
+  const pk = cw.map((v, h) => [v, h]).filter(([v]) => v != null).sort((a, b) => b[0] - a[0]).slice(0, 2).map(([, h]) => H2(h) + ':00');
+  $('cap-crowd').textContent = `Most crowded hours by this measure: ${pk.join(' and ')}. Travel profile: weekday average over ${C.cmrl_days} days of CMRL ticket entries. Above 1, there are fewer buses on the road per traveller than over the day as a whole. The live map shows the same estimate per route.`;
+
+  const R = D.roster;
+  if (R) {
+    $('roster-kpis').innerHTML = [[fmt(R.trips), 'trips with a bus assigned'], [fmt(R.buses), 'buses rostered'], [Math.round(100 * R.electric_trips / R.trips) + '%', 'of trips on electric buses'], [Math.round(100 * R.low_floor_trips / R.trips) + '%', 'on low-floor buses']]
+      .map(([b, s]) => `<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join('');
+    const tn = { ORDINARY: 'Ordinary', EXECUTIVE: 'Deluxe', AC: 'AC', EXPRESS: 'Express', PREMIUM: 'Premium', SPECIAL: 'Small Exp.', NON_AC: 'Small' };
+    plainBars($('c-tier'), R.by_tier.map(t => tn[t[0]] || t[0]), R.by_tier.map(t => t[1]), { h: 130, W: 420, color: R.by_tier.map(t => ({ AC: css('--blue'), EXECUTIVE: css('--purple'), PREMIUM: '#b8892f' })[t[0]] || css('--ink')), fmtv: v => fmt(v) + ' trips' });
+    plainBars($('c-tpb'), R.trips_per_bus.map(t => t[0] >= 20 ? '20+' : String(t[0])), R.trips_per_bus.map(t => t[1]), { fmtv: v => fmt(v) + ' buses', labelEvery: 2, W: 420, h: 230 });
+  }
+
+  // fares: MTC's published stage table
+  fetch('../data/mtc_fares_official.json?v=20261021').then(r => r.json()).then(({ fares: F }) => {
+    const svg = $('c-fare'), W = 720, h = 220, m = { l: 34, r: 8, t: 10, b: 22 }, N = F.ordinary.length;
+    svg.setAttribute('viewBox', `0 0 ${W} ${h}`); svg.innerHTML = '';
+    const series = [[F.ordinary, css('--green'), 'Ordinary · Pink'], [F.express, css('--amber'), 'Express · Small'],
+      [F.deluxe, css('--purple'), 'Deluxe · Night · E/V Deluxe · Ula Vintage'], [F.ev_ac, css('--blue'), 'E/V A/C · Ula A/C']];
+    const top = 85, x = i => m.l + (W - m.l - m.r) * i / (N - 1), y = v => m.t + (h - m.t - m.b) * (1 - v / top);
+    for (let v = 0; v <= 80; v += 20) { svg.append(S('line', { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), class: 'grid-line' })); svg.append(S('text', { x: m.l - 6, y: y(v) + 3.5, 'text-anchor': 'end' }, '₹' + v)); }
+    for (const [vals, col, name] of series) {
+      svg.append(S('path', { d: vals.map((v, i) => `${i ? 'L' : 'M'}${x(i)} ${y(v)}`).join(''), fill: 'none', stroke: col, 'stroke-width': 2.5 }));
+      vals.forEach((v, i) => { const c = S('circle', { cx: x(i), cy: y(v), r: 2.8, fill: col }); hover(c, `Stage ${i + 1} · ${name} <b>₹${v}</b>`); svg.append(c); });
+    }
+    for (let i = 0; i < N; i += 3) svg.append(S('text', { x: x(i), y: h - 6, 'text-anchor': 'middle' }, 'stage ' + (i + 1)));
+  });
+
+  // map: slow corridors (real road shapes) + bunching hotspots
+  const map = new maplibregl.Map({ container: 'map', style: 'https://tiles.openfreemap.org/styles/positron', center: [80.22, 13.03], zoom: 10.3, attributionControl: { compact: true } });
+  map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
+  map.on('style.load', () => {
+    map.getStyle().layers.forEach(l => {
+      if (l.type === 'background') map.setPaintProperty(l.id, 'background-color', '#f9f5ed');
+      else if (l.type === 'fill' && /water|ocean|sea/i.test(l.id)) map.setPaintProperty(l.id, 'fill-color', '#bfe3f2');
+    });
+    fetch('../data/seg_geo.json').then(r => r.json()).then(G => {
+      const want = new Map(SP.slowest_peak.map(s => [s[10], s]));
+      const feats = G.features.filter(f => want.has(f.properties.k)).map(f => { const s = want.get(f.properties.k); return { type: 'Feature', geometry: f.geometry, properties: { v: s[0], name: `${s[3]} → ${s[4]}`, n: s[1] } }; });
+      map.addSource('slow', { type: 'geojson', data: { type: 'FeatureCollection', features: feats } });
+      map.addLayer({ id: 'slow-case', type: 'line', source: 'slow', paint: { 'line-color': '#fff', 'line-width': 9 } });
+      map.addLayer({ id: 'slow', type: 'line', source: 'slow', layout: { 'line-cap': 'round' }, paint: { 'line-color': '#c8102e', 'line-width': 5 } });
+      map.on('click', 'slow', e => new maplibregl.Popup().setLngLat(e.lngLat).setHTML(`<b>${e.features[0].properties.name}</b><br>${e.features[0].properties.v} km/h at the peaks · ${e.features[0].properties.n} passes`).addTo(map));
+    });
+    map.addSource('bunch', { type: 'geojson', data: { type: 'FeatureCollection', features: B.hotspots.map(h => ({ type: 'Feature', geometry: { type: 'Point', coordinates: [h[3], h[2]] }, properties: { n: h[1], name: h[0], r: h[4].join(', ') } })) } });
+    map.addLayer({ id: 'bunch', type: 'circle', source: 'bunch', paint: { 'circle-radius': ['interpolate', ['linear'], ['sqrt', ['get', 'n']], 1, 4, 30, 26], 'circle-color': '#e0a100', 'circle-opacity': .55, 'circle-stroke-color': '#a06f00', 'circle-stroke-width': 1.2 } });
+    map.on('click', 'bunch', e => { const p = e.features[0].properties; new maplibregl.Popup().setLngLat(e.lngLat).setHTML(`<b>${p.name}</b><br>${p.n} bunching cases · routes ${p.r}`).addTo(map); });
+    ['slow', 'bunch'].forEach(id => { map.on('mouseenter', id, () => map.getCanvas().style.cursor = 'pointer'); map.on('mouseleave', id, () => map.getCanvas().style.cursor = ''); });
+    document.querySelectorAll('#maptabs button').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('#maptabs button').forEach(x => x.classList.toggle('on', x === b));
+      const l = b.dataset.l;
+      for (const id of ['slow', 'slow-case']) if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', l === 'bunch' ? 'none' : 'visible');
+      map.setLayoutProperty('bunch', 'visibility', l === 'slow' ? 'none' : 'visible');
+    }));
+  });
+}).catch(e => { $('stamp').textContent = 'Could not load the data.'; console.error(e); });
+
+/* ── single bus ── */
+const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const dlab = d => +d.slice(8) + ' ' + MON[+d.slice(5, 7) - 1];
+const TNAME = { ordinary: 'Ordinary', lf: 'Low floor', deluxe: 'Deluxe', express: 'Express', small: 'Small bus', ladies: 'Ladies only', devl: 'Electric', acev: 'Electric AC', premium: 'Premium' };
+const stOf = (fl = '') => fl.includes('p') ? 'premium' : fl.includes('e') ? (fl.includes('a') ? 'acev' : 'devl') : fl.includes('s') ? 'small' : fl.includes('w') ? 'ladies' : fl.includes('l') ? 'lf' : fl.includes('d') ? 'deluxe' : fl.includes('x') ? 'express' : 'ordinary';
+const ftype = f => TNAME[stOf(f || '')];
+let BI = null, partial = new Set();
+function dayBars(svg, rows, { h = 230, W = 720 } = {}) {
+  const m = { l: 34, r: 8, t: 18, b: 22 }, n = rows.length, bw = (W - m.l - m.r) / Math.max(n, 1);
+  svg.setAttribute('viewBox', `0 0 ${W} ${h}`); svg.innerHTML = '';
+  const top = Math.max(50, ...rows.map(r => r.km || 0)) * 1.12, y = v => m.t + (h - m.t - m.b) * (1 - v / top);
+  for (let k = 0; k <= 4; k++) { const v = top * k / 4; svg.append(S('line', { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), class: 'grid-line' })); svg.append(S('text', { x: m.l - 6, y: y(v) + 3.5, 'text-anchor': 'end' }, Math.round(v))); }
+  rows.forEach((r, i) => {
+    const x = m.l + i * bw + bw * .14, w = bw * .72;
+    if (!r.log) { svg.append(S('rect', { x, y: h - m.b - 3, width: w, height: 3, fill: css('--hair') })); }
+    else {
+      const L = r.log, rect = S('rect', { x, y: y(L[1]), width: w, height: Math.max(0, h - m.b - y(L[1])), rx: 3, fill: css('--red'), opacity: partial.has(r.d) ? .45 : 1 });
+      hover(rect, `${dlab(r.d)}${partial.has(r.d) ? ' (partial day)' : ''} · <b>${L[1]} km</b> in ${L[2].toFixed(1)} h<br>routes: ${L[4].map(esc).join(', ') || '—'}`);
+      svg.append(rect);
+      if (L[4][0] && bw > 26) svg.append(S('text', { x: x + w / 2, y: y(L[1]) - 4, 'text-anchor': 'middle', class: 'lbl' }, L[4][0]));
+    }
+    if (n <= 16 || i % Math.ceil(n / 12) === 0) svg.append(S('text', { x: x + w / 2, y: h - 6, 'text-anchor': 'middle' }, dlab(r.d)));
+  });
+}
+function showBus(reg) {
+  const q = (reg || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  if (!q) return;
+  $('bus-reg').value = q;
+  if (BI && !BI.has(q)) { $('bus-hint').textContent = `${q} has not been seen in the archive.`; $('bus-out').hidden = true; return; }
+  $('bus-hint').textContent = 'loading…';
+  fetch(`bus/${q}.json?t=${Math.floor(Date.now() / 600000)}`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(b => {
+    $('bus-hint').textContent = '';
+    history.replaceState(null, '', '#bus=' + q);
+    const full = b.log.filter(l => !partial.has(l[0])), kmd = full.length ? full.reduce((a, l) => a + l[1], 0) / full.length : null, hd = full.length ? full.reduce((a, l) => a + l[2], 0) / full.length : null;
+    const over = full.filter(l => l[1] > 200).length;
+    $('bus-kpis').innerHTML = [[esc(b.reg), ftype(b.type)], [`${b.days} <span style="font-size:15px;font-weight:600;color:var(--soft)">/ ${BI.days.length - BI.days.indexOf(b.first)}</span>`, `days seen of those since first seen · ${dlab(b.first)} – ${dlab(b.last)}`],
+      [fmt(b.km), 'observed km, all days'], [kmd == null ? '—' : fmt(kmd), `observed km per full day${over ? ` · ${over} over 200` : ''}`],
+      [hd == null ? '—' : hd.toFixed(1) + ' h', 'in service per full day'], [b.routes.length, `route${b.routes.length === 1 ? '' : 's'} run`],
+      [b.home ? `<span style="font-size:17px;line-height:1.15;display:block">${esc(b.home[0])}</span>` : '—', b.home ? `likely base: ${b.home[1]} of ${b.home[2]} day starts and ends seen nearby` : 'likely base: no terminus nearby']]
+      .map(([v, s]) => `<div class="kpi"><b>${v}</b><span>${s}</span></div>`).join('');
+    const byDay = new Map(b.log.map(l => [l[0], l]));
+    const from = BI.days.indexOf(b.first);
+    dayBars($('c-bus-days'), BI.days.slice(Math.max(0, from)).map(d => ({ d, km: (byDay.get(d) || [])[1], log: byDay.get(d) })));
+    $('t-bus-routes').innerHTML = '<tr><th>Route</th><th class="n">Days</th><th class="n">Runs</th></tr>'
+      + b.routes.slice(0, 10).map(r => `<tr><td><span class="tag">${esc(r[0])}</span></td><td class="n"><b>${r[1]}</b></td><td class="n">${r[2]}</td></tr>`).join('');
+    $('t-bus-work').innerHTML = '<tr><th>Working</th><th class="n">Runs</th></tr>'
+      + b.workings.slice(0, 10).map(w => `<tr><td><span class="tag">${esc(w[1])}</span>${esc(w[2]) || '<span style="color:var(--faint)">route not matched to a working</span>'}</td><td class="n">${w[3]}</td></tr>`).join('');
+    $('t-bus-log').innerHTML = '<tr><th>Day</th><th class="n">km</th><th class="n">Hours</th><th>Seen</th><th>Routes</th><th>Started near</th><th>Ended near</th><th class="n">Fixes</th></tr>'
+      + b.log.slice().reverse().slice(0, 14).map(l => `<tr${partial.has(l[0]) ? ' class="part"' : ''}><td>${dlab(l[0])}${partial.has(l[0]) ? ' (partial)' : ''}</td><td class="n"><b>${l[1]}</b></td><td class="n">${l[2].toFixed(1)}</td><td>${l[5]}–${l[6]}</td><td>${l[4].slice(0, 4).map(r => `<span class="tag">${esc(r)}</span>`).join('')}</td><td>${esc(l[7]) || '—'}</td><td>${esc(l[8]) || '—'}</td><td class="n">${l[3]}${l[9] < 80 ? `<br><span style="color:var(--faint)">${l[9]}% placed</span>` : ''}</td></tr>`).join('');
+    $('cap-bus').textContent = `Runs: stretches of consecutive fixes on one working — a trip, or the part of it we saw. Hours: time between fixes no more than ${BI.rule.gap_s / 60} minutes apart. "Placed": fixes we could put on one of our workings; km is only counted for those. Partial days (the archive's first evening, and today so far) are left out of the per-day averages.`;
+    $('bus-out').hidden = false;
+  }).catch(() => { $('bus-hint').textContent = `Could not load ${q}.`; $('bus-out').hidden = true; });
+}
+fetch('bus/index.json?t=' + Math.floor(Date.now() / 600000)).then(r => r.json()).then(I => {
+  const today = I.generated.slice(0, 10);
+  partial = new Set([I.days[0], today]);
+  BI = new Set(I.buses.map(b => b[0])); BI.days = I.days; BI.rule = I.rule;
+  $('bus-list').innerHTML = I.buses.map(b => `<option value="${esc(b[0])}">${b[1]} days · ${fmt(b[2])} km${b[5] ? ' · ' + esc(b[5]) : ''}</option>`).join('');
+  const Fl = I.fleet, lab = Fl.map(f => dlab(f.d) + (partial.has(f.d) ? '*' : ''));
+  plainBars($('c-fl-buses'), lab, Fl.map(f => f.buses), { W: 420, h: 220, fmtv: v => fmt(v) + ' buses', labelEvery: Math.ceil(Fl.length / 8), color: Fl.map(f => partial.has(f.d) ? css('--faint') : css('--ink')) });
+  plainBars($('c-fl-km'), lab, Fl.map(f => f.km_med), { W: 420, h: 220, fmtv: v => v + ' km median', labelEvery: Math.ceil(Fl.length / 8), color: Fl.map(f => partial.has(f.d) ? css('--faint') : css('--red')) });
+  (() => {   // share over 200 km as a line on its own 0–20% scale
+    const svg = $('c-fl-km'), W = 420, h = 220, m = { l: 34, r: 8, t: 14, b: 22 }, n = Fl.length, bw = (W - m.l - m.r) / n, top = 20;
+    const x = i => m.l + i * bw + bw / 2, y = v => m.t + (h - m.t - m.b) * (1 - Math.min(v, top) / top);
+    const sh = Fl.map(f => f.moving ? 100 * f.over200 / f.moving : null);
+    let d = '', pen = false;
+    sh.forEach((v, i) => { if (v == null || partial.has(Fl[i].d)) { pen = false; return; } d += `${pen ? 'L' : 'M'}${x(i)} ${y(v)}`; pen = true; });
+    svg.append(S('path', { d, fill: 'none', stroke: css('--amber'), 'stroke-width': 2.5 }));
+    sh.forEach((v, i) => { if (v == null || partial.has(Fl[i].d)) return; const c = S('circle', { cx: x(i), cy: y(v), r: 4, fill: css('--amber') }); hover(c, `${dlab(Fl[i].d)} · <b>${v.toFixed(1)}%</b> of buses over 200 km (${Fl[i].over200} of ${fmt(Fl[i].moving)})`); svg.append(c); });
+    svg.append(S('text', { x: W - m.r, y: m.t - 4, 'text-anchor': 'end', fill: css('--amber') }, 'amber: % over 200 km, 0–20% scale'));
+  })();
+  const full = Fl.filter(f => !partial.has(f.d)), avg = k => full.reduce((a, f) => a + f[k], 0) / Math.max(1, full.length);
+  const sh200 = 100 * full.reduce((a, f) => a + f.over200, 0) / Math.max(1, full.reduce((a, f) => a + f.moving, 0));
+  $('cap-fl').innerHTML = `Over ${full.length} full days: <b>${fmt(avg('buses'))}</b> buses reported on an average day, <b>${fmt(avg('moving'))}</b> of them with observed movement along a route; the median bus covered <b>${Math.round(avg('km_med'))} km</b> we could see, and <b>${sh200.toFixed(1)}%</b> of bus-days went over 200 km. * partial day: the archive's first evening, and today so far. 20 Oct was read from Chennai One, which reported each bus more often, so more of its kilometres were seen.`;
+  $('bus-method').innerHTML = `<b>How a bus's day is measured.</b> Kilometres are the distance along the bus's own route between two consecutive GPS fixes of it — not a straight line — counted when both fixes are on the same working, no more than ${I.rule.gap_s / 60} minutes apart, at most ${I.rule.max_kmh} km/h, and the bus moved at least ${I.rule.min_step_m} m (less is GPS jitter at a stand). At a turnaround onto the same route number, the end of one trip and the start of the next are counted when that fits the time. Fixes the feed gave under a route we could not match add time but no distance. The likely base is the bus terminus (within ${(I.rule.near_m / 1000).toFixed(1)} km) where its day most often starts and ends: depot locations are not published and nothing is polled between 00:30 and 04:30, so treat it as a guess. Planned kilometres, duties, breakdowns and cancellations are operator data we do not have.`;
+  const h = location.hash.match(/bus=([A-Za-z0-9]+)/);
+  // no bus asked for: one seen every day with a middling distance
+  const most = Math.max(...I.buses.map(b => b[1])), pool = I.buses.filter(b => b[1] === most).sort((a, b) => a[2] - b[2]);
+  showBus(h ? h[1] : pool[Math.floor(pool.length * .6)][0]);
+}).catch(e => { $('bus-hint').textContent = 'Could not load the bus archive.'; console.error(e); });
+$('busq').addEventListener('submit', e => { e.preventDefault(); showBus($('bus-reg').value); });
+$('bus-reg').addEventListener('input', e => { const q = e.target.value.toUpperCase(); if (BI && BI.has(q) && e.inputType !== 'insertText') showBus(q); });   // picked from the list
+
+/* MTC's own published figures and route changes (official.json, from mtcbus.tn.gov.in + the Internet Archive) */
+const dmy = d => { if (!d) return '—'; const [y, m, dd] = d.split('-'); return `${+dd} ${'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[m - 1]} ${y}`; };
+const tags = (a, n = 40) => a.slice(0, n).map(r => `<span class="tag">${esc(r)}</span>`).join('') + (a.length > n ? ` <span class="part">+${a.length - n} more</span>` : '');
+function datedLine(svg, series, { h = 220, W = 420, t0, t1 } = {}) {
+  // series: [{pts: [[date, value]], color, label, dots}] on a shared time axis
+  const m = { l: 40, r: 10, t: 10, b: 22 };
+  svg.setAttribute('viewBox', `0 0 ${W} ${h}`); svg.innerHTML = '';
+  const T = d => new Date(d + 'T00:00:00Z').getTime();
+  const all = series.flatMap(s => s.pts);
+  const a = t0 ? T(t0) : Math.min(...all.map(p => T(p[0]))), b = t1 ? T(t1) : Math.max(...all.map(p => T(p[0])));
+  const top = Math.max(...all.map(p => p[1])) * 1.1;
+  const x = d => m.l + (W - m.l - m.r) * (T(d) - a) / Math.max(1, b - a), y = v => m.t + (h - m.t - m.b) * (1 - v / top);
+  for (let k = 0; k <= 4; k++) { const v = top * k / 4; svg.append(S('line', { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), class: 'grid-line' })); svg.append(S('text', { x: m.l - 6, y: y(v) + 3.5, 'text-anchor': 'end' }, fmt(v))); }
+  const y0 = new Date(a).getUTCFullYear(), y1 = new Date(b).getUTCFullYear(), step = Math.max(1, Math.ceil((y1 - y0 + 1) / 7));
+  for (let yr = y0; yr <= y1; yr += step) { const d = `${yr}-01-01`; if (T(d) >= a) svg.append(S('text', { x: x(d), y: h - 6, 'text-anchor': 'middle' }, yr)); }
+  series.forEach(s => { s.pts = s.pts.filter(p => p[1] != null); });
+  for (const s of series) {
+    let d = '', prev = null;
+    s.pts.forEach(p => { const gap = prev && T(p[0]) - T(prev[0]) > 3 * 365 * 864e5; d += `${!prev || gap ? 'M' : 'L'}${x(p[0])} ${y(p[1])}`; prev = p; });
+    svg.append(S('path', { d, fill: 'none', stroke: s.color, 'stroke-width': 2, 'stroke-linejoin': 'round' }));
+    s.pts.forEach(p => { const c = S('circle', { cx: x(p[0]), cy: y(p[1]), r: 3.2, fill: s.color }); hover(c, `${dmy(p[0])} · ${s.label}: <b>${fmt(p[1])}</b>${p[2] ? '<br>' + esc(p[2]) : ''}`); svg.append(c); });
+  }
+}
+const KIND = { route_added: 'Route added', route_withdrawn: 'Route withdrawn', route_termini: 'Termini changed', route_stops: 'Stops changed',
+  timetable_added: 'Timetable added', timetable_withdrawn: 'Timetable withdrawn', timings: 'Timings changed', depot_fleet: 'Depot fleet changed',
+  busservices: 'Service counts changed', depot_units: 'Depots changed', performance: 'Indicators revised', fares_page_changed: 'Fare list changed',
+  acserviceinfo_changed: 'A/C schedule (PDF) changed', nightserviceinfo_changed: 'Night schedule (PDF) changed' };
+function changeDetail(c) {
+  if (c.kind === 'route_added') return `${esc(c.after?.origin)} → ${esc(c.after?.destination)}${c.after?.stops ? ` · ${c.after.stops.length} stops` : ''}`;
+  if (c.kind === 'route_withdrawn') return `was ${esc(c.before?.origin)} → ${esc(c.before?.destination)}`;
+  if (c.kind === 'route_termini') return `${esc(c.before.join(' → '))} ⟶ <b>${esc(c.after.join(' → '))}</b>`;
+  if (c.kind === 'route_stops') return (c.reordered ? 'same stops, new order' : '') + (c.added.length ? `+ ${esc(c.added.join(', '))}` : '') + (c.added.length && c.removed.length ? '<br>' : '') + (c.removed.length ? `− ${esc(c.removed.join(', '))}` : '');
+  if (c.kind === 'timings') return `${esc(c.pair)}: ${c.trips[0]} → <b>${c.trips[1]}</b> departures`;
+  if (c.kind === 'depot_fleet') return `${esc(c.depot)}: fleet/scheduled ${c.before ? c.before.join('/') : 'new'} → <b>${c.after ? c.after.join('/') : 'gone'}</b>`;
+  if (c.kind === 'busservices') return Object.entries(c.changed).map(([k, v]) => `${esc(k)} ${v[0] ?? '—'} → <b>${v[1] ?? '—'}</b>`).join('<br>');
+  if (c.kind === 'depot_units') return (c.added.length ? `+ ${esc(c.added.join(', '))}` : '') + (c.removed.length ? ` − ${esc(c.removed.join(', '))}` : '');
+  if (c.kind === 'performance') return Object.entries(c.changed).slice(0, 6).map(([k, v]) => `${esc(k)}: ${v[0]} → <b>${v[1]}</b>`).join('<br>');
+  return '';
+}
+fetch('official.json?t=' + Math.floor(Date.now() / 600000)).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(O => {
+  const P = O.performance, FL = O.fleet.latest, SV = O.services.latest || {}, RT = O.routes;
+  const last = (k) => { const v = P.values[k] || []; for (let i = v.length - 1; i >= 0; i--) if (v[i] != null) return [v[i], P.years[i]]; return [null]; };
+  const pass = last('Passengers per day (lakh)');
+  $('off-sub').innerHTML = `What MTC publishes on <a href="https://mtcbus.tn.gov.in/">mtcbus.tn.gov.in</a>, read every day and kept, with earlier years from the Internet Archive's copies of the site going back to 2006. Fleet table updated by MTC on ${esc(FL?.updated_on || '—')}; read ${esc(O.built.slice(0, 10))}.`;
+  $('off-kpis').innerHTML = [[fmt(FL?.total?.fleet), 'buses in MTC\'s fleet'], [fmt(FL?.total?.scheduled), 'scheduled services'], [fmt(FL?.depots?.length), 'depots'],
+    [fmt(RT.latest?.listed), 'route numbers on MTC\'s list'], [pass[0] != null ? pass[0] + ' lakh' : '—', `passengers a day (${pass[1] || ''})`], [fmt(SV['Total No of singles per day']), 'single trips a day']]
+    .map(([b, s]) => `<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join('');
+
+  // indicator over the years
+  const sel = $('off-ind');
+  sel.innerHTML = P.items.map(k => `<option>${esc(k)}</option>`).join('');
+  const draw = () => {
+    const k = sel.value, v = P.values[k], idx = v.map((x, i) => x == null ? -1 : i).filter(i => i >= 0);
+    if (!idx.length) return;
+    const yrs = P.years.slice(idx[0]), vals = v.slice(idx[0]);
+    plainBars($('c-off-perf'), yrs.map(y => y.slice(2, 4) + '–' + y.slice(5)), vals.map(x => x == null ? 0 : x), { fmtv: x => (x % 1 ? x.toLocaleString('en-IN', { maximumFractionDigits: 3 }) : fmt(x)), labelEvery: Math.max(1, Math.ceil(yrs.length / 14)), color: css('--red') });
+    const pv = P.part_year?.values?.[k];
+    const miss = yrs.filter((y, i) => vals[i] == null);
+    $('off-ind-hint').textContent = `${yrs[0]} to ${yrs[yrs.length - 1]}`;
+    $('cap-off-perf').innerHTML = (pv != null ? `${esc(P.part_year.label)}: <b>${pv}</b> (part year, not shown). ` : '') + (miss.length ? `No archived page lists ${miss.join(', ')}. ` : '') + (P.notes?.[k] ? esc(P.notes[k]) + ' ' : '') + `From ${P.pages} archived and live copies of MTC's performance page.`;
+  };
+  sel.onchange = draw; draw();
+  const yrsShort = P.years.map(y => y.slice(2, 4) + '–' + y.slice(5));
+  $('t-off-perf').innerHTML = `<tr><th>Indicator</th>${yrsShort.map(y => `<th class="n">${y}</th>`).join('')}${P.part_year ? `<th class="n">${esc(P.part_year.label.replace(/\(|\)/g, ''))}</th>` : ''}</tr>`
+    + P.items.map(k => `<tr><td>${esc(k)}</td>${P.values[k].map((v, i) => `<td class="n${({ gov: ' src-gov', derived: ' src-der' })[P.kind?.[k]?.[i]] || ''}" title="${esc(P.as_of[k][i] || '')}">${v == null ? '<span class="part">—</span>' : v.toLocaleString('en-IN') + (P.kind?.[k]?.[i] === 'derived' ? '†' : '')}</td>`).join('')}${P.part_year ? `<td class="n part">${P.part_year.values[k] ?? ''}</td>` : ''}</tr>`).join('');
+
+  // fleet totals over time (one point per change)
+  const FH = O.fleet.history;
+  if (FH.length) {
+    datedLine($('c-off-fleet'), [{ pts: FH.map(h => [h.date, h.fleet, h.source]), color: css('--ink'), label: 'Fleet' }, { pts: FH.map(h => [h.date, h.scheduled, h.source]), color: css('--red'), label: 'Scheduled' }]);
+    $('cap-off-fleet').textContent = `${FH.length} points, ${dmy(FH[0].date)} – ${dmy(FH[FH.length - 1].date)}: MTC's fleet & scheduled services page each time it changed (dated when copied), and between copies the fleet at 31 March from MTC's annual reports and the state policy notes, or for 2008–09 to 2012–13 the Ministry's average fleet for the year. Hover a point for its source. Scheduled services for 2008–2013 are not in any source found.`;
+  }
+  // route numbers on MTC's list over time
+  const RS = RT.series;
+  if (RS.length) {
+    datedLine($('c-off-routes'), [{ pts: RS.filter(r => r.site === 'old').map(r => [r.date, r.routes]), color: css('--faint'), label: 'mtcbus.org' },
+      { pts: RS.filter(r => r.site === 'timing').map(r => [r.date, r.routes]), color: css('--amber'), label: 'timing search' },
+      { pts: RS.filter(r => r.site === 'route').map(r => [r.date, r.routes]), color: css('--blue'), label: 'route search' },
+      { pts: RS.filter(r => r.site === 'count').map(r => [r.date, r.routes, r.source]), color: css('--red'), label: 'routes at 31 March' }].filter(s => s.pts.length));
+    $('cap-off-routes').textContent = `Red: MTC's own count of routes at 31 March, from its annual reports and the state policy notes, 2010 on (no source found gives 31 March 2013). The other lines count route numbers in the drop-downs of MTC's route and timing search pages (${RS.filter(r => r.site !== 'count').length} copies); the old site listed every variant code (X…, S…, …GS), so those counts run higher.`;
+  }
+  // depots and services
+  if (FL?.depots) {
+    const formed = {}; (O.depots || []).forEach(d => { formed[d.depot.replace(/\s*\(.*$/, '').trim()] = (d['formed in'] || '').slice(-4) || (/TAKEN OVER/.test(d.group) ? '1972' : ''); });
+    $('t-off-depots').innerHTML = '<tr><th>Region</th><th>Depot</th><th>Code</th><th class="n">Fleet</th><th class="n">Sched.</th><th class="n">Formed</th></tr>'
+      + FL.depots.map(d => `<tr><td>${esc((d.region || '').replace(/\s*\(.*$/, ''))}</td><td>${esc(d.depot)}</td><td>${esc(d.code)}</td><td class="n">${fmt(d.fleet)}</td><td class="n">${fmt(d.scheduled)}</td><td class="n">${esc(formed[d.depot.replace(/\s*\(.*$/, '').trim()] || '')}</td></tr>`).join('')
+      + `<tr><td colspan="3"><b>MTC total</b></td><td class="n"><b>${fmt(FL.total?.fleet)}</b></td><td class="n"><b>${fmt(FL.total?.scheduled)}</b></td><td></td></tr>`;
+  }
+  const SH = O.services.history, prevS = SH.length > 1 ? SH[SH.length - 2] : null;
+  $('t-off-services').innerHTML = `<tr><th>Service type (MTC)</th><th class="n">Now</th>${prevS ? `<th class="n">${dmy(prevS.date)}</th>` : ''}</tr>`
+    + Object.entries(SV).map(([k, v]) => `<tr><td>${esc(k)}</td><td class="n"><b>${fmt(v)}</b></td>${prevS ? `<td class="n">${prevS.counts[k] == null ? '—' : fmt(prevS.counts[k])}</td>` : ''}</tr>`).join('');
+
+  // route changes: announced, live log, archive
+  const AN = O.announced || [];
+  if (AN.length) {
+    $('rc-ann-card').hidden = false;
+    $('t-rc-ann').innerHTML = '<tr><th>Announced</th><th>Route</th><th>From → to</th><th>Via</th><th class="n">Departures</th><th>On MTC\'s route list?</th></tr>'
+      + AN.slice().reverse().map(a => `<tr><td>${dmy(a.date)}</td><td><span class="tag">${esc(a.route)}</span></td><td>${esc(a.from)} → ${esc(a.to)}</td><td style="font-size:12px;color:var(--soft)">${esc((a.via || []).join(' · '))}</td><td class="n" style="white-space:normal">${esc((a.departures_from_origin || []).join(' '))}</td><td>${a.on_mtc_route_list == null ? '—' : a.on_mtc_route_list ? 'yes' : '<b>not yet</b>'}</td></tr>`).join('');
+    $('cap-rc-ann').textContent = 'Routes MTC announced outside its website (for example on its social media), entered by hand from the announcement with its source. "Not yet" means MTC\'s own route search does not list the number; the daily check flags it when it appears.';
+  }
+  const CH = O.changes.recent.slice().reverse();
+  $('rc-sub').innerHTML += O.changes.total ? ` <b>${fmt(O.changes.total)}</b> changes logged since daily checks began.` : ' Daily checks began on 13 Nov 2026; changes will be listed here as MTC makes them.';
+  $('t-rc-live').innerHTML = '<tr><th>Seen</th><th>Change</th><th>Route / depot</th><th>Detail</th></tr>'
+    + (CH.length ? CH.slice(0, 150).map(c => `<tr><td style="white-space:nowrap">${dmy(c.date)}</td><td>${KIND[c.kind] || esc(c.kind)}</td><td>${c.route ? `<span class="tag">${esc(c.route)}</span>` : esc(c.depot || '')}</td><td style="font-size:12.5px">${changeDetail(c)}</td></tr>`).join('')
+      : '<tr><td colspan="4" class="part">No changes yet since the first daily copy.</td></tr>');
+  const YR = RT.yearly || [];
+  $('t-rc-year').innerHTML = '<tr><th>Year</th><th class="n">Routes opened</th><th class="n">Withdrawn</th><th class="n">Routes at 31 March</th></tr>'
+    + YR.slice().reverse().map(r => `<tr><td>${esc(r.year)}</td><td class="n">${r.opened ?? '—'}</td><td class="n">${r.withdrawn ?? '—'}</td><td class="n"><b>${r.at_31_march ?? '—'}</b></td></tr>`).join('');
+  const LC = RT.list_changes.slice().reverse();
+  $('t-rc-hist').innerHTML = '<tr><th>Between copies</th><th>Page</th><th>Added to MTC\'s list</th><th>Gone from it</th></tr>'
+    + LC.map(e => `<tr><td style="white-space:nowrap">${dmy(e.from)} –<br>${dmy(e.to)}</td><td>${({ old: 'mtcbus.org', route: 'route search', timing: 'timing search' })[e.site]}</td><td>${e.added.length ? `<b>${e.added.length}</b> ` + tags(e.added, 30) : ''}</td><td>${e.withdrawn.length ? `<b>${e.withdrawn.length}</b> ` + tags(e.withdrawn, 30) : ''}</td></tr>`).join('');
+}).catch(e => { $('off-sub').textContent = 'Could not load MTC\'s published figures.'; console.error(e); });
+/* MTC's annual reports: the 1972-on glance table, and every figure of every report as series (reports.json) */
+const fnum = v => v == null ? '—' : (Math.abs(v) >= 1000 || Number.isInteger(v) ? Math.round(v).toLocaleString('en-IN') : (+v).toLocaleString('en-IN', { maximumFractionDigits: 3 }));
+const shortY = y => y.slice(2, 4) + '–' + y.slice(-2);
+function catChart(svg, cats, series, { h = 240, W = 720, bars = [], zero = true, labelEvery = 1 } = {}) {
+  // series: lines [{vals, color, label}]; bars: [{vals, color, label}] (signed, from 0)
+  const m = { l: 52, r: 8, t: 10, b: 22 };
+  svg.setAttribute('viewBox', `0 0 ${W} ${h}`); svg.innerHTML = '';
+  const all = [...series, ...bars].flatMap(s => s.vals.filter(v => v != null));
+  if (!all.length) return;
+  let lo = Math.min(zero ? 0 : Infinity, ...all), hi = Math.max(zero ? 0 : -Infinity, ...all);
+  if (hi === lo) hi = lo + 1;
+  const pad = (hi - lo) * .08; hi += pad; if (lo < 0) lo -= pad;
+  const n = cats.length, bw = (W - m.l - m.r) / n, x = i => m.l + bw * (i + .5), y = v => m.t + (h - m.t - m.b) * (hi - v) / (hi - lo);
+  for (let k = 0; k <= 4; k++) { const v = lo + (hi - lo) * k / 4; svg.append(S('line', { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), class: 'grid-line' })); svg.append(S('text', { x: m.l - 6, y: y(v) + 3.5, 'text-anchor': 'end' }, fnum(v))); }
+  if (lo < 0) svg.append(S('line', { x1: m.l, x2: W - m.r, y1: y(0), y2: y(0), stroke: css('--soft'), 'stroke-width': 1 }));
+  bars.forEach((b, bi) => b.vals.forEach((v, i) => { if (v == null) return; const r = S('rect', { x: x(i) - bw * .38 + bw * .76 * bi / bars.length, y: Math.min(y(v), y(0)), width: bw * .76 / bars.length, height: Math.abs(y(v) - y(0)), rx: 2, fill: b.colorOf ? b.colorOf(v, i) : b.color, opacity: .9 }); hover(r, `${esc(cats[i])} · ${esc(b.label)}: <b>${fnum(v)}</b>${b.note?.[i] ? '<br>' + esc(b.note[i]) : ''}`); svg.append(r); }));
+  series.forEach(s => {
+    let d = '', pen = false;
+    s.vals.forEach((v, i) => { if (v == null) { pen = false; return; } d += `${pen ? 'L' : 'M'}${x(i)} ${y(v)}`; pen = true; });
+    svg.append(S('path', { d, fill: 'none', stroke: s.color, 'stroke-width': 2.2, 'stroke-linejoin': 'round' }));
+    s.vals.forEach((v, i) => { if (v == null) return; const c = S('circle', { cx: x(i), cy: y(v), r: n > 30 ? 2.4 : 3.5, fill: s.color }); hover(c, `${esc(cats[i])} · ${esc(s.label)}: <b>${fnum(v)}</b>${s.note?.[i] ? '<br>' + esc(s.note[i]) : ''}`); svg.append(c); });
+  });
+  for (let i = 0; i < n; i += labelEvery) svg.append(S('text', { x: x(i), y: h - 6, 'text-anchor': 'middle' }, shortY(cats[i])));
+}
+function stackChart(svg, cats, stacks, line, { h = 260, W = 720 } = {}) {
+  const m = { l: 52, r: 8, t: 10, b: 22 };
+  svg.setAttribute('viewBox', `0 0 ${W} ${h}`); svg.innerHTML = '';
+  const tot = cats.map((_, i) => stacks.reduce((a, s) => a + Math.max(0, s.vals[i] || 0), 0));
+  const hi = Math.max(...tot, ...(line ? line.vals.filter(v => v != null) : [0])) * 1.08;
+  const n = cats.length, bw = (W - m.l - m.r) / n, x = i => m.l + bw * (i + .5), y = v => m.t + (h - m.t - m.b) * (1 - v / hi);
+  for (let k = 0; k <= 4; k++) { const v = hi * k / 4; svg.append(S('line', { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), class: 'grid-line' })); svg.append(S('text', { x: m.l - 6, y: y(v) + 3.5, 'text-anchor': 'end' }, fnum(v))); }
+  cats.forEach((c, i) => { let acc = 0; stacks.forEach(s => { const v = Math.max(0, s.vals[i] || 0); if (!v) return; const r = S('rect', { x: x(i) - bw * .36, y: y(acc + v), width: bw * .72, height: y(acc) - y(acc + v), fill: s.color }); hover(r, `${esc(c)} · ${esc(s.label)}: <b>₹${fnum(v)} lakh</b> (${(100 * v / tot[i]).toFixed(0)}% of cost)`); svg.append(r); acc += v; }); });
+  if (line) { let d = ''; line.vals.forEach((v, i) => { if (v != null) d += `${d ? 'L' : 'M'}${x(i)} ${y(v)}`; }); svg.append(S('path', { d, fill: 'none', stroke: line.color, 'stroke-width': 2.5 })); line.vals.forEach((v, i) => { if (v == null) return; const c = S('circle', { cx: x(i), cy: y(v), r: 4, fill: line.color }); hover(c, `${esc(cats[i])} · ${esc(line.label)}: <b>₹${fnum(v)} lakh</b>`); svg.append(c); }); }
+  cats.forEach((c, i) => svg.append(S('text', { x: x(i), y: h - 6, 'text-anchor': 'middle' }, shortY(c))));
+}
+function spark(vals) {
+  const ok = vals.filter(v => v != null); if (ok.length < 2) return '';
+  const lo = Math.min(...ok), hi = Math.max(...ok), W = 120, H = 26, n = vals.length;
+  let d = ''; vals.forEach((v, i) => { if (v == null) return; const x = 2 + (W - 4) * i / (n - 1), y = H - 3 - (H - 6) * (hi === lo ? .5 : (v - lo) / (hi - lo)); d += `${d && vals[i - 1] != null ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`; });
+  return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><path d="${d}" fill="none" stroke="${css('--blue')}" stroke-width="1.6"/></svg>`;
+}
+fetch('reports.json?t=' + Math.floor(Date.now() / 3600000)).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(R => {
+  const G = R.glance;
+  if (G) {
+    const Y = G.years, V = G.values, flagOf = {};
+    (G.flags || []).forEach(f => { flagOf[f.item + '|' + f.year] = f; });
+    catChart($('c-gl-money'), Y, [{ vals: V.total_earnings_rs_lakh, color: css('--green'), label: 'Total earnings (₹ lakh)' }, { vals: V.total_cost_rs_lakh, color: css('--ink'), label: 'Total cost (₹ lakh)' }],
+      { bars: [{ vals: V.profit_loss_rs_lakh, label: 'Profit / loss (₹ lakh)', colorOf: v => v < 0 ? css('--red') : css('--green'), note: Y.map(y => flagOf['profit_loss_rs_lakh|' + y] ? `as printed; earnings − cost = ${fnum(flagOf['profit_loss_rs_lakh|' + y].earnings_minus_cost)}` : '') }], labelEvery: 4, h: 280 });
+    const iL = Y.length - 1, lossYears = V.profit_loss_rs_lakh.filter(v => v < 0).length;
+    $('cap-gl-money').innerHTML = `${Y[0]} to ${Y[iL]}: earnings rose from ₹${fnum(V.total_earnings_rs_lakh[0])} lakh to ₹${fnum(V.total_earnings_rs_lakh[iL])} lakh, cost from ₹${fnum(V.total_cost_rs_lakh[0])} lakh to ₹${fnum(V.total_cost_rs_lakh[iL])} lakh. A loss in ${lossYears} of ${Y.length} years; ${Y[iL]}: ₹${fnum(-V.profit_loss_rs_lakh[iL])} lakh (₹${fnum(-V.profit_loss_rs_lakh[iL] / 100)} crore). Not adjusted for inflation.`;
+    const sel = $('gl-ind'), keys = Object.keys(G.labels);
+    sel.innerHTML = keys.map(k => `<option value="${k}">${esc(G.labels[k])}</option>`).join('');
+    sel.value = 'operational_fleet';
+    const draw = () => {
+      const k = sel.value, v = V[k];
+      catChart($('c-gl'), Y, [], { bars: [{ vals: v, label: G.labels[k], color: css('--red'), colorOf: (x, i) => flagOf[k + '|' + Y[i]] ? css('--amber') : (x < 0 ? css('--red') : css('--blue')), note: Y.map(y => flagOf[k + '|' + y] ? `as printed; computed ${fnum(flagOf[k + '|' + y].computed ?? flagOf[k + '|' + y].earnings_minus_cost)}` : '') }], labelEvery: 4, h: 240 });
+      const miss = Y.filter((y, i) => v[i] == null), fl = (G.flags || []).filter(f => f.item === k), cf = (G.conflicts || []).filter(c => c.item === k);
+      $('gl-hint').textContent = `${Y[0]} – ${Y[iL]}`;
+      $('cap-gl').innerHTML = (miss.length ? `Blank in the reports: ${miss.join(', ')}. ` : 'Every year present. ')
+        + (fl.length ? `<span class="flag">Amber</span>: as printed but fails an arithmetic check (${fl.map(f => `${f.year}: ${fnum(f.published)} printed, ${fnum(f.computed ?? f.earnings_minus_cost)} computed`).join('; ')}). ` : '')
+        + (cf.length ? `Reports disagree on ${cf.map(c => `${c.year} (${[...new Set(c.published.map(p => fnum(p[0])))].join(' / ')}; used ${fnum(c.used)}, ${c.why})`).join('; ')}.` : '');
+    };
+    sel.onchange = draw; draw();
+    $('t-gl').innerHTML = `<tr><th>Year</th>${keys.map(k => `<th class="n">${esc(G.labels[k])}</th>`).join('')}</tr>`
+      + Y.map((y, i) => `<tr><td>${y}</td>${keys.map(k => `<td class="n${flagOf[k + '|' + y] ? ' flag' : ''}">${fnum(V[k][i])}</td>`).join('')}</tr>`).reverse().join('');
+    $('cap-gl-t').textContent = `Each report reprints this table; where reports differ, the figure most of them give is used (for profit/loss, the one whose sign matches earnings − cost). Red: fails an arithmetic check, shown as printed. The 2023-24 report prints the table as an image; the 2024-25 report covers its years.`;
+  }
+  const L = R.lines;
+  if (!L) return;
+  const Y = L.years, SER = L.series, P = L.parts;
+  const full = SER.filter(s => s.v.every(v => v != null)).length;
+  $('rp-sub').innerHTML = `Every figure in MTC's ${Y.length} annual reports from ${Y[0]} to ${Y[Y.length - 1]} (<a href="https://mtcbus.tn.gov.in/Home/AnnualReport">mtcbus.tn.gov.in/Home/AnnualReport</a>), read line by line and lined up across the years: <b>${fnum(SER.length)}</b> series, ${fnum(full)} with every year — the select indicators (fleet, routes, trips lost, fuel, tyres, staff, accidents, accident-free days, workshop output…), balance sheet, profit and loss, cash flow, every note to the accounts and the policy notes (actuarial valuations, loans, accident claims). Rupee figures are in lakh unless the label says otherwise.`;
+  // where the money goes
+  const find = (part, re) => SER.find(s => s.part === part && re.test(s.label) && s.v.filter(v => v != null).length >= 8);
+  const cost = [['Employee benefits', /Employee Benefits/i, '--purple'], ['Materials (diesel, spares, tyres)', /Cost of materials/i, '--amber'], ['Finance costs (interest)', /Finance Costs/i, '--red'], ['Depreciation', /Depreciation/i, '--faint'], ['Other expenses', /^Other Expenses/i, '--blue']]
+    .map(([lab, re, col]) => ({ s: find('profit_and_loss', re), lab, col })).filter(x => x.s);
+  const rev = find('profit_and_loss', /REVENUE FROM OPERATIONS/i);
+  if (cost.length) {
+    $('lg-rp-cost').innerHTML = cost.map(c => `<span><i style="background:var(${c.col})"></i>${c.lab}</span>`).join('') + (rev ? `<span><i style="background:var(--green)"></i>Revenue from operations</span>` : '');
+    stackChart($('c-rp-cost'), Y, cost.map(c => ({ vals: c.s.v, color: css(c.col), label: c.lab })), rev ? { vals: rev.v, color: css('--green'), label: 'Revenue from operations' } : null);
+    const i = Y.length - 1, tc = cost.reduce((a, c) => a + (c.s.v[i] || 0), 0), emp = cost[0].s.v[i];
+    $('cap-rp-cost').innerHTML = `Where the money goes, from the statement of profit and loss (₹ lakh). ${Y[i]}: cost ₹${fnum(tc)} lakh, of which staff ${(100 * emp / tc).toFixed(0)}%; revenue from operations ₹${fnum(rev?.v[i])} lakh covered ${(100 * (rev?.v[i] || 0) / tc).toFixed(0)}% of it.`;
+  }
+  // the explorer
+  const ps = [...new Set(SER.map(s => s.part))];
+  $('rp-part').innerHTML = `<option value="">All parts</option>` + ps.map(p => `<option value="${p}">${esc(P[p] || p)} (${SER.filter(s => s.part === p).length})</option>`).join('');
+  let open = null;
+  const render = () => {
+    const q = $('rp-q').value.trim().toLowerCase(), pt = $('rp-part').value, fo = $('rp-full').checked;
+    const words = q.split(/\s+/).filter(Boolean);
+    const rows = SER.map((s, i) => [s, i]).filter(([s]) => (!pt || s.part === pt) && (!fo || s.v.every(v => v != null))
+      && words.every(w => (s.label + ' ' + s.note + ' ' + (P[s.part] || '')).toLowerCase().includes(w)));
+    $('rp-count').textContent = `${fnum(rows.length)} series` + (rows.length > 400 ? ' (first 400 shown; search to narrow)' : '');
+    $('t-rp').innerHTML = `<tr><th>Item</th><th>${shortY(Y[0])} → ${shortY(Y[Y.length - 1])}</th><th class="n">${Y[Y.length - 1]}</th><th class="n">Years</th></tr>`
+      + rows.slice(0, 400).map(([s, i]) => {
+        const last = [...s.v].reverse().find(v => v != null), ny = s.v.filter(v => v != null).length;
+        return `<tr class="row" data-i="${i}"><td>${esc(s.label)}${s.restated ? ' <span title="a later report restated some years">↻</span>' : ''}<div class="rnote">${esc(P[s.part] || s.part)}${s.note ? ' · ' + esc(s.note.toLowerCase()) : ''}</div></td><td class="sp">${spark(s.v)}</td><td class="n">${s.v[s.v.length - 1] == null ? '<span class="part">' + fnum(last) + '</span>' : fnum(last)}</td><td class="n">${ny}</td></tr>`
+          + (open === i ? `<tr class="det"><td colspan="4"><svg class="chart" id="c-rp-one"></svg><div class="scroll"><table><tr>${Y.map(y => `<th class="n">${shortY(y)}</th>`).join('')}</tr><tr>${s.v.map((v, k) => `<td class="n" title="${esc(s.src[k] || '')}">${fnum(v)}</td>`).join('')}</tr><tr>${s.src.map(x => `<td class="n" style="font-size:10.5px;color:var(--faint)">${x ? esc(x.replace(/^MTC_(\d+\w\w)_ANNUAL_REPORT_/, '$1 ').replace('.pdf', '')) : ''}</td>`).join('')}</tr></table></div></td></tr>` : '');
+      }).join('');
+    if (open != null && $('c-rp-one')) { const s = SER[open]; catChart($('c-rp-one'), Y, [], { bars: [{ vals: s.v, label: s.label, colorOf: v => v < 0 ? css('--red') : css('--blue') }], h: 200 }); }
+  };
+  $('t-rp').addEventListener('click', e => { const tr = e.target.closest('tr.row'); if (!tr) return; const i = +tr.dataset.i; open = open === i ? null : i; render(); });
+  ['rp-q', 'rp-part', 'rp-full'].forEach(id => $(id).addEventListener('input', () => { open = null; render(); }));
+  render();
+  // multi-column tables, loaded when opened
+  let T = null;
+  $('rp-tables-card').addEventListener('toggle', () => {
+    if (!$('rp-tables-card').open || T) return;
+    fetch('reports_tables.json?t=' + Math.floor(Date.now() / 3600000)).then(r => r.json()).then(t => {
+      T = t; const reps = Object.keys(T).sort().reverse();
+      $('rp-rep').innerHTML = reps.map(r => `<option value="${r}">${esc(r.replace(/^MTC_(\d+\w\w)_ANNUAL_REPORT_/, '$1 report, ').replace('.pdf', ''))} (${T[r].length} rows)</option>`).join('');
+      const show = () => { const q = $('rp-tq').value.trim().toLowerCase(); $('t-rp-tables').innerHTML = '<tr><th>Page</th><th>Part</th><th>Row</th><th>Figures (as printed, left to right)</th></tr>' + T[$('rp-rep').value].filter(r => !q || (r[3] + ' ' + r[2]).toLowerCase().includes(q)).map(r => `<tr><td class="n">${r[0]}</td><td>${esc(P[r[1]] || r[1])}${r[2] ? '<div class="rnote">' + esc(r[2].toLowerCase()) + '</div>' : ''}</td><td style="white-space:normal;min-width:220px">${esc(r[3])}</td><td>${r[4].map(fnum).join(' · ')}</td></tr>`).join(''); };
+      $('rp-rep').onchange = show; $('rp-tq').oninput = show; show();
+    });
+  });
+}).catch(e => { $('rp-sub').textContent = 'Could not load the annual-report data.'; console.error(e); });
+</script>
+</body>
+</html>
