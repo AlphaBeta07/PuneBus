@@ -1,0 +1,8 @@
+{
+  "areaVisibility": true,
+  "subwayAccessTime": 2.0,
+  "osmDefaults": {
+    "timeZone": "Asia/Kolkata"
+  },
+  "dataImportReport": true
+}

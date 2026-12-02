@@ -3,6 +3,8 @@ services:
     name: punebus-pmpml
     runtime: docker
     dockerfilePath: ./Dockerfile
+    # Change to 'starter' for platform-guaranteed 24/7 uptime without 15-min idle sleep.
+    # On 'free', external monitors (UptimeRobot / Better Stack) can poll /ping or /api/health.
     plan: free
     healthCheckPath: /api/health
     envVars:

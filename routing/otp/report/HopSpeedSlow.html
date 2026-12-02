@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<title>Graph report for OTP Graph</title>
+<meta charset="utf-8">
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/purecss@3.0.0/build/pure-min.css" integrity="sha384-X38yfunGUhNzHpBaEBsWLO+A0HDYOQi8ufWDkZ0k9e0eXz/tH3II7uKZ9msv++Ls" crossorigin="anonymous">
+<style>.pure-button{margin-bottom:4px;}</style>
+</head><body>
+<h1>OpenTripPlanner data import issue log HopSpeedSlow</h1>
+<h2>Graph report for <em>graph.obj</em></h2>
+<p>
+<a class='pure-button button-allwaysofelevatornodeonsamelevel' href="AllWaysOfElevatorNodeOnSameLevel.html" style='background-color: #FFFF80;'>AllWaysOfElevatorNodeOnSameLevel</a>
+<a class='pure-button button-areatoocomplicated' href="AreaTooComplicated.html" style='background-color: #FFD0FF;'>AreaTooComplicated</a>
+<a class='pure-button button-barrierintersectinghighway' href="BarrierIntersectingHighway.html" style='background-color: #90C8FF;'>BarrierIntersectingHighway</a>
+<a class='pure-button button-floornumberunknownassumedgroundlevel' href="FloorNumberUnknownAssumedGroundLevel.html" style='background-color: #FFE060;'>FloorNumberUnknownAssumedGroundLevel</a>
+<a class='pure-button button-graphconnectivity' href="GraphConnectivity.html" style='background-color: #B0FF40;'>GraphConnectivity</a>
+<a class='pure-button button-graphislandbicycle' href="GraphIslandBICYCLE.html" style='background-color: #FF80FF;'>GraphIslandBICYCLE</a>
+<a class='pure-button button-graphislandbicyclenothroughtraffic' href="GraphIslandBICYCLENoThroughTraffic.html" style='background-color: #70A0FF;'>GraphIslandBICYCLENoThroughTraffic</a>
+<a class='pure-button button-graphislandcar' href="GraphIslandCAR.html" style='background-color: #FFC000;'>GraphIslandCAR</a>
+<a class='pure-button button-graphislandcarnothroughtraffic' href="GraphIslandCARNoThroughTraffic.html" style='background-color: #80FF40;'>GraphIslandCARNoThroughTraffic</a>
+<a class='pure-button button-graphislandwalk' href="GraphIslandWALK.html" style='background-color: #FFB0FF;'>GraphIslandWALK</a>
+<a class='pure-button button-graphislandwalknothroughtraffic' href="GraphIslandWALKNoThroughTraffic.html" style='background-color: #90E0FF;'>GraphIslandWALKNoThroughTraffic</a>
+<a class='pure-button button-hopspeedfast' href="HopSpeedFast.html" style='background-color: #FFA000;'>HopSpeedFast</a>
+<button class='pure-button pure-button-disabled button-hopspeedslow' style='background-color: #E0FF70;'>HopSpeedSlow</button>
+<a class='pure-button button-hopzerodistance' href="HopZeroDistance.html" style='background-color: #D0A0FF;'>HopZeroDistance</a>
+<a class='pure-button button-isolatedparkandride' href="IsolatedParkAndRide.html" style='background-color: #B0FFFF;'>IsolatedParkAndRide</a>
+<a class='pure-button button-isolatedstop' href="IsolatedStop.html" style='background-color: #FF8080;'>IsolatedStop</a>
+<a class='pure-button button-onlyoneconnectiontoelevatornode' href="OnlyOneConnectionToElevatorNode.html" style='background-color: #40FF40;'>OnlyOneConnectionToElevatorNode</a>
+<a class='pure-button button-prunedstopisland' href="PrunedStopIsland.html" style='background-color: #A090FF;'>PrunedStopIsland</a>
+<a class='pure-button button-shapegeometrytoofar' href="ShapeGeometryTooFar.html" style='background-color: #90FFE0;'>ShapeGeometryTooFar</a>
+<a class='pure-button button-turnrestrictionbad' href="TurnRestrictionBad.html" style='background-color: #FF60B0;'>TurnRestrictionBad</a>
+<a class='pure-button button-unconnectedarea' href="UnconnectedArea.html" style='background-color: #70FFB0;'>UnconnectedArea</a>
+<a class='pure-button button-vertexwithoutedges' href="VertexWithoutEdges.html" style='background-color: #FFFF40;'>VertexWithoutEdges</a>
+</p>
+<a class="pure-button" href="./HopSpeedSlow.geojson">Open issues in a GeoJSON file</a><ul id="log">
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:66 trip 1:trip_920_2 stop sequence 13 between RegularStop{1:8179 Kudje Vasti / Kudjegaon} and RegularStop{1:8179 Kudje Vasti / Kudjegaon}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:66 trip 1:trip_920_2 stop sequence 35 between RegularStop{1:8202 Warje Malwadi / Warjegaon} and RegularStop{1:8202 Warje Malwadi / Warjegaon}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:66 trip 1:trip_920_0 stop sequence 13 between RegularStop{1:8179 Kudje Vasti / Kudjegaon} and RegularStop{1:8179 Kudje Vasti / Kudjegaon}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:66 trip 1:trip_920_0 stop sequence 35 between RegularStop{1:8202 Warje Malwadi / Warjegaon} and RegularStop{1:8202 Warje Malwadi / Warjegaon}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:66 trip 1:trip_920_1 stop sequence 13 between RegularStop{1:8179 Kudje Vasti / Kudjegaon} and RegularStop{1:8179 Kudje Vasti / Kudjegaon}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:66 trip 1:trip_920_1 stop sequence 35 between RegularStop{1:8202 Warje Malwadi / Warjegaon} and RegularStop{1:8202 Warje Malwadi / Warjegaon}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:104 trip 1:trip_14_8 stop sequence 21 between RegularStop{1:194 Rajaram Pul} and RegularStop{1:194 Rajaram Pul}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:104 trip 1:trip_14_9 stop sequence 21 between RegularStop{1:194 Rajaram Pul} and RegularStop{1:194 Rajaram Pul}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:104 trip 1:trip_14_6 stop sequence 21 between RegularStop{1:194 Rajaram Pul} and RegularStop{1:194 Rajaram Pul}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:104 trip 1:trip_14_7 stop sequence 21 between RegularStop{1:194 Rajaram Pul} and RegularStop{1:194 Rajaram Pul}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:104 trip 1:trip_14_4 stop sequence 21 between RegularStop{1:194 Rajaram Pul} and RegularStop{1:194 Rajaram Pul}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:104 trip 1:trip_14_5 stop sequence 21 between RegularStop{1:194 Rajaram Pul} and RegularStop{1:194 Rajaram Pul}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:104 trip 1:trip_14_2 stop sequence 21 between RegularStop{1:194 Rajaram Pul} and RegularStop{1:194 Rajaram Pul}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:104 trip 1:trip_14_3 stop sequence 21 between RegularStop{1:194 Rajaram Pul} and RegularStop{1:194 Rajaram Pul}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:104 trip 1:trip_14_0 stop sequence 21 between RegularStop{1:194 Rajaram Pul} and RegularStop{1:194 Rajaram Pul}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:104 trip 1:trip_14_1 stop sequence 21 between RegularStop{1:194 Rajaram Pul} and RegularStop{1:194 Rajaram Pul}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:N15 trip 1:trip_1130_10 stop sequence 12 between RegularStop{1:5844 Nigdi Pawale Chowk} and RegularStop{1:5844 Nigdi Pawale Chowk}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:72 trip 1:trip_944_3 stop sequence 39 between RegularStop{1:285 Warje Malwadi} and RegularStop{1:285 Warje Malwadi}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:72 trip 1:trip_944_2 stop sequence 39 between RegularStop{1:285 Warje Malwadi} and RegularStop{1:285 Warje Malwadi}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:72 trip 1:trip_944_1 stop sequence 39 between RegularStop{1:285 Warje Malwadi} and RegularStop{1:285 Warje Malwadi}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:72 trip 1:trip_944_0 stop sequence 39 between RegularStop{1:285 Warje Malwadi} and RegularStop{1:285 Warje Malwadi}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:21 trip 1:trip_418_5 stop sequence 22 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:21 trip 1:trip_418_4 stop sequence 22 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:21 trip 1:trip_418_3 stop sequence 22 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:21 trip 1:trip_418_2 stop sequence 22 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:21 trip 1:trip_418_1 stop sequence 22 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:21 trip 1:trip_418_0 stop sequence 22 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:21 trip 1:trip_418_9 stop sequence 22 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:21 trip 1:trip_418_8 stop sequence 22 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:21 trip 1:trip_418_7 stop sequence 22 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:21 trip 1:trip_418_6 stop sequence 22 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:N15 trip 1:trip_1130_9 stop sequence 12 between RegularStop{1:5844 Nigdi Pawale Chowk} and RegularStop{1:5844 Nigdi Pawale Chowk}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:N15 trip 1:trip_1130_8 stop sequence 12 between RegularStop{1:5844 Nigdi Pawale Chowk} and RegularStop{1:5844 Nigdi Pawale Chowk}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:N15 trip 1:trip_1130_3 stop sequence 12 between RegularStop{1:5844 Nigdi Pawale Chowk} and RegularStop{1:5844 Nigdi Pawale Chowk}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:N15 trip 1:trip_1130_2 stop sequence 12 between RegularStop{1:5844 Nigdi Pawale Chowk} and RegularStop{1:5844 Nigdi Pawale Chowk}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:N15 trip 1:trip_1130_1 stop sequence 12 between RegularStop{1:5844 Nigdi Pawale Chowk} and RegularStop{1:5844 Nigdi Pawale Chowk}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:N15 trip 1:trip_1130_0 stop sequence 12 between RegularStop{1:5844 Nigdi Pawale Chowk} and RegularStop{1:5844 Nigdi Pawale Chowk}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:N15 trip 1:trip_1130_7 stop sequence 12 between RegularStop{1:5844 Nigdi Pawale Chowk} and RegularStop{1:5844 Nigdi Pawale Chowk}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:N15 trip 1:trip_1130_6 stop sequence 12 between RegularStop{1:5844 Nigdi Pawale Chowk} and RegularStop{1:5844 Nigdi Pawale Chowk}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:N15 trip 1:trip_1130_5 stop sequence 12 between RegularStop{1:5844 Nigdi Pawale Chowk} and RegularStop{1:5844 Nigdi Pawale Chowk}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:N15 trip 1:trip_1130_4 stop sequence 12 between RegularStop{1:5844 Nigdi Pawale Chowk} and RegularStop{1:5844 Nigdi Pawale Chowk}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:354 trip 1:trip_727_0 stop sequence 43 between RegularStop{1:7050 Govind Yashda Chowk / Pk Chowk} and RegularStop{1:7050 Govind Yashda Chowk / Pk Chowk}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:354 trip 1:trip_727_0 stop sequence 46 between RegularStop{1:6480 Kokane Chowk / Sindhupark Ganesh Mandir} and RegularStop{1:6480 Kokane Chowk / Sindhupark Ganesh Mandir}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:354 trip 1:trip_727_1 stop sequence 43 between RegularStop{1:7050 Govind Yashda Chowk / Pk Chowk} and RegularStop{1:7050 Govind Yashda Chowk / Pk Chowk}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:354 trip 1:trip_727_1 stop sequence 46 between RegularStop{1:6480 Kokane Chowk / Sindhupark Ganesh Mandir} and RegularStop{1:6480 Kokane Chowk / Sindhupark Ganesh Mandir}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:354 trip 1:trip_727_2 stop sequence 43 between RegularStop{1:7050 Govind Yashda Chowk / Pk Chowk} and RegularStop{1:7050 Govind Yashda Chowk / Pk Chowk}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:354 trip 1:trip_727_2 stop sequence 46 between RegularStop{1:6480 Kokane Chowk / Sindhupark Ganesh Mandir} and RegularStop{1:6480 Kokane Chowk / Sindhupark Ganesh Mandir}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:354 trip 1:trip_727_3 stop sequence 43 between RegularStop{1:7050 Govind Yashda Chowk / Pk Chowk} and RegularStop{1:7050 Govind Yashda Chowk / Pk Chowk}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:354 trip 1:trip_727_3 stop sequence 46 between RegularStop{1:6480 Kokane Chowk / Sindhupark Ganesh Mandir} and RegularStop{1:6480 Kokane Chowk / Sindhupark Ganesh Mandir}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:354 trip 1:trip_727_4 stop sequence 43 between RegularStop{1:7050 Govind Yashda Chowk / Pk Chowk} and RegularStop{1:7050 Govind Yashda Chowk / Pk Chowk}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:354 trip 1:trip_727_4 stop sequence 46 between RegularStop{1:6480 Kokane Chowk / Sindhupark Ganesh Mandir} and RegularStop{1:6480 Kokane Chowk / Sindhupark Ganesh Mandir}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:354 trip 1:trip_727_5 stop sequence 43 between RegularStop{1:7050 Govind Yashda Chowk / Pk Chowk} and RegularStop{1:7050 Govind Yashda Chowk / Pk Chowk}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:354 trip 1:trip_727_5 stop sequence 46 between RegularStop{1:6480 Kokane Chowk / Sindhupark Ganesh Mandir} and RegularStop{1:6480 Kokane Chowk / Sindhupark Ganesh Mandir}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:354 trip 1:trip_727_6 stop sequence 43 between RegularStop{1:7050 Govind Yashda Chowk / Pk Chowk} and RegularStop{1:7050 Govind Yashda Chowk / Pk Chowk}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:354 trip 1:trip_727_6 stop sequence 46 between RegularStop{1:6480 Kokane Chowk / Sindhupark Ganesh Mandir} and RegularStop{1:6480 Kokane Chowk / Sindhupark Ganesh Mandir}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:354 trip 1:trip_727_7 stop sequence 43 between RegularStop{1:7050 Govind Yashda Chowk / Pk Chowk} and RegularStop{1:7050 Govind Yashda Chowk / Pk Chowk}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:354 trip 1:trip_727_7 stop sequence 46 between RegularStop{1:6480 Kokane Chowk / Sindhupark Ganesh Mandir} and RegularStop{1:6480 Kokane Chowk / Sindhupark Ganesh Mandir}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:354 trip 1:trip_727_8 stop sequence 43 between RegularStop{1:7050 Govind Yashda Chowk / Pk Chowk} and RegularStop{1:7050 Govind Yashda Chowk / Pk Chowk}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:354 trip 1:trip_727_8 stop sequence 46 between RegularStop{1:6480 Kokane Chowk / Sindhupark Ganesh Mandir} and RegularStop{1:6480 Kokane Chowk / Sindhupark Ganesh Mandir}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:354 trip 1:trip_727_9 stop sequence 43 between RegularStop{1:7050 Govind Yashda Chowk / Pk Chowk} and RegularStop{1:7050 Govind Yashda Chowk / Pk Chowk}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:354 trip 1:trip_727_9 stop sequence 46 between RegularStop{1:6480 Kokane Chowk / Sindhupark Ganesh Mandir} and RegularStop{1:6480 Kokane Chowk / Sindhupark Ganesh Mandir}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:258 trip 1:trip_478_0 stop sequence 33 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:258 trip 1:trip_478_1 stop sequence 33 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:258 trip 1:trip_478_2 stop sequence 33 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:258 trip 1:trip_478_3 stop sequence 33 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:21 trip 1:trip_418_11 stop sequence 22 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:21 trip 1:trip_418_12 stop sequence 22 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:21 trip 1:trip_418_10 stop sequence 22 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:21 trip 1:trip_418_15 stop sequence 22 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:21 trip 1:trip_418_13 stop sequence 22 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:21 trip 1:trip_418_14 stop sequence 22 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:159 trip 1:trip_222_9 stop sequence 58 between RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar} and RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:159 trip 1:trip_222_8 stop sequence 58 between RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar} and RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:159 trip 1:trip_222_7 stop sequence 58 between RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar} and RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:159 trip 1:trip_222_2 stop sequence 58 between RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar} and RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:159 trip 1:trip_222_1 stop sequence 58 between RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar} and RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:159 trip 1:trip_222_0 stop sequence 58 between RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar} and RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:159 trip 1:trip_222_6 stop sequence 58 between RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar} and RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:159 trip 1:trip_222_5 stop sequence 58 between RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar} and RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:159 trip 1:trip_222_4 stop sequence 58 between RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar} and RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:159 trip 1:trip_222_3 stop sequence 58 between RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar} and RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:141 trip 1:trip_150_1 stop sequence 18 between RegularStop{1:1789 Gangadham Corner} and RegularStop{1:1789 Gangadham Corner}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:141 trip 1:trip_150_2 stop sequence 18 between RegularStop{1:1789 Gangadham Corner} and RegularStop{1:1789 Gangadham Corner}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:141 trip 1:trip_150_3 stop sequence 18 between RegularStop{1:1789 Gangadham Corner} and RegularStop{1:1789 Gangadham Corner}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:141 trip 1:trip_150_0 stop sequence 18 between RegularStop{1:1789 Gangadham Corner} and RegularStop{1:1789 Gangadham Corner}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:164 trip 1:trip_246_0 stop sequence 58 between RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar} and RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:164 trip 1:trip_246_3 stop sequence 58 between RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar} and RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:164 trip 1:trip_246_4 stop sequence 58 between RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar} and RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:164 trip 1:trip_246_1 stop sequence 58 between RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar} and RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:164 trip 1:trip_246_2 stop sequence 58 between RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar} and RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:186 trip 1:trip_318_0 stop sequence 12 between RegularStop{1:3524 Jspm College} and RegularStop{1:3524 Jspm College}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:186 trip 1:trip_318_2 stop sequence 12 between RegularStop{1:3524 Jspm College} and RegularStop{1:3524 Jspm College}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:186 trip 1:trip_318_1 stop sequence 12 between RegularStop{1:3524 Jspm College} and RegularStop{1:3524 Jspm College}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:186 trip 1:trip_318_4 stop sequence 12 between RegularStop{1:3524 Jspm College} and RegularStop{1:3524 Jspm College}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:186 trip 1:trip_318_3 stop sequence 12 between RegularStop{1:3524 Jspm College} and RegularStop{1:3524 Jspm College}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:186 trip 1:trip_318_6 stop sequence 12 between RegularStop{1:3524 Jspm College} and RegularStop{1:3524 Jspm College}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:186 trip 1:trip_318_5 stop sequence 12 between RegularStop{1:3524 Jspm College} and RegularStop{1:3524 Jspm College}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:104 trip 1:trip_14_10 stop sequence 21 between RegularStop{1:194 Rajaram Pul} and RegularStop{1:194 Rajaram Pul}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:104 trip 1:trip_14_11 stop sequence 21 between RegularStop{1:194 Rajaram Pul} and RegularStop{1:194 Rajaram Pul}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:104 trip 1:trip_14_12 stop sequence 21 between RegularStop{1:194 Rajaram Pul} and RegularStop{1:194 Rajaram Pul}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:256 trip 1:trip_472_3 stop sequence 27 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:256 trip 1:trip_472_2 stop sequence 27 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:256 trip 1:trip_472_5 stop sequence 27 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:256 trip 1:trip_472_4 stop sequence 27 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:256 trip 1:trip_472_7 stop sequence 27 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:256 trip 1:trip_472_6 stop sequence 27 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:256 trip 1:trip_472_9 stop sequence 27 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:256 trip 1:trip_472_8 stop sequence 27 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:256 trip 1:trip_472_1 stop sequence 27 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:256 trip 1:trip_472_0 stop sequence 27 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:186 trip 1:trip_317_1 stop sequence 1 between RegularStop{1:3498 Jspm College} and RegularStop{1:3498 Jspm College}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:186 trip 1:trip_317_0 stop sequence 1 between RegularStop{1:3498 Jspm College} and RegularStop{1:3498 Jspm College}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:186 trip 1:trip_317_3 stop sequence 1 between RegularStop{1:3498 Jspm College} and RegularStop{1:3498 Jspm College}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:186 trip 1:trip_317_2 stop sequence 1 between RegularStop{1:3498 Jspm College} and RegularStop{1:3498 Jspm College}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:186 trip 1:trip_317_5 stop sequence 1 between RegularStop{1:3498 Jspm College} and RegularStop{1:3498 Jspm College}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:186 trip 1:trip_317_4 stop sequence 1 between RegularStop{1:3498 Jspm College} and RegularStop{1:3498 Jspm College}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:159 trip 1:trip_222_10 stop sequence 58 between RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar} and RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:159 trip 1:trip_222_11 stop sequence 58 between RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar} and RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:159 trip 1:trip_222_16 stop sequence 58 between RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar} and RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:159 trip 1:trip_222_17 stop sequence 58 between RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar} and RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:159 trip 1:trip_222_18 stop sequence 58 between RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar} and RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:159 trip 1:trip_222_19 stop sequence 58 between RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar} and RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:159 trip 1:trip_222_12 stop sequence 58 between RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar} and RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:159 trip 1:trip_222_13 stop sequence 58 between RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar} and RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:159 trip 1:trip_222_14 stop sequence 58 between RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar} and RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:159 trip 1:trip_222_15 stop sequence 58 between RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar} and RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:159 trip 1:trip_222_30 stop sequence 58 between RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar} and RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:159 trip 1:trip_222_31 stop sequence 58 between RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar} and RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:159 trip 1:trip_222_32 stop sequence 58 between RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar} and RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:159 trip 1:trip_222_33 stop sequence 58 between RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar} and RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:159 trip 1:trip_222_34 stop sequence 58 between RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar} and RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:159 trip 1:trip_222_35 stop sequence 58 between RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar} and RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:159 trip 1:trip_222_20 stop sequence 58 between RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar} and RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:159 trip 1:trip_222_21 stop sequence 58 between RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar} and RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:159 trip 1:trip_222_22 stop sequence 58 between RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar} and RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:159 trip 1:trip_222_27 stop sequence 58 between RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar} and RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:159 trip 1:trip_222_28 stop sequence 58 between RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar} and RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:159 trip 1:trip_222_29 stop sequence 58 between RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar} and RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:159 trip 1:trip_222_23 stop sequence 58 between RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar} and RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:159 trip 1:trip_222_24 stop sequence 58 between RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar} and RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:159 trip 1:trip_222_25 stop sequence 58 between RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar} and RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:159 trip 1:trip_222_26 stop sequence 58 between RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar} and RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:70 trip 1:trip_939_2 stop sequence 82 between RegularStop{1:8271 Dagde Patil Farm} and RegularStop{1:8272 Vitthal Kamat Hotel}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:70 trip 1:trip_939_0 stop sequence 82 between RegularStop{1:8271 Dagde Patil Farm} and RegularStop{1:8272 Vitthal Kamat Hotel}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:70 trip 1:trip_939_1 stop sequence 82 between RegularStop{1:8271 Dagde Patil Farm} and RegularStop{1:8272 Vitthal Kamat Hotel}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:41 trip 1:trip_840_1 stop sequence 22 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:41 trip 1:trip_840_0 stop sequence 22 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:256 trip 1:trip_472_13 stop sequence 27 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:256 trip 1:trip_472_14 stop sequence 27 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:256 trip 1:trip_472_15 stop sequence 27 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:256 trip 1:trip_472_16 stop sequence 27 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:256 trip 1:trip_472_10 stop sequence 27 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:256 trip 1:trip_472_11 stop sequence 27 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:256 trip 1:trip_472_12 stop sequence 27 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:256 trip 1:trip_472_17 stop sequence 27 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:256 trip 1:trip_472_18 stop sequence 27 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:256 trip 1:trip_472_19 stop sequence 27 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:256 trip 1:trip_472_20 stop sequence 27 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:256 trip 1:trip_472_21 stop sequence 27 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:256 trip 1:trip_472_22 stop sequence 27 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:256 trip 1:trip_472_23 stop sequence 27 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:140A trip 1:trip_146_0 stop sequence 18 between RegularStop{1:1789 Gangadham Corner} and RegularStop{1:1789 Gangadham Corner}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:140A trip 1:trip_146_1 stop sequence 18 between RegularStop{1:1789 Gangadham Corner} and RegularStop{1:1789 Gangadham Corner}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:66 trip 1:trip_921_1 stop sequence 55 between RegularStop{1:8179 Kudje Vasti / Kudjegaon} and RegularStop{1:8179 Kudje Vasti / Kudjegaon}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:66 trip 1:trip_921_0 stop sequence 55 between RegularStop{1:8179 Kudje Vasti / Kudjegaon} and RegularStop{1:8179 Kudje Vasti / Kudjegaon}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:227A trip 1:trip_432_4 stop sequence 12 between RegularStop{1:4589 Hotel Turning Point / Hotel Nisarg} and RegularStop{1:4589 Hotel Turning Point / Hotel Nisarg}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:227A trip 1:trip_432_5 stop sequence 12 between RegularStop{1:4589 Hotel Turning Point / Hotel Nisarg} and RegularStop{1:4589 Hotel Turning Point / Hotel Nisarg}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:227A trip 1:trip_432_2 stop sequence 12 between RegularStop{1:4589 Hotel Turning Point / Hotel Nisarg} and RegularStop{1:4589 Hotel Turning Point / Hotel Nisarg}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:227A trip 1:trip_432_3 stop sequence 12 between RegularStop{1:4589 Hotel Turning Point / Hotel Nisarg} and RegularStop{1:4589 Hotel Turning Point / Hotel Nisarg}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:227A trip 1:trip_432_0 stop sequence 12 between RegularStop{1:4589 Hotel Turning Point / Hotel Nisarg} and RegularStop{1:4589 Hotel Turning Point / Hotel Nisarg}.</li>
+<li>Very slow speed of 0.00 kph over 0.0m on route 1:227A trip 1:trip_432_1 stop sequence 12 between RegularStop{1:4589 Hotel Turning Point / Hotel Nisarg} and RegularStop{1:4589 Hotel Turning Point / Hotel Nisarg}.</li>
+<li>Very slow speed of 0.09 kph over 13.9m on route 1:213 trip 1:trip_400_5 stop sequence 21 between RegularStop{1:4298 St Stand Valhegaon} and RegularStop{1:4299 Panyachi Taki Valhe}.</li>
+<li>Very slow speed of 0.09 kph over 13.9m on route 1:213 trip 1:trip_400_6 stop sequence 21 between RegularStop{1:4298 St Stand Valhegaon} and RegularStop{1:4299 Panyachi Taki Valhe}.</li>
+<li>Very slow speed of 0.09 kph over 13.9m on route 1:213 trip 1:trip_400_1 stop sequence 21 between RegularStop{1:4298 St Stand Valhegaon} and RegularStop{1:4299 Panyachi Taki Valhe}.</li>
+<li>Very slow speed of 0.09 kph over 13.9m on route 1:213 trip 1:trip_400_2 stop sequence 21 between RegularStop{1:4298 St Stand Valhegaon} and RegularStop{1:4299 Panyachi Taki Valhe}.</li>
+<li>Very slow speed of 0.09 kph over 13.9m on route 1:213 trip 1:trip_400_3 stop sequence 21 between RegularStop{1:4298 St Stand Valhegaon} and RegularStop{1:4299 Panyachi Taki Valhe}.</li>
+<li>Very slow speed of 0.09 kph over 13.9m on route 1:213 trip 1:trip_400_4 stop sequence 21 between RegularStop{1:4298 St Stand Valhegaon} and RegularStop{1:4299 Panyachi Taki Valhe}.</li>
+<li>Very slow speed of 0.09 kph over 13.9m on route 1:213 trip 1:trip_400_0 stop sequence 21 between RegularStop{1:4298 St Stand Valhegaon} and RegularStop{1:4299 Panyachi Taki Valhe}.</li>
+<li>Very slow speed of 0.08 kph over 262.9m on route 1:374A trip 1:trip_814_9 stop sequence 17 between RegularStop{1:7638 Gahunje Phata} and RegularStop{1:7639 Vaman Bhau Housing Society}.</li>
+<li>Very slow speed of 0.08 kph over 262.9m on route 1:374A trip 1:trip_814_8 stop sequence 17 between RegularStop{1:7638 Gahunje Phata} and RegularStop{1:7639 Vaman Bhau Housing Society}.</li>
+<li>Very slow speed of 0.08 kph over 262.9m on route 1:374A trip 1:trip_814_7 stop sequence 17 between RegularStop{1:7638 Gahunje Phata} and RegularStop{1:7639 Vaman Bhau Housing Society}.</li>
+<li>Very slow speed of 0.08 kph over 262.9m on route 1:374A trip 1:trip_814_6 stop sequence 17 between RegularStop{1:7638 Gahunje Phata} and RegularStop{1:7639 Vaman Bhau Housing Society}.</li>
+<li>Very slow speed of 0.08 kph over 262.9m on route 1:374A trip 1:trip_814_5 stop sequence 17 between RegularStop{1:7638 Gahunje Phata} and RegularStop{1:7639 Vaman Bhau Housing Society}.</li>
+<li>Very slow speed of 0.08 kph over 262.9m on route 1:374A trip 1:trip_814_4 stop sequence 17 between RegularStop{1:7638 Gahunje Phata} and RegularStop{1:7639 Vaman Bhau Housing Society}.</li>
+<li>Very slow speed of 0.08 kph over 262.9m on route 1:374A trip 1:trip_814_3 stop sequence 17 between RegularStop{1:7638 Gahunje Phata} and RegularStop{1:7639 Vaman Bhau Housing Society}.</li>
+<li>Very slow speed of 0.08 kph over 262.9m on route 1:374A trip 1:trip_814_2 stop sequence 17 between RegularStop{1:7638 Gahunje Phata} and RegularStop{1:7639 Vaman Bhau Housing Society}.</li>
+<li>Very slow speed of 0.08 kph over 262.9m on route 1:374A trip 1:trip_814_1 stop sequence 17 between RegularStop{1:7638 Gahunje Phata} and RegularStop{1:7639 Vaman Bhau Housing Society}.</li>
+<li>Very slow speed of 0.08 kph over 262.9m on route 1:374A trip 1:trip_814_0 stop sequence 17 between RegularStop{1:7638 Gahunje Phata} and RegularStop{1:7639 Vaman Bhau Housing Society}.</li>
+<li>Very slow speed of 0.17 kph over 602.5m on route 1:374A trip 1:trip_813_7 stop sequence 11 between RegularStop{1:5933 Bank Of India Dehuroad} and RegularStop{1:7259 Ordinance Factory}.</li>
+<li>Very slow speed of 0.17 kph over 602.5m on route 1:374A trip 1:trip_813_6 stop sequence 11 between RegularStop{1:5933 Bank Of India Dehuroad} and RegularStop{1:7259 Ordinance Factory}.</li>
+<li>Very slow speed of 0.17 kph over 602.5m on route 1:374A trip 1:trip_813_5 stop sequence 11 between RegularStop{1:5933 Bank Of India Dehuroad} and RegularStop{1:7259 Ordinance Factory}.</li>
+<li>Very slow speed of 0.17 kph over 602.5m on route 1:374A trip 1:trip_813_4 stop sequence 11 between RegularStop{1:5933 Bank Of India Dehuroad} and RegularStop{1:7259 Ordinance Factory}.</li>
+<li>Very slow speed of 0.17 kph over 602.5m on route 1:374A trip 1:trip_813_3 stop sequence 11 between RegularStop{1:5933 Bank Of India Dehuroad} and RegularStop{1:7259 Ordinance Factory}.</li>
+<li>Very slow speed of 0.17 kph over 602.5m on route 1:374A trip 1:trip_813_2 stop sequence 11 between RegularStop{1:5933 Bank Of India Dehuroad} and RegularStop{1:7259 Ordinance Factory}.</li>
+<li>Very slow speed of 0.17 kph over 602.5m on route 1:374A trip 1:trip_813_1 stop sequence 11 between RegularStop{1:5933 Bank Of India Dehuroad} and RegularStop{1:7259 Ordinance Factory}.</li>
+<li>Very slow speed of 0.17 kph over 602.5m on route 1:374A trip 1:trip_813_0 stop sequence 11 between RegularStop{1:5933 Bank Of India Dehuroad} and RegularStop{1:7259 Ordinance Factory}.</li>
+<li>Very slow speed of 0.17 kph over 602.5m on route 1:374 trip 1:trip_815_10 stop sequence 10 between RegularStop{1:5933 Bank Of India Dehuroad} and RegularStop{1:7259 Ordinance Factory}.</li>
+<li>Very slow speed of 0.17 kph over 602.5m on route 1:374 trip 1:trip_815_11 stop sequence 10 between RegularStop{1:5933 Bank Of India Dehuroad} and RegularStop{1:7259 Ordinance Factory}.</li>
+<li>Very slow speed of 0.17 kph over 602.5m on route 1:374 trip 1:trip_815_12 stop sequence 10 between RegularStop{1:5933 Bank Of India Dehuroad} and RegularStop{1:7259 Ordinance Factory}.</li>
+<li>Very slow speed of 0.17 kph over 602.5m on route 1:374 trip 1:trip_815_13 stop sequence 10 between RegularStop{1:5933 Bank Of India Dehuroad} and RegularStop{1:7259 Ordinance Factory}.</li>
+<li>Very slow speed of 0.17 kph over 602.5m on route 1:374 trip 1:trip_815_14 stop sequence 10 between RegularStop{1:5933 Bank Of India Dehuroad} and RegularStop{1:7259 Ordinance Factory}.</li>
+<li>Very slow speed of 0.17 kph over 602.5m on route 1:374 trip 1:trip_815_15 stop sequence 10 between RegularStop{1:5933 Bank Of India Dehuroad} and RegularStop{1:7259 Ordinance Factory}.</li>
+<li>Very slow speed of 0.16 kph over 44.8m on route 1:227 trip 1:trip_435_1 stop sequence 69 between RegularStop{1:4712 Datta Mandir Marnewadi Road} and RegularStop{1:4707 Marnewadi}.</li>
+<li>Very slow speed of 0.16 kph over 44.8m on route 1:227 trip 1:trip_435_0 stop sequence 69 between RegularStop{1:4712 Datta Mandir Marnewadi Road} and RegularStop{1:4707 Marnewadi}.</li>
+<li>Very slow speed of 0.17 kph over 602.5m on route 1:374 trip 1:trip_815_9 stop sequence 10 between RegularStop{1:5933 Bank Of India Dehuroad} and RegularStop{1:7259 Ordinance Factory}.</li>
+<li>Very slow speed of 0.17 kph over 602.5m on route 1:374 trip 1:trip_815_8 stop sequence 10 between RegularStop{1:5933 Bank Of India Dehuroad} and RegularStop{1:7259 Ordinance Factory}.</li>
+<li>Very slow speed of 0.17 kph over 602.5m on route 1:374 trip 1:trip_815_7 stop sequence 10 between RegularStop{1:5933 Bank Of India Dehuroad} and RegularStop{1:7259 Ordinance Factory}.</li>
+<li>Very slow speed of 0.17 kph over 602.5m on route 1:374 trip 1:trip_815_6 stop sequence 10 between RegularStop{1:5933 Bank Of India Dehuroad} and RegularStop{1:7259 Ordinance Factory}.</li>
+<li>Very slow speed of 0.17 kph over 602.5m on route 1:374 trip 1:trip_815_5 stop sequence 10 between RegularStop{1:5933 Bank Of India Dehuroad} and RegularStop{1:7259 Ordinance Factory}.</li>
+<li>Very slow speed of 0.17 kph over 602.5m on route 1:374 trip 1:trip_815_4 stop sequence 10 between RegularStop{1:5933 Bank Of India Dehuroad} and RegularStop{1:7259 Ordinance Factory}.</li>
+<li>Very slow speed of 0.17 kph over 602.5m on route 1:374 trip 1:trip_815_3 stop sequence 10 between RegularStop{1:5933 Bank Of India Dehuroad} and RegularStop{1:7259 Ordinance Factory}.</li>
+<li>Very slow speed of 0.17 kph over 602.5m on route 1:374 trip 1:trip_815_2 stop sequence 10 between RegularStop{1:5933 Bank Of India Dehuroad} and RegularStop{1:7259 Ordinance Factory}.</li>
+<li>Very slow speed of 0.17 kph over 602.5m on route 1:374 trip 1:trip_815_1 stop sequence 10 between RegularStop{1:5933 Bank Of India Dehuroad} and RegularStop{1:7259 Ordinance Factory}.</li>
+<li>Very slow speed of 0.17 kph over 602.5m on route 1:374 trip 1:trip_815_0 stop sequence 10 between RegularStop{1:5933 Bank Of India Dehuroad} and RegularStop{1:7259 Ordinance Factory}.</li>
+<li>Very slow speed of 0.19 kph over 634.4m on route 1:374 trip 1:trip_816_14 stop sequence 17 between RegularStop{1:7638 Gahunje Phata} and RegularStop{1:7644 Saikunj Society}.</li>
+<li>Very slow speed of 0.19 kph over 634.4m on route 1:374 trip 1:trip_816_13 stop sequence 17 between RegularStop{1:7638 Gahunje Phata} and RegularStop{1:7644 Saikunj Society}.</li>
+<li>Very slow speed of 0.19 kph over 634.4m on route 1:374 trip 1:trip_816_12 stop sequence 17 between RegularStop{1:7638 Gahunje Phata} and RegularStop{1:7644 Saikunj Society}.</li>
+<li>Very slow speed of 0.19 kph over 634.4m on route 1:374 trip 1:trip_816_11 stop sequence 17 between RegularStop{1:7638 Gahunje Phata} and RegularStop{1:7644 Saikunj Society}.</li>
+<li>Very slow speed of 0.19 kph over 634.4m on route 1:374 trip 1:trip_816_10 stop sequence 17 between RegularStop{1:7638 Gahunje Phata} and RegularStop{1:7644 Saikunj Society}.</li>
+<li>Very slow speed of 0.19 kph over 634.4m on route 1:374 trip 1:trip_816_19 stop sequence 17 between RegularStop{1:7638 Gahunje Phata} and RegularStop{1:7644 Saikunj Society}.</li>
+<li>Very slow speed of 0.19 kph over 634.4m on route 1:374 trip 1:trip_816_18 stop sequence 17 between RegularStop{1:7638 Gahunje Phata} and RegularStop{1:7644 Saikunj Society}.</li>
+<li>Very slow speed of 0.19 kph over 634.4m on route 1:374 trip 1:trip_816_17 stop sequence 17 between RegularStop{1:7638 Gahunje Phata} and RegularStop{1:7644 Saikunj Society}.</li>
+<li>Very slow speed of 0.19 kph over 634.4m on route 1:374 trip 1:trip_816_16 stop sequence 17 between RegularStop{1:7638 Gahunje Phata} and RegularStop{1:7644 Saikunj Society}.</li>
+<li>Very slow speed of 0.19 kph over 634.4m on route 1:374 trip 1:trip_816_15 stop sequence 17 between RegularStop{1:7638 Gahunje Phata} and RegularStop{1:7644 Saikunj Society}.</li>
+<li>Very slow speed of 0.19 kph over 634.4m on route 1:374 trip 1:trip_816_9 stop sequence 17 between RegularStop{1:7638 Gahunje Phata} and RegularStop{1:7644 Saikunj Society}.</li>
+<li>Very slow speed of 0.19 kph over 634.4m on route 1:374 trip 1:trip_816_8 stop sequence 17 between RegularStop{1:7638 Gahunje Phata} and RegularStop{1:7644 Saikunj Society}.</li>
+<li>Very slow speed of 0.19 kph over 634.4m on route 1:374 trip 1:trip_816_7 stop sequence 17 between RegularStop{1:7638 Gahunje Phata} and RegularStop{1:7644 Saikunj Society}.</li>
+<li>Very slow speed of 0.19 kph over 634.4m on route 1:374 trip 1:trip_816_6 stop sequence 17 between RegularStop{1:7638 Gahunje Phata} and RegularStop{1:7644 Saikunj Society}.</li>
+<li>Very slow speed of 0.19 kph over 634.4m on route 1:374 trip 1:trip_816_5 stop sequence 17 between RegularStop{1:7638 Gahunje Phata} and RegularStop{1:7644 Saikunj Society}.</li>
+<li>Very slow speed of 0.19 kph over 634.4m on route 1:374 trip 1:trip_816_4 stop sequence 17 between RegularStop{1:7638 Gahunje Phata} and RegularStop{1:7644 Saikunj Society}.</li>
+<li>Very slow speed of 0.19 kph over 634.4m on route 1:374 trip 1:trip_816_3 stop sequence 17 between RegularStop{1:7638 Gahunje Phata} and RegularStop{1:7644 Saikunj Society}.</li>
+<li>Very slow speed of 0.19 kph over 634.4m on route 1:374 trip 1:trip_816_2 stop sequence 17 between RegularStop{1:7638 Gahunje Phata} and RegularStop{1:7644 Saikunj Society}.</li>
+<li>Very slow speed of 0.19 kph over 634.4m on route 1:374 trip 1:trip_816_1 stop sequence 17 between RegularStop{1:7638 Gahunje Phata} and RegularStop{1:7644 Saikunj Society}.</li>
+<li>Very slow speed of 0.19 kph over 634.4m on route 1:374 trip 1:trip_816_0 stop sequence 17 between RegularStop{1:7638 Gahunje Phata} and RegularStop{1:7644 Saikunj Society}.</li>
+<li>Very slow speed of 0.38 kph over 15.3m on route 1:50 trip 1:trip_866_11 stop sequence 4 between RegularStop{1:7815 Golewadi} and RegularStop{1:7871 Sinhagad Hotel}.</li>
+<li>Very slow speed of 0.38 kph over 15.3m on route 1:50 trip 1:trip_866_10 stop sequence 4 between RegularStop{1:7815 Golewadi} and RegularStop{1:7871 Sinhagad Hotel}.</li>
+<li>Very slow speed of 0.38 kph over 15.3m on route 1:50 trip 1:trip_866_2 stop sequence 4 between RegularStop{1:7815 Golewadi} and RegularStop{1:7871 Sinhagad Hotel}.</li>
+<li>Very slow speed of 0.38 kph over 15.3m on route 1:50 trip 1:trip_866_1 stop sequence 4 between RegularStop{1:7815 Golewadi} and RegularStop{1:7871 Sinhagad Hotel}.</li>
+<li>Very slow speed of 0.38 kph over 15.3m on route 1:50 trip 1:trip_866_4 stop sequence 4 between RegularStop{1:7815 Golewadi} and RegularStop{1:7871 Sinhagad Hotel}.</li>
+<li>Very slow speed of 0.38 kph over 15.3m on route 1:50 trip 1:trip_866_3 stop sequence 4 between RegularStop{1:7815 Golewadi} and RegularStop{1:7871 Sinhagad Hotel}.</li>
+<li>Very slow speed of 0.38 kph over 15.3m on route 1:50 trip 1:trip_866_6 stop sequence 4 between RegularStop{1:7815 Golewadi} and RegularStop{1:7871 Sinhagad Hotel}.</li>
+<li>Very slow speed of 0.38 kph over 15.3m on route 1:50 trip 1:trip_866_5 stop sequence 4 between RegularStop{1:7815 Golewadi} and RegularStop{1:7871 Sinhagad Hotel}.</li>
+<li>Very slow speed of 0.38 kph over 15.3m on route 1:50 trip 1:trip_866_8 stop sequence 4 between RegularStop{1:7815 Golewadi} and RegularStop{1:7871 Sinhagad Hotel}.</li>
+<li>Very slow speed of 0.38 kph over 15.3m on route 1:50 trip 1:trip_866_7 stop sequence 4 between RegularStop{1:7815 Golewadi} and RegularStop{1:7871 Sinhagad Hotel}.</li>
+<li>Very slow speed of 0.38 kph over 15.3m on route 1:50 trip 1:trip_866_9 stop sequence 4 between RegularStop{1:7815 Golewadi} and RegularStop{1:7871 Sinhagad Hotel}.</li>
+<li>Very slow speed of 0.38 kph over 15.3m on route 1:50 trip 1:trip_866_0 stop sequence 4 between RegularStop{1:7815 Golewadi} and RegularStop{1:7871 Sinhagad Hotel}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:348 trip 1:trip_705_0 stop sequence 19 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:348 trip 1:trip_705_2 stop sequence 19 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:348 trip 1:trip_705_1 stop sequence 19 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:348 trip 1:trip_705_4 stop sequence 19 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:348 trip 1:trip_705_3 stop sequence 19 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:348 trip 1:trip_705_6 stop sequence 19 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:348 trip 1:trip_705_5 stop sequence 19 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:348 trip 1:trip_705_8 stop sequence 19 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:348 trip 1:trip_705_7 stop sequence 19 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:348 trip 1:trip_705_9 stop sequence 19 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:298 trip 1:trip_539_2 stop sequence 38 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:298 trip 1:trip_539_3 stop sequence 38 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:298 trip 1:trip_539_4 stop sequence 38 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:298 trip 1:trip_539_5 stop sequence 38 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:298 trip 1:trip_539_0 stop sequence 38 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:298 trip 1:trip_539_1 stop sequence 38 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:298 trip 1:trip_539_6 stop sequence 38 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:298 trip 1:trip_539_7 stop sequence 38 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:298 trip 1:trip_539_8 stop sequence 38 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:298 trip 1:trip_539_9 stop sequence 38 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.2m on route 1:17 trip 1:trip_298_14 stop sequence 33 between RegularStop{1:3357 Surbhi} and RegularStop{1:3338 Dhayareshwar Industries}.</li>
+<li>Very slow speed of 0.41 kph over 11.2m on route 1:17 trip 1:trip_298_13 stop sequence 33 between RegularStop{1:3357 Surbhi} and RegularStop{1:3338 Dhayareshwar Industries}.</li>
+<li>Very slow speed of 0.41 kph over 11.2m on route 1:17 trip 1:trip_298_12 stop sequence 33 between RegularStop{1:3357 Surbhi} and RegularStop{1:3338 Dhayareshwar Industries}.</li>
+<li>Very slow speed of 0.41 kph over 11.2m on route 1:17 trip 1:trip_298_11 stop sequence 33 between RegularStop{1:3357 Surbhi} and RegularStop{1:3338 Dhayareshwar Industries}.</li>
+<li>Very slow speed of 0.41 kph over 11.2m on route 1:17 trip 1:trip_298_17 stop sequence 33 between RegularStop{1:3357 Surbhi} and RegularStop{1:3338 Dhayareshwar Industries}.</li>
+<li>Very slow speed of 0.41 kph over 11.2m on route 1:17 trip 1:trip_298_16 stop sequence 33 between RegularStop{1:3357 Surbhi} and RegularStop{1:3338 Dhayareshwar Industries}.</li>
+<li>Very slow speed of 0.41 kph over 11.2m on route 1:17 trip 1:trip_298_15 stop sequence 33 between RegularStop{1:3357 Surbhi} and RegularStop{1:3338 Dhayareshwar Industries}.</li>
+<li>Very slow speed of 0.41 kph over 11.2m on route 1:17 trip 1:trip_298_10 stop sequence 33 between RegularStop{1:3357 Surbhi} and RegularStop{1:3338 Dhayareshwar Industries}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:354 trip 1:trip_727_0 stop sequence 27 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:354 trip 1:trip_727_1 stop sequence 27 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:354 trip 1:trip_727_2 stop sequence 27 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:354 trip 1:trip_727_3 stop sequence 27 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:354 trip 1:trip_727_4 stop sequence 27 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:354 trip 1:trip_727_5 stop sequence 27 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:354 trip 1:trip_727_6 stop sequence 27 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:354 trip 1:trip_727_7 stop sequence 27 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:354 trip 1:trip_727_8 stop sequence 27 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:354 trip 1:trip_727_9 stop sequence 27 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:322 trip 1:trip_630_8 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:322 trip 1:trip_630_9 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:322 trip 1:trip_630_6 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:322 trip 1:trip_630_7 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:322 trip 1:trip_630_0 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:322 trip 1:trip_630_1 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:322 trip 1:trip_630_4 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:322 trip 1:trip_630_5 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:322 trip 1:trip_630_2 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:322 trip 1:trip_630_3 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:100 trip 1:trip_7_19 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:100 trip 1:trip_7_18 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:100 trip 1:trip_7_17 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:100 trip 1:trip_7_12 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:100 trip 1:trip_7_11 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:100 trip 1:trip_7_10 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:100 trip 1:trip_7_16 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:100 trip 1:trip_7_15 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:100 trip 1:trip_7_14 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:100 trip 1:trip_7_13 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:100 trip 1:trip_7_30 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:100 trip 1:trip_7_29 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:100 trip 1:trip_7_28 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:100 trip 1:trip_7_23 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:100 trip 1:trip_7_22 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:100 trip 1:trip_7_21 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:100 trip 1:trip_7_20 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:100 trip 1:trip_7_27 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:100 trip 1:trip_7_26 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:100 trip 1:trip_7_25 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:100 trip 1:trip_7_24 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:100 trip 1:trip_7_34 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:100 trip 1:trip_7_33 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:100 trip 1:trip_7_32 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:100 trip 1:trip_7_31 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:100 trip 1:trip_7_37 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:100 trip 1:trip_7_36 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:100 trip 1:trip_7_35 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.2m on route 1:17 trip 1:trip_298_8 stop sequence 33 between RegularStop{1:3357 Surbhi} and RegularStop{1:3338 Dhayareshwar Industries}.</li>
+<li>Very slow speed of 0.41 kph over 11.2m on route 1:17 trip 1:trip_298_9 stop sequence 33 between RegularStop{1:3357 Surbhi} and RegularStop{1:3338 Dhayareshwar Industries}.</li>
+<li>Very slow speed of 0.41 kph over 11.2m on route 1:17 trip 1:trip_298_4 stop sequence 33 between RegularStop{1:3357 Surbhi} and RegularStop{1:3338 Dhayareshwar Industries}.</li>
+<li>Very slow speed of 0.41 kph over 11.2m on route 1:17 trip 1:trip_298_5 stop sequence 33 between RegularStop{1:3357 Surbhi} and RegularStop{1:3338 Dhayareshwar Industries}.</li>
+<li>Very slow speed of 0.41 kph over 11.2m on route 1:17 trip 1:trip_298_6 stop sequence 33 between RegularStop{1:3357 Surbhi} and RegularStop{1:3338 Dhayareshwar Industries}.</li>
+<li>Very slow speed of 0.41 kph over 11.2m on route 1:17 trip 1:trip_298_7 stop sequence 33 between RegularStop{1:3357 Surbhi} and RegularStop{1:3338 Dhayareshwar Industries}.</li>
+<li>Very slow speed of 0.41 kph over 11.2m on route 1:17 trip 1:trip_298_0 stop sequence 33 between RegularStop{1:3357 Surbhi} and RegularStop{1:3338 Dhayareshwar Industries}.</li>
+<li>Very slow speed of 0.41 kph over 11.2m on route 1:17 trip 1:trip_298_1 stop sequence 33 between RegularStop{1:3357 Surbhi} and RegularStop{1:3338 Dhayareshwar Industries}.</li>
+<li>Very slow speed of 0.41 kph over 11.2m on route 1:17 trip 1:trip_298_2 stop sequence 33 between RegularStop{1:3357 Surbhi} and RegularStop{1:3338 Dhayareshwar Industries}.</li>
+<li>Very slow speed of 0.41 kph over 11.2m on route 1:17 trip 1:trip_298_3 stop sequence 33 between RegularStop{1:3357 Surbhi} and RegularStop{1:3338 Dhayareshwar Industries}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:35 trip 1:trip_757_10 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:35 trip 1:trip_757_19 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:35 trip 1:trip_757_14 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:35 trip 1:trip_757_13 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:35 trip 1:trip_757_12 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:35 trip 1:trip_757_11 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:35 trip 1:trip_757_18 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:35 trip 1:trip_757_17 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:35 trip 1:trip_757_16 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:35 trip 1:trip_757_15 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:35 trip 1:trip_757_21 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:35 trip 1:trip_757_20 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:35 trip 1:trip_757_25 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:35 trip 1:trip_757_24 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:35 trip 1:trip_757_23 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:35 trip 1:trip_757_22 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:35 trip 1:trip_757_29 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:35 trip 1:trip_757_28 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:35 trip 1:trip_757_27 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:35 trip 1:trip_757_26 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:35 trip 1:trip_757_32 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:35 trip 1:trip_757_31 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:35 trip 1:trip_757_30 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:35 trip 1:trip_757_36 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:35 trip 1:trip_757_35 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:35 trip 1:trip_757_34 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:35 trip 1:trip_757_33 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:35 trip 1:trip_757_39 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:35 trip 1:trip_757_38 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:35 trip 1:trip_757_37 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:35 trip 1:trip_757_43 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:35 trip 1:trip_757_42 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:35 trip 1:trip_757_41 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:35 trip 1:trip_757_40 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:35 trip 1:trip_757_45 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:35 trip 1:trip_757_44 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:298 trip 1:trip_539_28 stop sequence 38 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:298 trip 1:trip_539_29 stop sequence 38 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:298 trip 1:trip_539_24 stop sequence 38 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:298 trip 1:trip_539_25 stop sequence 38 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:298 trip 1:trip_539_26 stop sequence 38 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:298 trip 1:trip_539_27 stop sequence 38 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:298 trip 1:trip_539_31 stop sequence 38 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:298 trip 1:trip_539_30 stop sequence 38 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:322 trip 1:trip_630_23 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:322 trip 1:trip_630_22 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:322 trip 1:trip_630_21 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:322 trip 1:trip_630_20 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:322 trip 1:trip_630_29 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:322 trip 1:trip_630_28 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:322 trip 1:trip_630_27 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:322 trip 1:trip_630_26 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:322 trip 1:trip_630_25 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:322 trip 1:trip_630_24 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:322 trip 1:trip_630_34 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:322 trip 1:trip_630_33 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:322 trip 1:trip_630_32 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:322 trip 1:trip_630_31 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:322 trip 1:trip_630_30 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:322 trip 1:trip_630_39 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:322 trip 1:trip_630_38 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:322 trip 1:trip_630_37 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:322 trip 1:trip_630_36 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:322 trip 1:trip_630_35 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:298 trip 1:trip_539_10 stop sequence 38 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:298 trip 1:trip_539_11 stop sequence 38 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:298 trip 1:trip_539_12 stop sequence 38 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:298 trip 1:trip_539_17 stop sequence 38 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:298 trip 1:trip_539_18 stop sequence 38 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:298 trip 1:trip_539_19 stop sequence 38 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:298 trip 1:trip_539_13 stop sequence 38 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:298 trip 1:trip_539_14 stop sequence 38 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:298 trip 1:trip_539_15 stop sequence 38 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:298 trip 1:trip_539_16 stop sequence 38 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:322 trip 1:trip_630_12 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:322 trip 1:trip_630_11 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:322 trip 1:trip_630_10 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:298 trip 1:trip_539_20 stop sequence 38 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:322 trip 1:trip_630_19 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:298 trip 1:trip_539_21 stop sequence 38 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:322 trip 1:trip_630_18 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:298 trip 1:trip_539_22 stop sequence 38 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:322 trip 1:trip_630_17 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:298 trip 1:trip_539_23 stop sequence 38 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:322 trip 1:trip_630_16 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:322 trip 1:trip_630_15 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:322 trip 1:trip_630_14 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:322 trip 1:trip_630_13 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:322 trip 1:trip_630_41 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:322 trip 1:trip_630_40 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:204 trip 1:trip_366_1 stop sequence 40 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:204 trip 1:trip_366_0 stop sequence 40 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:204 trip 1:trip_366_5 stop sequence 40 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:204 trip 1:trip_366_4 stop sequence 40 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:204 trip 1:trip_366_3 stop sequence 40 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:204 trip 1:trip_366_2 stop sequence 40 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:204 trip 1:trip_366_9 stop sequence 40 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:204 trip 1:trip_366_8 stop sequence 40 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:204 trip 1:trip_366_7 stop sequence 40 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:204 trip 1:trip_366_6 stop sequence 40 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.43 kph over 23.8m on route 1:279 trip 1:trip_499_0 stop sequence 63 between RegularStop{1:1910 Bhare Phata} and RegularStop{1:1842 Bhumkar Vasti Bhare}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:225 trip 1:trip_425_5 stop sequence 39 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:225 trip 1:trip_425_4 stop sequence 39 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:225 trip 1:trip_425_3 stop sequence 39 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:225 trip 1:trip_425_2 stop sequence 39 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:225 trip 1:trip_425_1 stop sequence 39 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:225 trip 1:trip_425_0 stop sequence 39 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:204 trip 1:trip_366_32 stop sequence 40 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:204 trip 1:trip_366_31 stop sequence 40 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:204 trip 1:trip_366_34 stop sequence 40 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:204 trip 1:trip_366_33 stop sequence 40 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:204 trip 1:trip_366_30 stop sequence 40 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:204 trip 1:trip_366_35 stop sequence 40 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:204 trip 1:trip_366_10 stop sequence 40 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:204 trip 1:trip_366_12 stop sequence 40 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:204 trip 1:trip_366_11 stop sequence 40 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:204 trip 1:trip_366_18 stop sequence 40 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:204 trip 1:trip_366_17 stop sequence 40 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:204 trip 1:trip_366_19 stop sequence 40 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:204 trip 1:trip_366_14 stop sequence 40 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:204 trip 1:trip_366_13 stop sequence 40 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:204 trip 1:trip_366_16 stop sequence 40 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:204 trip 1:trip_366_15 stop sequence 40 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:204 trip 1:trip_366_21 stop sequence 40 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:204 trip 1:trip_366_20 stop sequence 40 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:204 trip 1:trip_366_23 stop sequence 40 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:204 trip 1:trip_366_22 stop sequence 40 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:204 trip 1:trip_366_29 stop sequence 40 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:204 trip 1:trip_366_28 stop sequence 40 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:204 trip 1:trip_366_25 stop sequence 40 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:204 trip 1:trip_366_24 stop sequence 40 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:204 trip 1:trip_366_27 stop sequence 40 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:204 trip 1:trip_366_26 stop sequence 40 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:322A trip 1:trip_628_0 stop sequence 30 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:322A trip 1:trip_628_4 stop sequence 30 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:322A trip 1:trip_628_3 stop sequence 30 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:322A trip 1:trip_628_2 stop sequence 30 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:322A trip 1:trip_628_1 stop sequence 30 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:322A trip 1:trip_628_8 stop sequence 30 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:322A trip 1:trip_628_7 stop sequence 30 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:322A trip 1:trip_628_6 stop sequence 30 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:322A trip 1:trip_628_5 stop sequence 30 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:322A trip 1:trip_628_9 stop sequence 30 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:322A trip 1:trip_628_10 stop sequence 30 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:322A trip 1:trip_628_11 stop sequence 30 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:35 trip 1:trip_757_3 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:35 trip 1:trip_757_2 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:35 trip 1:trip_757_1 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:35 trip 1:trip_757_0 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:35 trip 1:trip_757_7 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:35 trip 1:trip_757_6 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:35 trip 1:trip_757_5 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:35 trip 1:trip_757_4 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:35 trip 1:trip_757_9 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:35 trip 1:trip_757_8 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:100 trip 1:trip_7_0 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:100 trip 1:trip_7_1 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:100 trip 1:trip_7_2 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:100 trip 1:trip_7_3 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:100 trip 1:trip_7_4 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:100 trip 1:trip_7_5 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:100 trip 1:trip_7_6 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:100 trip 1:trip_7_7 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:100 trip 1:trip_7_8 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:100 trip 1:trip_7_9 stop sequence 12 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:348 trip 1:trip_705_28 stop sequence 19 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:348 trip 1:trip_705_27 stop sequence 19 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:348 trip 1:trip_705_26 stop sequence 19 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:348 trip 1:trip_705_25 stop sequence 19 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:348 trip 1:trip_705_29 stop sequence 19 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:348 trip 1:trip_705_31 stop sequence 19 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:348 trip 1:trip_705_30 stop sequence 19 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:348 trip 1:trip_705_35 stop sequence 19 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:348 trip 1:trip_705_34 stop sequence 19 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:348 trip 1:trip_705_33 stop sequence 19 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:348 trip 1:trip_705_32 stop sequence 19 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:348 trip 1:trip_705_36 stop sequence 19 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:348 trip 1:trip_705_13 stop sequence 19 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:348 trip 1:trip_705_12 stop sequence 19 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:348 trip 1:trip_705_11 stop sequence 19 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:348 trip 1:trip_705_10 stop sequence 19 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:348 trip 1:trip_705_17 stop sequence 19 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:348 trip 1:trip_705_16 stop sequence 19 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:348 trip 1:trip_705_15 stop sequence 19 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:348 trip 1:trip_705_14 stop sequence 19 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:348 trip 1:trip_705_19 stop sequence 19 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:348 trip 1:trip_705_18 stop sequence 19 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:348 trip 1:trip_705_20 stop sequence 19 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:348 trip 1:trip_705_24 stop sequence 19 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:348 trip 1:trip_705_23 stop sequence 19 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:348 trip 1:trip_705_22 stop sequence 19 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.41 kph over 11.3m on route 1:348 trip 1:trip_705_21 stop sequence 19 between RegularStop{1:50 Sindh Colony Aundh Road} and RegularStop{1:24 Bremen Chowk}.</li>
+<li>Very slow speed of 0.45 kph over 15.3m on route 1:50 trip 1:trip_873_5 stop sequence 54 between RegularStop{1:7871 Sinhagad Hotel} and RegularStop{1:7815 Golewadi}.</li>
+<li>Very slow speed of 0.45 kph over 15.3m on route 1:50 trip 1:trip_873_6 stop sequence 54 between RegularStop{1:7871 Sinhagad Hotel} and RegularStop{1:7815 Golewadi}.</li>
+<li>Very slow speed of 0.45 kph over 15.3m on route 1:50 trip 1:trip_873_7 stop sequence 54 between RegularStop{1:7871 Sinhagad Hotel} and RegularStop{1:7815 Golewadi}.</li>
+<li>Very slow speed of 0.45 kph over 15.3m on route 1:50 trip 1:trip_873_0 stop sequence 54 between RegularStop{1:7871 Sinhagad Hotel} and RegularStop{1:7815 Golewadi}.</li>
+<li>Very slow speed of 0.45 kph over 15.3m on route 1:50 trip 1:trip_873_1 stop sequence 54 between RegularStop{1:7871 Sinhagad Hotel} and RegularStop{1:7815 Golewadi}.</li>
+<li>Very slow speed of 0.45 kph over 15.3m on route 1:50 trip 1:trip_873_2 stop sequence 54 between RegularStop{1:7871 Sinhagad Hotel} and RegularStop{1:7815 Golewadi}.</li>
+<li>Very slow speed of 0.45 kph over 15.3m on route 1:50 trip 1:trip_873_3 stop sequence 54 between RegularStop{1:7871 Sinhagad Hotel} and RegularStop{1:7815 Golewadi}.</li>
+<li>Very slow speed of 0.45 kph over 15.3m on route 1:50 trip 1:trip_873_4 stop sequence 54 between RegularStop{1:7871 Sinhagad Hotel} and RegularStop{1:7815 Golewadi}.</li>
+<li>Very slow speed of 0.56 kph over 10.4m on route 1:39 trip 1:trip_837_7 stop sequence 18 between RegularStop{1:790 Bank Of Baroda Marketyard} and RegularStop{1:7767 Bibwewadi Kshetriya Karyalaya}.</li>
+<li>Very slow speed of 0.56 kph over 10.4m on route 1:39 trip 1:trip_837_8 stop sequence 18 between RegularStop{1:790 Bank Of Baroda Marketyard} and RegularStop{1:7767 Bibwewadi Kshetriya Karyalaya}.</li>
+<li>Very slow speed of 0.56 kph over 10.4m on route 1:39 trip 1:trip_837_5 stop sequence 18 between RegularStop{1:790 Bank Of Baroda Marketyard} and RegularStop{1:7767 Bibwewadi Kshetriya Karyalaya}.</li>
+<li>Very slow speed of 0.56 kph over 10.4m on route 1:39 trip 1:trip_837_6 stop sequence 18 between RegularStop{1:790 Bank Of Baroda Marketyard} and RegularStop{1:7767 Bibwewadi Kshetriya Karyalaya}.</li>
+<li>Very slow speed of 0.56 kph over 10.4m on route 1:39 trip 1:trip_837_3 stop sequence 18 between RegularStop{1:790 Bank Of Baroda Marketyard} and RegularStop{1:7767 Bibwewadi Kshetriya Karyalaya}.</li>
+<li>Very slow speed of 0.56 kph over 10.4m on route 1:39 trip 1:trip_837_4 stop sequence 18 between RegularStop{1:790 Bank Of Baroda Marketyard} and RegularStop{1:7767 Bibwewadi Kshetriya Karyalaya}.</li>
+<li>Very slow speed of 0.56 kph over 10.4m on route 1:39 trip 1:trip_837_1 stop sequence 18 between RegularStop{1:790 Bank Of Baroda Marketyard} and RegularStop{1:7767 Bibwewadi Kshetriya Karyalaya}.</li>
+<li>Very slow speed of 0.56 kph over 10.4m on route 1:39 trip 1:trip_837_2 stop sequence 18 between RegularStop{1:790 Bank Of Baroda Marketyard} and RegularStop{1:7767 Bibwewadi Kshetriya Karyalaya}.</li>
+<li>Very slow speed of 0.56 kph over 10.4m on route 1:39 trip 1:trip_837_0 stop sequence 18 between RegularStop{1:790 Bank Of Baroda Marketyard} and RegularStop{1:7767 Bibwewadi Kshetriya Karyalaya}.</li>
+<li>Very slow speed of 0.57 kph over 11.2m on route 1:106 trip 1:trip_1315_3 stop sequence 26 between RegularStop{1:3357 Surbhi} and RegularStop{1:3338 Dhayareshwar Industries}.</li>
+<li>Very slow speed of 0.57 kph over 11.2m on route 1:106 trip 1:trip_1315_0 stop sequence 26 between RegularStop{1:3357 Surbhi} and RegularStop{1:3338 Dhayareshwar Industries}.</li>
+<li>Very slow speed of 0.57 kph over 11.2m on route 1:106 trip 1:trip_1315_1 stop sequence 26 between RegularStop{1:3357 Surbhi} and RegularStop{1:3338 Dhayareshwar Industries}.</li>
+<li>Very slow speed of 0.57 kph over 11.2m on route 1:106 trip 1:trip_1315_2 stop sequence 26 between RegularStop{1:3357 Surbhi} and RegularStop{1:3338 Dhayareshwar Industries}.</li>
+<li>Very slow speed of 0.60 kph over 22.2m on route 1:39 trip 1:trip_838_8 stop sequence 9 between RegularStop{1:7768 Bibwewadi Kshetriya Karyalaya} and RegularStop{1:799 Bank Of Baroda Marketyard}.</li>
+<li>Very slow speed of 0.60 kph over 22.2m on route 1:39 trip 1:trip_838_9 stop sequence 9 between RegularStop{1:7768 Bibwewadi Kshetriya Karyalaya} and RegularStop{1:799 Bank Of Baroda Marketyard}.</li>
+<li>Very slow speed of 0.60 kph over 22.2m on route 1:39 trip 1:trip_838_6 stop sequence 9 between RegularStop{1:7768 Bibwewadi Kshetriya Karyalaya} and RegularStop{1:799 Bank Of Baroda Marketyard}.</li>
+<li>Very slow speed of 0.60 kph over 22.2m on route 1:39 trip 1:trip_838_7 stop sequence 9 between RegularStop{1:7768 Bibwewadi Kshetriya Karyalaya} and RegularStop{1:799 Bank Of Baroda Marketyard}.</li>
+<li>Very slow speed of 0.60 kph over 22.2m on route 1:39 trip 1:trip_838_4 stop sequence 9 between RegularStop{1:7768 Bibwewadi Kshetriya Karyalaya} and RegularStop{1:799 Bank Of Baroda Marketyard}.</li>
+<li>Very slow speed of 0.60 kph over 22.2m on route 1:39 trip 1:trip_838_5 stop sequence 9 between RegularStop{1:7768 Bibwewadi Kshetriya Karyalaya} and RegularStop{1:799 Bank Of Baroda Marketyard}.</li>
+<li>Very slow speed of 0.60 kph over 22.2m on route 1:39 trip 1:trip_838_2 stop sequence 9 between RegularStop{1:7768 Bibwewadi Kshetriya Karyalaya} and RegularStop{1:799 Bank Of Baroda Marketyard}.</li>
+<li>Very slow speed of 0.60 kph over 22.2m on route 1:39 trip 1:trip_838_3 stop sequence 9 between RegularStop{1:7768 Bibwewadi Kshetriya Karyalaya} and RegularStop{1:799 Bank Of Baroda Marketyard}.</li>
+<li>Very slow speed of 0.60 kph over 22.2m on route 1:39 trip 1:trip_838_0 stop sequence 9 between RegularStop{1:7768 Bibwewadi Kshetriya Karyalaya} and RegularStop{1:799 Bank Of Baroda Marketyard}.</li>
+<li>Very slow speed of 0.60 kph over 22.2m on route 1:39 trip 1:trip_838_1 stop sequence 9 between RegularStop{1:7768 Bibwewadi Kshetriya Karyalaya} and RegularStop{1:799 Bank Of Baroda Marketyard}.</li>
+<li>Very slow speed of 0.60 kph over 22.2m on route 1:39 trip 1:trip_838_10 stop sequence 9 between RegularStop{1:7768 Bibwewadi Kshetriya Karyalaya} and RegularStop{1:799 Bank Of Baroda Marketyard}.</li>
+<li>Very slow speed of 0.60 kph over 22.2m on route 1:39 trip 1:trip_838_11 stop sequence 9 between RegularStop{1:7768 Bibwewadi Kshetriya Karyalaya} and RegularStop{1:799 Bank Of Baroda Marketyard}.</li>
+<li>Very slow speed of 0.61 kph over 24.6m on route 1:376 trip 1:trip_824_5 stop sequence 30 between RegularStop{1:5277 Vitthal Mandir Masulkar} and RegularStop{1:5278 Masulkar Colony}.</li>
+<li>Very slow speed of 0.61 kph over 24.6m on route 1:376 trip 1:trip_824_3 stop sequence 30 between RegularStop{1:5277 Vitthal Mandir Masulkar} and RegularStop{1:5278 Masulkar Colony}.</li>
+<li>Very slow speed of 0.61 kph over 24.6m on route 1:376 trip 1:trip_824_4 stop sequence 30 between RegularStop{1:5277 Vitthal Mandir Masulkar} and RegularStop{1:5278 Masulkar Colony}.</li>
+<li>Very slow speed of 0.61 kph over 24.6m on route 1:376 trip 1:trip_824_1 stop sequence 30 between RegularStop{1:5277 Vitthal Mandir Masulkar} and RegularStop{1:5278 Masulkar Colony}.</li>
+<li>Very slow speed of 0.61 kph over 24.6m on route 1:376 trip 1:trip_824_2 stop sequence 30 between RegularStop{1:5277 Vitthal Mandir Masulkar} and RegularStop{1:5278 Masulkar Colony}.</li>
+<li>Very slow speed of 0.61 kph over 24.6m on route 1:376 trip 1:trip_824_0 stop sequence 30 between RegularStop{1:5277 Vitthal Mandir Masulkar} and RegularStop{1:5278 Masulkar Colony}.</li>
+<li>Very slow speed of 0.64 kph over 94.8m on route 1:193 trip 1:trip_332_0 stop sequence 67 between RegularStop{1:3671 Gada Modi Chowk Khamgaon} and RegularStop{1:3669 Dalavi Wasti Khamgaon}.</li>
+<li>Very slow speed of 0.69 kph over 11.6m on route 1:279 trip 1:trip_499_0 stop sequence 66 between RegularStop{1:1844 Hanuman Chowk Ghotavade} and RegularStop{1:5324 Hotel Rajyog Ghotavade Road}.</li>
+<li>Very slow speed of 0.72 kph over 21.7m on route 1:84A trip 1:trip_982_2 stop sequence 13 between RegularStop{1:8388 Agalambe Odha} and RegularStop{1:8389 Elina Farm}.</li>
+<li>Very slow speed of 0.72 kph over 21.7m on route 1:84A trip 1:trip_982_0 stop sequence 13 between RegularStop{1:8388 Agalambe Odha} and RegularStop{1:8389 Elina Farm}.</li>
+<li>Very slow speed of 0.72 kph over 21.7m on route 1:84A trip 1:trip_982_1 stop sequence 13 between RegularStop{1:8388 Agalambe Odha} and RegularStop{1:8389 Elina Farm}.</li>
+<li>Very slow speed of 0.75 kph over 16.2m on route 1:139A trip 1:trip_135_10 stop sequence 23 between RegularStop{1:462 Westend} and RegularStop{1:1713 Gpo}.</li>
+<li>Very slow speed of 0.75 kph over 16.2m on route 1:139A trip 1:trip_135_12 stop sequence 23 between RegularStop{1:462 Westend} and RegularStop{1:1713 Gpo}.</li>
+<li>Very slow speed of 0.75 kph over 16.2m on route 1:139A trip 1:trip_135_11 stop sequence 23 between RegularStop{1:462 Westend} and RegularStop{1:1713 Gpo}.</li>
+<li>Very slow speed of 0.75 kph over 16.2m on route 1:139A trip 1:trip_135_14 stop sequence 23 between RegularStop{1:462 Westend} and RegularStop{1:1713 Gpo}.</li>
+<li>Very slow speed of 0.75 kph over 16.2m on route 1:139A trip 1:trip_135_13 stop sequence 23 between RegularStop{1:462 Westend} and RegularStop{1:1713 Gpo}.</li>
+<li>Very slow speed of 0.75 kph over 16.2m on route 1:139A trip 1:trip_135_16 stop sequence 23 between RegularStop{1:462 Westend} and RegularStop{1:1713 Gpo}.</li>
+<li>Very slow speed of 0.75 kph over 16.2m on route 1:139A trip 1:trip_135_15 stop sequence 23 between RegularStop{1:462 Westend} and RegularStop{1:1713 Gpo}.</li>
+<li>Very slow speed of 0.75 kph over 16.2m on route 1:139A trip 1:trip_135_18 stop sequence 23 between RegularStop{1:462 Westend} and RegularStop{1:1713 Gpo}.</li>
+<li>Very slow speed of 0.75 kph over 16.2m on route 1:139A trip 1:trip_135_17 stop sequence 23 between RegularStop{1:462 Westend} and RegularStop{1:1713 Gpo}.</li>
+<li>Very slow speed of 0.75 kph over 16.2m on route 1:139A trip 1:trip_135_19 stop sequence 23 between RegularStop{1:462 Westend} and RegularStop{1:1713 Gpo}.</li>
+<li>Very slow speed of 0.75 kph over 16.2m on route 1:139A trip 1:trip_135_21 stop sequence 23 between RegularStop{1:462 Westend} and RegularStop{1:1713 Gpo}.</li>
+<li>Very slow speed of 0.75 kph over 16.2m on route 1:139A trip 1:trip_135_20 stop sequence 23 between RegularStop{1:462 Westend} and RegularStop{1:1713 Gpo}.</li>
+<li>Very slow speed of 0.75 kph over 16.2m on route 1:139A trip 1:trip_135_3 stop sequence 23 between RegularStop{1:462 Westend} and RegularStop{1:1713 Gpo}.</li>
+<li>Very slow speed of 0.75 kph over 16.2m on route 1:139A trip 1:trip_135_2 stop sequence 23 between RegularStop{1:462 Westend} and RegularStop{1:1713 Gpo}.</li>
+<li>Very slow speed of 0.75 kph over 16.2m on route 1:139A trip 1:trip_135_5 stop sequence 23 between RegularStop{1:462 Westend} and RegularStop{1:1713 Gpo}.</li>
+<li>Very slow speed of 0.75 kph over 16.2m on route 1:139A trip 1:trip_135_4 stop sequence 23 between RegularStop{1:462 Westend} and RegularStop{1:1713 Gpo}.</li>
+<li>Very slow speed of 0.75 kph over 16.2m on route 1:139A trip 1:trip_135_1 stop sequence 23 between RegularStop{1:462 Westend} and RegularStop{1:1713 Gpo}.</li>
+<li>Very slow speed of 0.75 kph over 16.2m on route 1:139A trip 1:trip_135_0 stop sequence 23 between RegularStop{1:462 Westend} and RegularStop{1:1713 Gpo}.</li>
+<li>Very slow speed of 0.75 kph over 16.2m on route 1:139A trip 1:trip_135_7 stop sequence 23 between RegularStop{1:462 Westend} and RegularStop{1:1713 Gpo}.</li>
+<li>Very slow speed of 0.75 kph over 16.2m on route 1:139A trip 1:trip_135_6 stop sequence 23 between RegularStop{1:462 Westend} and RegularStop{1:1713 Gpo}.</li>
+<li>Very slow speed of 0.75 kph over 16.2m on route 1:139A trip 1:trip_135_9 stop sequence 23 between RegularStop{1:462 Westend} and RegularStop{1:1713 Gpo}.</li>
+<li>Very slow speed of 0.75 kph over 16.2m on route 1:139A trip 1:trip_135_8 stop sequence 23 between RegularStop{1:462 Westend} and RegularStop{1:1713 Gpo}.</li>
+<li>Very slow speed of 0.84 kph over 13.9m on route 1:213 trip 1:trip_401_4 stop sequence 101 between RegularStop{1:4299 Panyachi Taki Valhe} and RegularStop{1:4298 St Stand Valhegaon}.</li>
+<li>Very slow speed of 0.84 kph over 13.9m on route 1:213 trip 1:trip_401_5 stop sequence 101 between RegularStop{1:4299 Panyachi Taki Valhe} and RegularStop{1:4298 St Stand Valhegaon}.</li>
+<li>Very slow speed of 0.84 kph over 13.9m on route 1:213 trip 1:trip_401_6 stop sequence 101 between RegularStop{1:4299 Panyachi Taki Valhe} and RegularStop{1:4298 St Stand Valhegaon}.</li>
+<li>Very slow speed of 0.84 kph over 13.9m on route 1:213 trip 1:trip_401_0 stop sequence 101 between RegularStop{1:4299 Panyachi Taki Valhe} and RegularStop{1:4298 St Stand Valhegaon}.</li>
+<li>Very slow speed of 0.84 kph over 13.9m on route 1:213 trip 1:trip_401_1 stop sequence 101 between RegularStop{1:4299 Panyachi Taki Valhe} and RegularStop{1:4298 St Stand Valhegaon}.</li>
+<li>Very slow speed of 0.84 kph over 13.9m on route 1:213 trip 1:trip_401_2 stop sequence 101 between RegularStop{1:4299 Panyachi Taki Valhe} and RegularStop{1:4298 St Stand Valhegaon}.</li>
+<li>Very slow speed of 0.84 kph over 13.9m on route 1:213 trip 1:trip_401_3 stop sequence 101 between RegularStop{1:4299 Panyachi Taki Valhe} and RegularStop{1:4298 St Stand Valhegaon}.</li>
+<li>Very slow speed of 0.90 kph over 56.7m on route 1:368 trip 1:trip_789_10 stop sequence 80 between RegularStop{1:7403 Sheetal Dhaba} and RegularStop{1:7335 Vaaksai}.</li>
+<li>Very slow speed of 0.90 kph over 56.7m on route 1:368 trip 1:trip_789_11 stop sequence 80 between RegularStop{1:7403 Sheetal Dhaba} and RegularStop{1:7335 Vaaksai}.</li>
+<li>Very slow speed of 0.90 kph over 56.7m on route 1:368 trip 1:trip_789_0 stop sequence 80 between RegularStop{1:7403 Sheetal Dhaba} and RegularStop{1:7335 Vaaksai}.</li>
+<li>Very slow speed of 0.90 kph over 56.7m on route 1:368 trip 1:trip_789_3 stop sequence 80 between RegularStop{1:7403 Sheetal Dhaba} and RegularStop{1:7335 Vaaksai}.</li>
+<li>Very slow speed of 0.90 kph over 56.7m on route 1:368 trip 1:trip_789_4 stop sequence 80 between RegularStop{1:7403 Sheetal Dhaba} and RegularStop{1:7335 Vaaksai}.</li>
+<li>Very slow speed of 0.90 kph over 56.7m on route 1:368 trip 1:trip_789_1 stop sequence 80 between RegularStop{1:7403 Sheetal Dhaba} and RegularStop{1:7335 Vaaksai}.</li>
+<li>Very slow speed of 0.90 kph over 56.7m on route 1:368 trip 1:trip_789_2 stop sequence 80 between RegularStop{1:7403 Sheetal Dhaba} and RegularStop{1:7335 Vaaksai}.</li>
+<li>Very slow speed of 0.90 kph over 56.7m on route 1:368 trip 1:trip_789_7 stop sequence 80 between RegularStop{1:7403 Sheetal Dhaba} and RegularStop{1:7335 Vaaksai}.</li>
+<li>Very slow speed of 0.90 kph over 56.7m on route 1:368 trip 1:trip_789_8 stop sequence 80 between RegularStop{1:7403 Sheetal Dhaba} and RegularStop{1:7335 Vaaksai}.</li>
+<li>Very slow speed of 0.90 kph over 56.7m on route 1:368 trip 1:trip_789_5 stop sequence 80 between RegularStop{1:7403 Sheetal Dhaba} and RegularStop{1:7335 Vaaksai}.</li>
+<li>Very slow speed of 0.90 kph over 56.7m on route 1:368 trip 1:trip_789_6 stop sequence 80 between RegularStop{1:7403 Sheetal Dhaba} and RegularStop{1:7335 Vaaksai}.</li>
+<li>Very slow speed of 0.90 kph over 56.7m on route 1:368 trip 1:trip_789_9 stop sequence 80 between RegularStop{1:7403 Sheetal Dhaba} and RegularStop{1:7335 Vaaksai}.</li>
+<li>Very slow speed of 0.95 kph over 82.1m on route 1:50 trip 1:trip_866_11 stop sequence 2 between RegularStop{1:7813 Tilakbaug} and RegularStop{1:7870 Mandharewadi}.</li>
+<li>Very slow speed of 0.95 kph over 82.1m on route 1:50 trip 1:trip_866_10 stop sequence 2 between RegularStop{1:7813 Tilakbaug} and RegularStop{1:7870 Mandharewadi}.</li>
+<li>Very slow speed of 0.95 kph over 82.1m on route 1:50 trip 1:trip_866_2 stop sequence 2 between RegularStop{1:7813 Tilakbaug} and RegularStop{1:7870 Mandharewadi}.</li>
+<li>Very slow speed of 0.95 kph over 82.1m on route 1:50 trip 1:trip_866_1 stop sequence 2 between RegularStop{1:7813 Tilakbaug} and RegularStop{1:7870 Mandharewadi}.</li>
+<li>Very slow speed of 0.95 kph over 82.1m on route 1:50 trip 1:trip_866_4 stop sequence 2 between RegularStop{1:7813 Tilakbaug} and RegularStop{1:7870 Mandharewadi}.</li>
+<li>Very slow speed of 0.95 kph over 82.1m on route 1:50 trip 1:trip_866_3 stop sequence 2 between RegularStop{1:7813 Tilakbaug} and RegularStop{1:7870 Mandharewadi}.</li>
+<li>Very slow speed of 0.95 kph over 82.1m on route 1:50 trip 1:trip_866_6 stop sequence 2 between RegularStop{1:7813 Tilakbaug} and RegularStop{1:7870 Mandharewadi}.</li>
+<li>Very slow speed of 0.95 kph over 82.1m on route 1:50 trip 1:trip_866_5 stop sequence 2 between RegularStop{1:7813 Tilakbaug} and RegularStop{1:7870 Mandharewadi}.</li>
+<li>Very slow speed of 0.95 kph over 82.1m on route 1:50 trip 1:trip_866_8 stop sequence 2 between RegularStop{1:7813 Tilakbaug} and RegularStop{1:7870 Mandharewadi}.</li>
+<li>Very slow speed of 0.95 kph over 82.1m on route 1:50 trip 1:trip_866_7 stop sequence 2 between RegularStop{1:7813 Tilakbaug} and RegularStop{1:7870 Mandharewadi}.</li>
+<li>Very slow speed of 0.95 kph over 82.1m on route 1:50 trip 1:trip_866_9 stop sequence 2 between RegularStop{1:7813 Tilakbaug} and RegularStop{1:7870 Mandharewadi}.</li>
+<li>Very slow speed of 0.95 kph over 82.1m on route 1:50 trip 1:trip_866_0 stop sequence 2 between RegularStop{1:7813 Tilakbaug} and RegularStop{1:7870 Mandharewadi}.</li>
+<li>Very slow speed of 1.08 kph over 54.8m on route 1:72 trip 1:trip_944_3 stop sequence 11 between RegularStop{1:1249 Vasant Baug} and RegularStop{1:1250 Esi Hospital}.</li>
+<li>Very slow speed of 1.08 kph over 54.8m on route 1:72 trip 1:trip_944_2 stop sequence 11 between RegularStop{1:1249 Vasant Baug} and RegularStop{1:1250 Esi Hospital}.</li>
+<li>Very slow speed of 1.08 kph over 54.8m on route 1:72 trip 1:trip_944_1 stop sequence 11 between RegularStop{1:1249 Vasant Baug} and RegularStop{1:1250 Esi Hospital}.</li>
+<li>Very slow speed of 1.08 kph over 54.8m on route 1:72 trip 1:trip_944_0 stop sequence 11 between RegularStop{1:1249 Vasant Baug} and RegularStop{1:1250 Esi Hospital}.</li>
+<li>Very slow speed of 1.08 kph over 51.7m on route 1:329 trip 1:trip_654_5 stop sequence 28 between RegularStop{1:5142 Dehugaon Phata} and RegularStop{1:5143 Dehu Road Station}.</li>
+<li>Very slow speed of 1.08 kph over 51.7m on route 1:329 trip 1:trip_654_4 stop sequence 28 between RegularStop{1:5142 Dehugaon Phata} and RegularStop{1:5143 Dehu Road Station}.</li>
+<li>Very slow speed of 1.08 kph over 51.7m on route 1:329 trip 1:trip_654_7 stop sequence 28 between RegularStop{1:5142 Dehugaon Phata} and RegularStop{1:5143 Dehu Road Station}.</li>
+<li>Very slow speed of 1.08 kph over 51.7m on route 1:329 trip 1:trip_654_6 stop sequence 28 between RegularStop{1:5142 Dehugaon Phata} and RegularStop{1:5143 Dehu Road Station}.</li>
+<li>Very slow speed of 1.08 kph over 51.7m on route 1:329 trip 1:trip_654_1 stop sequence 28 between RegularStop{1:5142 Dehugaon Phata} and RegularStop{1:5143 Dehu Road Station}.</li>
+<li>Very slow speed of 1.08 kph over 51.7m on route 1:329 trip 1:trip_654_0 stop sequence 28 between RegularStop{1:5142 Dehugaon Phata} and RegularStop{1:5143 Dehu Road Station}.</li>
+<li>Very slow speed of 1.08 kph over 51.7m on route 1:329 trip 1:trip_654_3 stop sequence 28 between RegularStop{1:5142 Dehugaon Phata} and RegularStop{1:5143 Dehu Road Station}.</li>
+<li>Very slow speed of 1.08 kph over 51.7m on route 1:329 trip 1:trip_654_2 stop sequence 28 between RegularStop{1:5142 Dehugaon Phata} and RegularStop{1:5143 Dehu Road Station}.</li>
+</ul>
+</body></html>

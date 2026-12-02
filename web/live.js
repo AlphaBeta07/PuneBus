@@ -34,8 +34,8 @@
    ROUTE_IDX, ROUTE_STOPS, openStop, selectRoute, showCard, tagHTML, $). */
 'use strict';
 (() => {
-  const URL_ = 'live/vehicles.json', K = 111320;
-  const FEEDSRC = typeof BUSDELTA !== 'undefined' ? BUSDELTA.feed(URL_) : null;
+  const URL_ = 'api/live/vehicles', K = 111320;
+  const FEEDSRC = null;
   const REPORTS = true;           // rider reports: the reports container behind /mapsv2/api
   const MOBILE = matchMedia('(pointer: coarse)').matches || (navigator.hardwareConcurrency || 8) <= 4;
   const SAVE = !!(navigator.connection && navigator.connection.saveData);
@@ -215,11 +215,24 @@
   }
   const _p = [0, 0, 0];
   function posOf(tr, t, out = _p) {
+    // Freeze stale GPS fixes strictly at their last received coordinates (never animate stale positions)
+    if (tr.v[6] && tr.v[6].includes('s')) {
+      out[0] = tr.v[3]; out[1] = tr.v[2]; out[2] = tr.v[4] || 0;
+      tr.shown = [out[0], out[1]];
+      tr.posType = 'STALE POSITION';
+      return out;
+    }
     if (!tr.ready) makeTrack(tr);
-    if (!tr.knots) { glide(tr, t, out); tr.shown = [out[0], out[1]]; return out; }
+    if (!tr.knots) {
+      glide(tr, t, out);
+      tr.shown = [out[0], out[1]];
+      tr.posType = 'GPS POSITION';
+      return out;
+    }
     tr.lastD = smoothD(tr, dOf(tr, t), t);
     at(tr.g, tr.lastD, out);
     tr.shown = [out[0], out[1]];
+    tr.posType = (tr.v[6] && tr.v[6].includes('i')) || Math.abs(t - tr.v[5]) > 3 ? 'INTERPOLATED POSITION' : 'GPS POSITION';
     return out;
   }
 
@@ -571,9 +584,10 @@
       const mx = rx + (tr.ox || 0), my = ry + (tr.oy || 0);
       const lng = lng0 + (tr.ox || 0) * 360, lat = lat0 - (tr.oy || 0) * 360 * Math.cos(lat0 * Math.PI / 180);
       const fl = v[6], st = stOf(fl), lv = ST[st].lv, col = COLS[st] || (COLS[st] = hex(ST[st].col));
-      const waiting = fl.includes('u');      // MTC: waiting for its next trip
-      const ghost = fl.includes('n');        // no trip in MTC's system: drawn as a ghost
-      const isMoving = !waiting && !ghost && t - (tr.moving || 0) < 3, sel = reg === selReg;
+      const waiting = fl.includes('u');      // waiting for next trip
+      const ghost = fl.includes('n');        // no trip / unmatched route
+      const frozen = fl.includes('s');       // stale or delayed fix: strictly frozen
+      const isMoving = !frozen && !waiting && !ghost && t - (tr.moving || 0) < 3, sel = reg === selReg;
       // a bus or a route is picked: other routes go black and white (a picked bus's own route stays in colour)
       const gray = selReg ? (sel || snOf(v[1]) === selSn ? 0 : 1) : focusSn ? (snOf(v[1]) === focusSn ? 0 : 1) : 0;
       if (isMoving && !sel && !gray) {     // the picked bus has its own light (selfx.js)
@@ -603,7 +617,7 @@
       const key = UV3D ? `${ST[st].m}:${dir}` : `${lv}:${dir}:${lvl}`;
       // a ghost keeps its livery, see-through, unless something else is picked
       const ba = sel ? 1 : ghost ? (gray ? 0.6 : 0.42) : sleep ? 0.5 : 1;
-      if (mk > 0) marks.push([mx, my, col, gray, ba * mk, h, sel ? 1 : 0, (sleep || tr.depot || ghost || waiting) ? 0 : 1]);
+      if (mk > 0) marks.push([mx, my, col, gray, ba * mk, h, sel ? 1 : 0, (frozen || sleep || tr.depot || ghost || waiting) ? 0 : 1]);
       if (mk < 1) buses.push([mx, my, key, gray, ba * (1 - mk), dir * 22.5 + bearing, sel ? 1 : 0]);   // the heading the sprite shows
       if (z >= 13 && mk < 0.5 && sleep && !ghost && !gray) zzs.push([mx, my, (reg.charCodeAt(reg.length - 1) % 10) / 10]);
       // above the bus: a snowflake for AC, a wheelchair for a ramp, side by side when both
@@ -837,17 +851,23 @@
   setInterval(watchPing, 15000);
 
   /* ── polling ── */
+  let inspectStale = false;
   function poll() {
     if (document.hidden) return;
-    // the whole feed once, then only the buses that changed (delta.js); without it, the whole file each time
-    (FEEDSRC ? FEEDSRC.get().catch(() => null) : fetch(`${URL_}?t=${Math.floor(Date.now() / 10000)}`).then(r => r.ok ? r.json() : null)).then(j => {
-      if (!j || !Array.isArray(j.v)) throw 0;
-      FEED = parse(j); feedErr = false;
-      ingest(FEED); update(); pill(false);
-      if (cardStop) paintStopArrivals();
-      if (cardBus) paintBus(cardBus, false);
-      else if (focusSn) liveOnRoute();
-    }).catch(() => { pill(true); });
+    const qs = `t=${Math.floor(Date.now() / 10000)}${inspectStale ? '&include_stale=1' : ''}`;
+    fetch(`${URL_}?${qs}`, { cache: 'no-store' })
+      .then(r => r.ok ? r.json() : Promise.reject(r.status))
+      .then(j => {
+        if (!j || !Array.isArray(j.v)) throw 0;
+        const h = j.health || {};
+        if (inspectStale && (j.status === 'online' || (h.fresh_vehicles || 0) > 0)) inspectStale = false;
+        FEED = parse(j); feedErr = false;
+        ingest(FEED); update(); pill(false);
+        if (cardStop) paintStopArrivals();
+        if (cardBus) paintBus(cardBus, false);
+        else if (focusSn) liveOnRoute();
+      })
+      .catch(() => { pill(true); });
   }
   function ensureStops() {
     if (ROUTE_STOPS !== undefined) return Promise.resolve();
@@ -886,28 +906,106 @@
   const passes = fl => !FILT.off.includes(groupOf(fl)) && (!FILT.ng || !fl.includes('n'));
   const filtered = () => FILT.off.length > 0 || FILT.ng;
 
-  /* ── status pill ── (its styles, and the card's, are in ../assets/busmap/busmap.css) */
+  /* ── status pill ── (mounted cleanly inside AppHeader's #pb-header-live slot) */
   const pillEl = document.createElement('div');
   pillEl.id = 'live-pill';
-  document.body.appendChild(pillEl);
+  ($('pb-header-live') || document.body).appendChild(pillEl);
   let feedErr = false, wasDown = false;
   const heard = F => F.heard != null ? F.heard : (F.heard = F.v.some(v => v[5] > F.t - 300 && v[5] < F.t + 600));
-  const feedDown = () => FEED ? (FEED.v.length === 0 || now() - FEED.t > 180 || !heard(FEED)) : feedErr;
+  const feedStatus = () => {
+    if (!FEED && !feedErr) return 'wait';
+    if (feedErr || !FEED) return 'offline';
+    const st = String(FEED.status || (FEED.health && FEED.health.status) || '').toLowerCase();
+    if (st === 'offline') return 'offline';
+    if (st === 'stale') return 'stale';
+    if (st === 'delayed') return 'delayed';
+    if (st === 'partial') return 'partial';
+    if (st === 'online' && FEED.v && FEED.v.length > 0) return 'online';
+    if (!FEED.v || FEED.v.length === 0) return 'offline';
+    if (now() - FEED.t > 1800) return 'stale';
+    if (now() - FEED.t > 180 || !heard(FEED)) return 'delayed';
+    return 'online';
+  };
+  const feedDown = () => {
+    const s = feedStatus();
+    return s === 'offline' || s === 'wait' || (s === 'stale' && !inspectStale);
+  };
+  const fmtUpd = raw => {
+    if (!raw) return '';
+    try {
+      const d = typeof raw === 'number' ? new Date(raw * 1000) : new Date(raw);
+      if (isNaN(d.getTime())) return '';
+      const optsDay = { day: 'numeric', month: 'short', timeZone: 'Asia/Kolkata' };
+      const optsTm = { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Kolkata' };
+      const today = new Date().toLocaleDateString('en-GB', optsDay);
+      const day = d.toLocaleDateString('en-GB', optsDay);
+      const tm = d.toLocaleTimeString('en-GB', optsTm);
+      return day === today ? `${tm} IST` : `${day} ${tm} IST`;
+    } catch (e) { return ''; }
+  };
+  pillEl.addEventListener('click', e => {
+    if (e.target && e.target.id === 'lv-insp') {
+      e.stopPropagation();
+      inspectStale = !inspectStale;
+      poll();
+      return;
+    }
+    if (window.__PUNE_FEATURES__) window.__PUNE_FEATURES__.setTab('live');
+  });
   function pill(err) {
     if (err !== undefined) feedErr = !!err;
-    if (!on) { pillEl.classList.remove('show'); return; }
+    if (!on) {
+      pillEl.classList.remove('show');
+      window.dispatchEvent(new CustomEvent('pune-live-update', { detail: { status: 'paused', feed: FEED, on: false } }));
+      return;
+    }
     pillEl.classList.add('show');
-    const down = feedDown();
+    const st = feedStatus(), down = st === 'offline', isStale = st === 'stale';
     pillEl.classList.toggle('down', down);
-    pillEl.classList.toggle('wait', !FEED && !down);
+    pillEl.classList.toggle('stale', isStale);
+    pillEl.classList.toggle('delayed', st === 'delayed');
+    pillEl.classList.toggle('partial', st === 'partial');
+    pillEl.classList.toggle('online', st === 'online');
+    pillEl.classList.toggle('wait', st === 'wait');
     if (down !== wasDown) { wasDown = down; if (down) toast('Live vehicle data currently unavailable.'); update(); }
     const shown = FEED ? FEED.v.filter(v => passes(v[6])).length : 0;
     const count = FEED ? (filtered() ? `${shown.toLocaleString('en-IN')} of ${FEED.v.length.toLocaleString('en-IN')}` : FEED.v.length.toLocaleString('en-IN')) + ' buses' : '';
-    pillEl.innerHTML = `<span class="lv-live"><span class="dot"></span>` + (down
-      ? `<span><b>OFFLINE</b> · Live vehicle data unavailable</span>`
-      : FEED ? `<b>LIVE</b><span>${count}</span>`
-      : `<span>connecting…</span>`) + `</span>`;
+    const h = (FEED && FEED.health) || {};
+    const errTip = h.status_reason || h.error || '';
+    if (errTip) pillEl.title = String(errTip);
+    const lastFixLbl = fmtUpd(h.last_gps_update || h.last_vehicle_timestamp || (FEED && FEED.upstream_t > 0 ? FEED.upstream_t : null));
+    const lastPollLbl = fmtUpd(h.last_successful_fetch);
+    const compact = window.innerWidth <= 960;
+    const fixShort = lastFixLbl ? lastFixLbl.replace(' IST', '') : '';
+    let bodyHtml = `<span>connecting…</span>`;
+    if (down) {
+      bodyHtml = compact
+        ? `<span><b>OFFLINE</b> · No GPS</span>`
+        : `<span><b>OFFLINE</b> · Live GPS unavailable</span>`;
+    } else if (isStale) {
+      const staleN = h.stale_vehicles != null ? Number(h.stale_vehicles) : 0;
+      const lbl = inspectStale
+        ? `<b>STALE</b><span>${shown.toLocaleString('en-IN')} frozen</span>`
+        : `<b>STALE</b><span>0 live · ${staleN.toLocaleString('en-IN')} stale</span>`;
+      const btn = `<button type="button" id="lv-insp" class="lv-insp${inspectStale ? ' on' : ''}">${inspectStale ? 'Hide' : 'Inspect'}</button>`;
+      bodyHtml = `${lbl}${btn}`;
+    } else if (st === 'delayed') {
+      bodyHtml = compact
+        ? `<b>DELAYED</b><span>${shown} · ${ago(now() - FEED.t)}</span>`
+        : `<b>DELAYED</b><span>${shown} buses · ${ago(now() - FEED.t)}</span>`;
+    } else if (st === 'partial') {
+      const freshN = h.fresh_vehicles != null ? h.fresh_vehicles : shown;
+      bodyHtml = compact
+        ? `<b>PARTIAL</b><span>${freshN} live</span>`
+        : `<b>PARTIAL</b><span>${freshN} fresh${fixShort ? ` · ${fixShort}` : ''}</span>`;
+    } else if (FEED && st === 'online') {
+      bodyHtml = compact
+        ? `<b>ONLINE</b><span>${shown.toLocaleString('en-IN')} live</span>`
+        : `<b>ONLINE</b><span>${count}${fixShort ? ` · ${fixShort}` : ''}</span>`;
+    }
+    pillEl.innerHTML = `<span class="lv-live"><span class="dot"></span>${bodyHtml}</span>`;
     strip();
+    window.dispatchEvent(new CustomEvent('pune-live-update', { detail: { status: st, feed: FEED, on: true, shown } }));
   }
   const stripEl = document.createElement('div');
   stripEl.id = 'lv-strip';
@@ -916,12 +1014,16 @@
   function strip() {
     if (!on) { stripEl.classList.remove('show'); return; }
     stripEl.classList.add('show');
+    const st = feedStatus(), h = (FEED && FEED.health) || {};
     const n = {}; if (FEED) for (const v of FEED.v) { const g = groupOf(v[6]); n[g] = (n[g] || 0) + 1; }
     const groups = GROUPS.slice().sort((x, y) => (n[y[0]] || 0) - (n[x[0]] || 0));
     const chip = ([g, icon, name]) => `<button class="lv-f${FILT.off.includes(g) ? ' off' : ''}" data-g="${g}" aria-pressed="${!FILT.off.includes(g)}" title="${FILT.off.includes(g) ? 'Show' : 'Hide'} ${name}"><i style="background:${ST[g].col}">${ic(icon, 10)}</i><span>${name}</span>${FEED ? `<b class="lv-n">${(n[g] || 0).toLocaleString('en-IN')}</b>` : ''}</button>`;
     const nN = FEED ? FEED.v.reduce((k, v) => k + (v[6].includes('n') ? 1 : 0), 0) : 0;
     const ngB = `<button class="lv-f ng${FILT.ng ? ' on' : ''}" data-ng aria-pressed="${FILT.ng}" title="Toggle unassigned vehicles"><i style="background:#9a9aa0">${ic('bus', 10)}</i><span>${FILT.ng ? 'No trip: hidden' : 'Hide no-trip'}</span>${FEED ? `<b class="lv-n">${nN.toLocaleString('en-IN')}</b>` : ''}</button>`;
-    const extra = [ngB];
+    const staleH = (st === 'stale' && !inspectStale && (h.stale_vehicles || 0) > 0)
+      ? `<span class="lv-f" style="cursor:default;color:var(--muted)" title="Stale GPS observations withheld from live view"><i style="background:#94a3b8">${ic('clock', 10)}</i><span>Stale withheld</span><b class="lv-n">${Number(h.stale_vehicles).toLocaleString('en-IN')}</b></span>`
+      : '';
+    const extra = staleH ? [staleH, ngB] : [ngB];
     const MAIN = 3, all = groups.length + extra.length <= MAIN + 1;
     const active = FILT.off.length + (FILT.ng ? 1 : 0);
     const html = all ? `<div class="key">${groups.map(chip).join('')}${extra.join('')}</div>`
@@ -962,6 +1064,7 @@
     if (cardStop) paintStopArrivals();
   });
   setInterval(() => on && pill(), 15000);
+  window.addEventListener('resize', () => on && pill());
 
   /* ── cards ── */
   const hhmm = t => new Date(t * 1000).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kolkata' });
@@ -1069,10 +1172,13 @@
   function paintBus(reg, first) {
     const tr = TRACK.get(reg);
     if (!tr) { const bb = $('lv-busbar'); if (bb) bb.innerHTML = '<div class="lv-note">This bus is no longer reporting.</div>'; return; }
-    const [, code, , , , fix, fl] = tr.v, sn = busSn(tr), st = stopsOf(code) || [];
-    const f = codeFeat(code), dest = f ? f.properties.destinatio : (st.length ? st[st.length - 1][1] : '');
-    $('card-title').innerHTML = `${tagHTML(sn, f && f.properties.category)}<span class="ttl"><span>${fl.includes('n') ? 'Not on a trip' : '→ ' + (dest || '')}</span></span>`;
-    $('card-sub').innerHTML = `<span class="lv-busline">${chips(fl)}Bus <b>${reg}</b> &middot; GPS ${ago(now() - fix)} ago</span><span class="lv-mnext" id="lv-mnext"></span>`;
+    const [, code, , , , fix, fl] = tr.v, sn = code ? busSn(tr) : 'Unmatched Trip', st = code ? (stopsOf(code) || []) : [];
+    const repSn = tr.v[8] ? String(tr.v[8]).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])) : '';
+    const f = code ? codeFeat(code) : null, dest = f ? f.properties.destinatio : (st.length ? st[st.length - 1][1] : '');
+    const posLbl = tr.posType || (fl.includes('s') ? 'STALE POSITION' : (fl.includes('i') ? 'INTERPOLATED POSITION' : 'GPS POSITION'));
+    const unmTitle = repSn ? `Reported route ${repSn} (GTFS match missing)` : 'Route unavailable (GTFS match missing)';
+    $('card-title').innerHTML = `${code ? tagHTML(sn, f && f.properties.category) : '<span class="service-tag" style="background:#64748b">UNMATCHED</span>'}<span class="ttl"><span>${!code ? unmTitle : fl.includes('n') ? 'Not on a trip' : '→ ' + (dest || '')}</span></span>`;
+    $('card-sub').innerHTML = `<span class="lv-busline">${chips(fl)}Bus <b>${reg}</b> &middot; GPS ${ago(now() - fix)} ago &middot; <span class="pb-eta-tag">${posLbl}</span></span><span class="lv-mnext" id="lv-mnext"></span>`;
     let bar = $('lv-busbar');
     if (!bar || first) {
       if (bar) bar.remove();
@@ -1117,10 +1223,15 @@
         at = `<dt>Now at</dt><dd>${dm(near) < 400 ? `${near[1]}, ` : ''}${away < 1000 ? Math.round(away / 10) * 10 + ' m' : (away / 1000).toFixed(1) + ' km'} from ${ns[1]}</dd>`;
       }
     }
-    $('lv-busfacts').innerHTML = (ns ? `<dl class="bm-facts"><dt>${wait ? 'Starts from' : 'Next stop'}</dt><dd>${ns[1]} · ${inMin(nx[1])} · ${hhmm(nx[1])}<span class="pb-eta-tag">${FEED && FEED.eta_stage ? 'LIVE / NOWCAST' : 'LIVE GPS'}</span></dd>${at}</dl>`
-      : fl.includes('p') ? `<dl class="bm-facts"><dt>Next stop</dt><dd>None for now: stood at depot/terminus away from next scheduled stop</dd></dl>`
-      : fl.includes('o') ? `<dl class="bm-facts"><dt>Next stop</dt><dd>Not known: live trip data does not match GPS location</dd></dl>` : '')
-      + `<div class="lv-note" style="padding:2px 0 6px">${ST[stype].name} · Exact coach model/ramp unverified from registration</div>`
+    const curPos = `${Number(tr.v[2]).toFixed(4)}, ${Number(tr.v[3]).toFixed(4)}`;
+    $('lv-busfacts').innerHTML = `<dl class="bm-facts">`
+      + `<dt>Category</dt><dd>${ST[stype].name}</dd>`
+      + `<dt>GPS Status</dt><dd>${posLbl} &middot; ${ago(now() - fix)} ago</dd>`
+      + `<dt>Position</dt><dd>${curPos}</dd>`
+      + (ns ? `<dt>${wait ? 'Starts from' : 'Next stop'}</dt><dd>${ns[1]} · ${inMin(nx[1])} · ${hhmm(nx[1])} <span class="pb-eta-tag">${FEED && FEED.eta_stage ? 'LIVE / NOWCAST' : 'LIVE GPS'}</span></dd>${at}`
+        : fl.includes('p') ? `<dt>Next stop</dt><dd>At depot/terminus (not currently on active trip)</dd>`
+        : fl.includes('o') ? `<dt>Next stop</dt><dd>Route stop progression unverified from current fix</dd>` : '')
+      + `</dl>`
       + (shade && !fl.includes('n') && !wait ? `<div class="lv-shade${shade.side ? '' : ' even'}">${ic('sun', 15)}<span>${shade.text}</span></div>` : '')
       + `<button class="timings-btn${follow ? ' on' : ''}" id="followbtn">${follow ? 'Following this bus' : 'Follow this bus'}</button>`
       + `<div class="lv-stophead" style="margin-top:10px"><span></span><button class="lv-report" id="lv-report" style="margin:0">${ic('flag', 14)}Report</button></div><div id="lv-said"></div>${crowdHTML}`;
@@ -1130,9 +1241,10 @@
       if (follow) { const p = posOf(tr, now(), [0, 0, 0]); map.easeTo({ center: [p[0], p[1]], zoom: Math.max(map.getZoom(), 14) }); if (SPEAK.has(tr)) SPEAK.start(tr); }
     });
     said({ reg });
-    railProgress(first);
+    railProgress(false);
     alsoOnRoute();
     miniNext(true);
+    if (first && $('card-body')) $('card-body').scrollTop = 0;
   }
 
   /* The bus in the card, in 3D: the archive's model of its type (bus3d/models/, Draco + WebP,
@@ -1534,7 +1646,7 @@
   const btn = document.createElement('button');
   btn.className = 'lyr' + (on ? ' on' : '');
   btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.9 16.1a10 10 0 0 1 0-14.2"/><path d="M7.8 13.2a6 6 0 0 1 0-8.4"/><circle cx="12" cy="9" r="2"/><path d="M16.2 4.8a6 6 0 0 1 0 8.4"/><path d="M19.1 1.9a10 10 0 0 1 0 14.2"/><path d="M9.5 22 12 13l2.5 9"/></svg><span>Live buses</span>`;
-  $('layer-menu').prepend(btn);
+  ($('pb-layer-overlays') || $('layer-menu')).prepend(btn);
   function setOn(v) {
     on = v; btn.classList.toggle('on', on);
     try { localStorage.setItem('pmpmlLive', on ? '1' : '0'); } catch (e) {}
@@ -1542,7 +1654,51 @@
     if (cardStop) paintStopArrivals();
   }
   btn.addEventListener('click', e => { e.stopPropagation(); setOn(!on); });
-  window.__PUNE_LIVE__ = { TRACK, openBus, now };
+  window.__PUNE_LIVE__ = {
+    TRACK,
+    openBus,
+    getSelectedBus: () => cardBus,
+    focusBus: reg => {
+      const tr = TRACK.get(reg);
+      if (!tr) return;
+      openBus(reg);
+      const p = posOf(tr, now(), [0, 0, 0]);
+      map.flyTo({ center: [p[0], p[1]], zoom: Math.max(map.getZoom(), 15), offset: padOff(), duration: 800 });
+    },
+    now,
+    getStatus: feedStatus,
+    getFeed: () => FEED,
+    getFilters: () => ({ off: [...FILT.off], ng: FILT.ng, on, inspectStale }),
+    toggleGroup: g => {
+      const i = FILT.off.indexOf(g);
+      if (i >= 0) FILT.off.splice(i, 1); else FILT.off.push(g);
+      if (FILT.off.length === GROUPS.length) FILT.off = FILT.off.filter(x => x !== g);
+      saveFilt(); pill(); update();
+    },
+    toggleNoTrip: () => { FILT.ng = !FILT.ng; saveFilt(); pill(); update(); },
+    toggleInspectStale: () => { inspectStale = !inspectStale; poll(); },
+    setOn,
+    isOn: () => on,
+    passes,
+    snOf,
+    busSn,
+    codeFeat,
+    stopsOf,
+    ago,
+  };
+
+  window.addEventListener('pune-map-style-ready', () => {
+    if (!on) return;
+    addLayers();
+    if (cardBus && TRACK.has(cardBus)) {
+      showBusRoute(TRACK.get(cardBus).v[1]);
+    } else if (focusSn && ROUTE_IDX[focusSn] && map.getSource('sel')) {
+      map.getSource('sel').setData({ type: 'FeatureCollection', features: ROUTE_IDX[focusSn].feats });
+      if (map.getLayer('routes')) map.setPaintProperty('routes', 'line-opacity', 0.16);
+    }
+    update();
+    map.triggerRepaint();
+  });
 
   const boot = () => { if (on) start(); else pill(); };
   if (map.loaded() && map.getSource('routes')) boot(); else map.once('idle', boot);

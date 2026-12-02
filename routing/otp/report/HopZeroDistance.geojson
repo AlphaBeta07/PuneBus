@@ -1,0 +1,1201 @@
+{
+  "type" : "FeatureCollection",
+  "features" : [ {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m on trip Trip{1:trip_222_26 159} stop sequence 59 between RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar} and RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar}."
+    },
+    "geometry" : {"type":"Point","coordinates":[74.136871,18.690109]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7da0"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m on trip Trip{1:trip_222_25 159} stop sequence 59 between RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar} and RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar}."
+    },
+    "geometry" : {"type":"Point","coordinates":[74.136871,18.690109]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7da1"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m on trip Trip{1:trip_222_24 159} stop sequence 59 between RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar} and RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar}."
+    },
+    "geometry" : {"type":"Point","coordinates":[74.136871,18.690109]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7da2"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m on trip Trip{1:trip_222_23 159} stop sequence 59 between RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar} and RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar}."
+    },
+    "geometry" : {"type":"Point","coordinates":[74.136871,18.690109]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7da3"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m on trip Trip{1:trip_222_29 159} stop sequence 59 between RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar} and RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar}."
+    },
+    "geometry" : {"type":"Point","coordinates":[74.136871,18.690109]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7da4"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m on trip Trip{1:trip_222_28 159} stop sequence 59 between RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar} and RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar}."
+    },
+    "geometry" : {"type":"Point","coordinates":[74.136871,18.690109]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7da5"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m on trip Trip{1:trip_222_27 159} stop sequence 59 between RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar} and RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar}."
+    },
+    "geometry" : {"type":"Point","coordinates":[74.136871,18.690109]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7da6"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m on trip Trip{1:trip_222_22 159} stop sequence 59 between RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar} and RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar}."
+    },
+    "geometry" : {"type":"Point","coordinates":[74.136871,18.690109]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7da7"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m on trip Trip{1:trip_222_21 159} stop sequence 59 between RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar} and RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar}."
+    },
+    "geometry" : {"type":"Point","coordinates":[74.136871,18.690109]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7da8"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m on trip Trip{1:trip_222_20 159} stop sequence 59 between RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar} and RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar}."
+    },
+    "geometry" : {"type":"Point","coordinates":[74.136871,18.690109]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7da9"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m on trip Trip{1:trip_222_35 159} stop sequence 59 between RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar} and RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar}."
+    },
+    "geometry" : {"type":"Point","coordinates":[74.136871,18.690109]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7daa"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m on trip Trip{1:trip_222_34 159} stop sequence 59 between RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar} and RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar}."
+    },
+    "geometry" : {"type":"Point","coordinates":[74.136871,18.690109]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7dab"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m on trip Trip{1:trip_222_33 159} stop sequence 59 between RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar} and RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar}."
+    },
+    "geometry" : {"type":"Point","coordinates":[74.136871,18.690109]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7dac"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m on trip Trip{1:trip_222_32 159} stop sequence 59 between RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar} and RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar}."
+    },
+    "geometry" : {"type":"Point","coordinates":[74.136871,18.690109]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7dad"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m on trip Trip{1:trip_222_31 159} stop sequence 59 between RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar} and RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar}."
+    },
+    "geometry" : {"type":"Point","coordinates":[74.136871,18.690109]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7dae"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m on trip Trip{1:trip_222_30 159} stop sequence 59 between RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar} and RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar}."
+    },
+    "geometry" : {"type":"Point","coordinates":[74.136871,18.690109]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7daf"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m on trip Trip{1:trip_222_15 159} stop sequence 59 between RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar} and RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar}."
+    },
+    "geometry" : {"type":"Point","coordinates":[74.136871,18.690109]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7db0"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m on trip Trip{1:trip_222_14 159} stop sequence 59 between RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar} and RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar}."
+    },
+    "geometry" : {"type":"Point","coordinates":[74.136871,18.690109]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7db1"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m on trip Trip{1:trip_222_13 159} stop sequence 59 between RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar} and RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar}."
+    },
+    "geometry" : {"type":"Point","coordinates":[74.136871,18.690109]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7db2"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m on trip Trip{1:trip_222_12 159} stop sequence 59 between RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar} and RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar}."
+    },
+    "geometry" : {"type":"Point","coordinates":[74.136871,18.690109]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7db3"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m on trip Trip{1:trip_222_19 159} stop sequence 59 between RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar} and RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar}."
+    },
+    "geometry" : {"type":"Point","coordinates":[74.136871,18.690109]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7db4"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m on trip Trip{1:trip_222_18 159} stop sequence 59 between RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar} and RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar}."
+    },
+    "geometry" : {"type":"Point","coordinates":[74.136871,18.690109]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7db5"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m on trip Trip{1:trip_222_17 159} stop sequence 59 between RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar} and RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar}."
+    },
+    "geometry" : {"type":"Point","coordinates":[74.136871,18.690109]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7db6"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m on trip Trip{1:trip_222_16 159} stop sequence 59 between RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar} and RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar}."
+    },
+    "geometry" : {"type":"Point","coordinates":[74.136871,18.690109]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7db7"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m on trip Trip{1:trip_222_11 159} stop sequence 59 between RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar} and RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar}."
+    },
+    "geometry" : {"type":"Point","coordinates":[74.136871,18.690109]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7db8"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m on trip Trip{1:trip_222_10 159} stop sequence 59 between RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar} and RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar}."
+    },
+    "geometry" : {"type":"Point","coordinates":[74.136871,18.690109]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7db9"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m on trip Trip{1:trip_317_4 186} stop sequence 2 between RegularStop{1:3498 Jspm College} and RegularStop{1:3498 Jspm College}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.9318,18.472936]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7dba"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m on trip Trip{1:trip_317_5 186} stop sequence 2 between RegularStop{1:3498 Jspm College} and RegularStop{1:3498 Jspm College}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.9318,18.472936]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7dbb"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m on trip Trip{1:trip_317_2 186} stop sequence 2 between RegularStop{1:3498 Jspm College} and RegularStop{1:3498 Jspm College}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.9318,18.472936]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7dbc"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m on trip Trip{1:trip_317_3 186} stop sequence 2 between RegularStop{1:3498 Jspm College} and RegularStop{1:3498 Jspm College}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.9318,18.472936]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7dbd"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m on trip Trip{1:trip_317_0 186} stop sequence 2 between RegularStop{1:3498 Jspm College} and RegularStop{1:3498 Jspm College}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.9318,18.472936]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7dbe"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m on trip Trip{1:trip_317_1 186} stop sequence 2 between RegularStop{1:3498 Jspm College} and RegularStop{1:3498 Jspm College}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.9318,18.472936]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7dbf"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m on trip Trip{1:trip_14_12 104} stop sequence 22 between RegularStop{1:194 Rajaram Pul} and RegularStop{1:194 Rajaram Pul}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.828696,18.487374]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7dc0"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m on trip Trip{1:trip_14_11 104} stop sequence 22 between RegularStop{1:194 Rajaram Pul} and RegularStop{1:194 Rajaram Pul}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.828696,18.487374]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7dc1"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m on trip Trip{1:trip_14_10 104} stop sequence 22 between RegularStop{1:194 Rajaram Pul} and RegularStop{1:194 Rajaram Pul}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.828696,18.487374]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7dc2"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m on trip Trip{1:trip_318_5 186} stop sequence 13 between RegularStop{1:3524 Jspm College} and RegularStop{1:3524 Jspm College}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.931776,18.473326]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7dc3"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m on trip Trip{1:trip_318_6 186} stop sequence 13 between RegularStop{1:3524 Jspm College} and RegularStop{1:3524 Jspm College}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.931776,18.473326]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7dc4"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m on trip Trip{1:trip_318_3 186} stop sequence 13 between RegularStop{1:3524 Jspm College} and RegularStop{1:3524 Jspm College}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.931776,18.473326]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7dc5"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m on trip Trip{1:trip_318_4 186} stop sequence 13 between RegularStop{1:3524 Jspm College} and RegularStop{1:3524 Jspm College}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.931776,18.473326]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7dc6"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m on trip Trip{1:trip_318_1 186} stop sequence 13 between RegularStop{1:3524 Jspm College} and RegularStop{1:3524 Jspm College}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.931776,18.473326]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7dc7"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m on trip Trip{1:trip_318_2 186} stop sequence 13 between RegularStop{1:3524 Jspm College} and RegularStop{1:3524 Jspm College}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.931776,18.473326]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7dc8"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m on trip Trip{1:trip_318_0 186} stop sequence 13 between RegularStop{1:3524 Jspm College} and RegularStop{1:3524 Jspm College}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.931776,18.473326]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7dc9"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m on trip Trip{1:trip_246_2 164} stop sequence 59 between RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar} and RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar}."
+    },
+    "geometry" : {"type":"Point","coordinates":[74.136871,18.690109]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7dca"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m on trip Trip{1:trip_246_1 164} stop sequence 59 between RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar} and RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar}."
+    },
+    "geometry" : {"type":"Point","coordinates":[74.136871,18.690109]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7dcb"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m on trip Trip{1:trip_246_4 164} stop sequence 59 between RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar} and RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar}."
+    },
+    "geometry" : {"type":"Point","coordinates":[74.136871,18.690109]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7dcc"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m on trip Trip{1:trip_246_3 164} stop sequence 59 between RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar} and RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar}."
+    },
+    "geometry" : {"type":"Point","coordinates":[74.136871,18.690109]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7dcd"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m on trip Trip{1:trip_246_0 164} stop sequence 59 between RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar} and RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar}."
+    },
+    "geometry" : {"type":"Point","coordinates":[74.136871,18.690109]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7dce"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m on trip Trip{1:trip_222_3 159} stop sequence 59 between RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar} and RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar}."
+    },
+    "geometry" : {"type":"Point","coordinates":[74.136871,18.690109]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7dcf"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m on trip Trip{1:trip_222_4 159} stop sequence 59 between RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar} and RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar}."
+    },
+    "geometry" : {"type":"Point","coordinates":[74.136871,18.690109]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7dd0"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m on trip Trip{1:trip_222_5 159} stop sequence 59 between RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar} and RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar}."
+    },
+    "geometry" : {"type":"Point","coordinates":[74.136871,18.690109]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7dd1"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m on trip Trip{1:trip_222_6 159} stop sequence 59 between RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar} and RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar}."
+    },
+    "geometry" : {"type":"Point","coordinates":[74.136871,18.690109]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7dd2"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m on trip Trip{1:trip_222_0 159} stop sequence 59 between RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar} and RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar}."
+    },
+    "geometry" : {"type":"Point","coordinates":[74.136871,18.690109]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7dd3"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m on trip Trip{1:trip_222_1 159} stop sequence 59 between RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar} and RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar}."
+    },
+    "geometry" : {"type":"Point","coordinates":[74.136871,18.690109]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7dd4"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m on trip Trip{1:trip_222_2 159} stop sequence 59 between RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar} and RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar}."
+    },
+    "geometry" : {"type":"Point","coordinates":[74.136871,18.690109]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7dd5"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m on trip Trip{1:trip_222_7 159} stop sequence 59 between RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar} and RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar}."
+    },
+    "geometry" : {"type":"Point","coordinates":[74.136871,18.690109]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7dd6"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m on trip Trip{1:trip_222_8 159} stop sequence 59 between RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar} and RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar}."
+    },
+    "geometry" : {"type":"Point","coordinates":[74.136871,18.690109]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7dd7"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m on trip Trip{1:trip_222_9 159} stop sequence 59 between RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar} and RegularStop{1:2942 Karanje Nagar / Marathe Colony Karanje Nagar}."
+    },
+    "geometry" : {"type":"Point","coordinates":[74.136871,18.690109]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7dd8"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m on trip Trip{1:trip_727_9 354} stop sequence 47 between RegularStop{1:6480 Kokane Chowk / Sindhupark Ganesh Mandir} and RegularStop{1:6480 Kokane Chowk / Sindhupark Ganesh Mandir}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.79152,18.59685]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7dd9"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m on trip Trip{1:trip_727_8 354} stop sequence 47 between RegularStop{1:6480 Kokane Chowk / Sindhupark Ganesh Mandir} and RegularStop{1:6480 Kokane Chowk / Sindhupark Ganesh Mandir}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.79152,18.59685]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7dda"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m on trip Trip{1:trip_727_7 354} stop sequence 47 between RegularStop{1:6480 Kokane Chowk / Sindhupark Ganesh Mandir} and RegularStop{1:6480 Kokane Chowk / Sindhupark Ganesh Mandir}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.79152,18.59685]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7ddb"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m on trip Trip{1:trip_727_6 354} stop sequence 47 between RegularStop{1:6480 Kokane Chowk / Sindhupark Ganesh Mandir} and RegularStop{1:6480 Kokane Chowk / Sindhupark Ganesh Mandir}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.79152,18.59685]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7ddc"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m on trip Trip{1:trip_727_5 354} stop sequence 47 between RegularStop{1:6480 Kokane Chowk / Sindhupark Ganesh Mandir} and RegularStop{1:6480 Kokane Chowk / Sindhupark Ganesh Mandir}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.79152,18.59685]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7ddd"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m on trip Trip{1:trip_727_4 354} stop sequence 47 between RegularStop{1:6480 Kokane Chowk / Sindhupark Ganesh Mandir} and RegularStop{1:6480 Kokane Chowk / Sindhupark Ganesh Mandir}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.79152,18.59685]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7dde"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m on trip Trip{1:trip_727_3 354} stop sequence 47 between RegularStop{1:6480 Kokane Chowk / Sindhupark Ganesh Mandir} and RegularStop{1:6480 Kokane Chowk / Sindhupark Ganesh Mandir}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.79152,18.59685]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7ddf"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m on trip Trip{1:trip_727_2 354} stop sequence 47 between RegularStop{1:6480 Kokane Chowk / Sindhupark Ganesh Mandir} and RegularStop{1:6480 Kokane Chowk / Sindhupark Ganesh Mandir}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.79152,18.59685]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7de0"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m on trip Trip{1:trip_727_1 354} stop sequence 47 between RegularStop{1:6480 Kokane Chowk / Sindhupark Ganesh Mandir} and RegularStop{1:6480 Kokane Chowk / Sindhupark Ganesh Mandir}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.79152,18.59685]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7de1"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m on trip Trip{1:trip_727_0 354} stop sequence 47 between RegularStop{1:6480 Kokane Chowk / Sindhupark Ganesh Mandir} and RegularStop{1:6480 Kokane Chowk / Sindhupark Ganesh Mandir}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.79152,18.59685]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7de2"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m on trip Trip{1:trip_14_1 104} stop sequence 22 between RegularStop{1:194 Rajaram Pul} and RegularStop{1:194 Rajaram Pul}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.828696,18.487374]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7de3"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m on trip Trip{1:trip_14_0 104} stop sequence 22 between RegularStop{1:194 Rajaram Pul} and RegularStop{1:194 Rajaram Pul}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.828696,18.487374]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7de4"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m on trip Trip{1:trip_14_3 104} stop sequence 22 between RegularStop{1:194 Rajaram Pul} and RegularStop{1:194 Rajaram Pul}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.828696,18.487374]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7de5"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m on trip Trip{1:trip_14_2 104} stop sequence 22 between RegularStop{1:194 Rajaram Pul} and RegularStop{1:194 Rajaram Pul}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.828696,18.487374]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7de6"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m on trip Trip{1:trip_14_5 104} stop sequence 22 between RegularStop{1:194 Rajaram Pul} and RegularStop{1:194 Rajaram Pul}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.828696,18.487374]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7de7"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m on trip Trip{1:trip_14_4 104} stop sequence 22 between RegularStop{1:194 Rajaram Pul} and RegularStop{1:194 Rajaram Pul}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.828696,18.487374]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7de8"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m on trip Trip{1:trip_14_7 104} stop sequence 22 between RegularStop{1:194 Rajaram Pul} and RegularStop{1:194 Rajaram Pul}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.828696,18.487374]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7de9"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m on trip Trip{1:trip_14_6 104} stop sequence 22 between RegularStop{1:194 Rajaram Pul} and RegularStop{1:194 Rajaram Pul}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.828696,18.487374]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7dea"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m on trip Trip{1:trip_14_9 104} stop sequence 22 between RegularStop{1:194 Rajaram Pul} and RegularStop{1:194 Rajaram Pul}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.828696,18.487374]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7deb"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m on trip Trip{1:trip_14_8 104} stop sequence 22 between RegularStop{1:194 Rajaram Pul} and RegularStop{1:194 Rajaram Pul}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.828696,18.487374]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7dec"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m4s on trip Trip{1:trip_146_1 140A} stop sequence 19 between RegularStop{1:1789 Gangadham Corner} and RegularStop{1:1789 Gangadham Corner}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.872317,18.480728]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7ded"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m4s on trip Trip{1:trip_146_0 140A} stop sequence 19 between RegularStop{1:1789 Gangadham Corner} and RegularStop{1:1789 Gangadham Corner}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.872317,18.480728]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7dee"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m4s on trip Trip{1:trip_150_0 141} stop sequence 19 between RegularStop{1:1789 Gangadham Corner} and RegularStop{1:1789 Gangadham Corner}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.872317,18.480728]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7def"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m4s on trip Trip{1:trip_150_3 141} stop sequence 19 between RegularStop{1:1789 Gangadham Corner} and RegularStop{1:1789 Gangadham Corner}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.872317,18.480728]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7df0"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m4s on trip Trip{1:trip_150_2 141} stop sequence 19 between RegularStop{1:1789 Gangadham Corner} and RegularStop{1:1789 Gangadham Corner}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.872317,18.480728]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7df1"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m4s on trip Trip{1:trip_150_1 141} stop sequence 19 between RegularStop{1:1789 Gangadham Corner} and RegularStop{1:1789 Gangadham Corner}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.872317,18.480728]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7df2"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m22s on trip Trip{1:trip_727_9 354} stop sequence 44 between RegularStop{1:7050 Govind Yashda Chowk / Pk Chowk} and RegularStop{1:7050 Govind Yashda Chowk / Pk Chowk}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.803586,18.597279]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7df3"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m22s on trip Trip{1:trip_727_8 354} stop sequence 44 between RegularStop{1:7050 Govind Yashda Chowk / Pk Chowk} and RegularStop{1:7050 Govind Yashda Chowk / Pk Chowk}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.803586,18.597279]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7df4"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m22s on trip Trip{1:trip_727_7 354} stop sequence 44 between RegularStop{1:7050 Govind Yashda Chowk / Pk Chowk} and RegularStop{1:7050 Govind Yashda Chowk / Pk Chowk}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.803586,18.597279]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7df5"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m22s on trip Trip{1:trip_727_6 354} stop sequence 44 between RegularStop{1:7050 Govind Yashda Chowk / Pk Chowk} and RegularStop{1:7050 Govind Yashda Chowk / Pk Chowk}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.803586,18.597279]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7df6"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m22s on trip Trip{1:trip_727_5 354} stop sequence 44 between RegularStop{1:7050 Govind Yashda Chowk / Pk Chowk} and RegularStop{1:7050 Govind Yashda Chowk / Pk Chowk}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.803586,18.597279]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7df7"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m22s on trip Trip{1:trip_727_4 354} stop sequence 44 between RegularStop{1:7050 Govind Yashda Chowk / Pk Chowk} and RegularStop{1:7050 Govind Yashda Chowk / Pk Chowk}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.803586,18.597279]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7df8"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m22s on trip Trip{1:trip_727_3 354} stop sequence 44 between RegularStop{1:7050 Govind Yashda Chowk / Pk Chowk} and RegularStop{1:7050 Govind Yashda Chowk / Pk Chowk}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.803586,18.597279]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7df9"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m22s on trip Trip{1:trip_727_2 354} stop sequence 44 between RegularStop{1:7050 Govind Yashda Chowk / Pk Chowk} and RegularStop{1:7050 Govind Yashda Chowk / Pk Chowk}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.803586,18.597279]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7dfa"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m22s on trip Trip{1:trip_727_1 354} stop sequence 44 between RegularStop{1:7050 Govind Yashda Chowk / Pk Chowk} and RegularStop{1:7050 Govind Yashda Chowk / Pk Chowk}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.803586,18.597279]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7dfb"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m22s on trip Trip{1:trip_727_0 354} stop sequence 44 between RegularStop{1:7050 Govind Yashda Chowk / Pk Chowk} and RegularStop{1:7050 Govind Yashda Chowk / Pk Chowk}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.803586,18.597279]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7dfc"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m23s on trip Trip{1:trip_939_1 70} stop sequence 83 between RegularStop{1:8271 Dagde Patil Farm} and RegularStop{1:8272 Vitthal Kamat Hotel}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.5681,18.5308]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7dfd"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m23s on trip Trip{1:trip_939_0 70} stop sequence 83 between RegularStop{1:8271 Dagde Patil Farm} and RegularStop{1:8272 Vitthal Kamat Hotel}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.5681,18.5308]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7dfe"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m23s on trip Trip{1:trip_939_2 70} stop sequence 83 between RegularStop{1:8271 Dagde Patil Farm} and RegularStop{1:8272 Vitthal Kamat Hotel}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.5681,18.5308]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7dff"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m37s on trip Trip{1:trip_1130_4 N15} stop sequence 13 between RegularStop{1:5844 Nigdi Pawale Chowk} and RegularStop{1:5844 Nigdi Pawale Chowk}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.777064,18.65977]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e00"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m37s on trip Trip{1:trip_1130_5 N15} stop sequence 13 between RegularStop{1:5844 Nigdi Pawale Chowk} and RegularStop{1:5844 Nigdi Pawale Chowk}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.777064,18.65977]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e01"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m37s on trip Trip{1:trip_1130_6 N15} stop sequence 13 between RegularStop{1:5844 Nigdi Pawale Chowk} and RegularStop{1:5844 Nigdi Pawale Chowk}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.777064,18.65977]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e02"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m37s on trip Trip{1:trip_1130_7 N15} stop sequence 13 between RegularStop{1:5844 Nigdi Pawale Chowk} and RegularStop{1:5844 Nigdi Pawale Chowk}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.777064,18.65977]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e03"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m37s on trip Trip{1:trip_1130_0 N15} stop sequence 13 between RegularStop{1:5844 Nigdi Pawale Chowk} and RegularStop{1:5844 Nigdi Pawale Chowk}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.777064,18.65977]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e04"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m37s on trip Trip{1:trip_1130_1 N15} stop sequence 13 between RegularStop{1:5844 Nigdi Pawale Chowk} and RegularStop{1:5844 Nigdi Pawale Chowk}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.777064,18.65977]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e05"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m37s on trip Trip{1:trip_1130_2 N15} stop sequence 13 between RegularStop{1:5844 Nigdi Pawale Chowk} and RegularStop{1:5844 Nigdi Pawale Chowk}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.777064,18.65977]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e06"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m37s on trip Trip{1:trip_1130_3 N15} stop sequence 13 between RegularStop{1:5844 Nigdi Pawale Chowk} and RegularStop{1:5844 Nigdi Pawale Chowk}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.777064,18.65977]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e07"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m37s on trip Trip{1:trip_1130_8 N15} stop sequence 13 between RegularStop{1:5844 Nigdi Pawale Chowk} and RegularStop{1:5844 Nigdi Pawale Chowk}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.777064,18.65977]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e08"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m37s on trip Trip{1:trip_1130_9 N15} stop sequence 13 between RegularStop{1:5844 Nigdi Pawale Chowk} and RegularStop{1:5844 Nigdi Pawale Chowk}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.777064,18.65977]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e09"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m37s on trip Trip{1:trip_1130_10 N15} stop sequence 13 between RegularStop{1:5844 Nigdi Pawale Chowk} and RegularStop{1:5844 Nigdi Pawale Chowk}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.777064,18.65977]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e0a"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m40s on trip Trip{1:trip_921_0 66} stop sequence 56 between RegularStop{1:8179 Kudje Vasti / Kudjegaon} and RegularStop{1:8179 Kudje Vasti / Kudjegaon}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.738759,18.423234]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e0b"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 1m40s on trip Trip{1:trip_921_1 66} stop sequence 56 between RegularStop{1:8179 Kudje Vasti / Kudjegaon} and RegularStop{1:8179 Kudje Vasti / Kudjegaon}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.738759,18.423234]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e0c"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 2m22s on trip Trip{1:trip_944_0 72} stop sequence 40 between RegularStop{1:285 Warje Malwadi} and RegularStop{1:285 Warje Malwadi}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.800966,18.480298]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e0d"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 2m22s on trip Trip{1:trip_944_1 72} stop sequence 40 between RegularStop{1:285 Warje Malwadi} and RegularStop{1:285 Warje Malwadi}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.800966,18.480298]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e0e"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 2m22s on trip Trip{1:trip_944_2 72} stop sequence 40 between RegularStop{1:285 Warje Malwadi} and RegularStop{1:285 Warje Malwadi}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.800966,18.480298]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e0f"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 2m22s on trip Trip{1:trip_944_3 72} stop sequence 40 between RegularStop{1:285 Warje Malwadi} and RegularStop{1:285 Warje Malwadi}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.800966,18.480298]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e10"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 2m24s on trip Trip{1:trip_920_1 66} stop sequence 14 between RegularStop{1:8179 Kudje Vasti / Kudjegaon} and RegularStop{1:8179 Kudje Vasti / Kudjegaon}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.738759,18.423234]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e11"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 2m24s on trip Trip{1:trip_920_0 66} stop sequence 14 between RegularStop{1:8179 Kudje Vasti / Kudjegaon} and RegularStop{1:8179 Kudje Vasti / Kudjegaon}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.738759,18.423234]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e12"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 2m24s on trip Trip{1:trip_920_2 66} stop sequence 14 between RegularStop{1:8179 Kudje Vasti / Kudjegaon} and RegularStop{1:8179 Kudje Vasti / Kudjegaon}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.738759,18.423234]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e13"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 2m44s on trip Trip{1:trip_840_0 41} stop sequence 23 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.830509,18.541138]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e14"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 2m44s on trip Trip{1:trip_840_1 41} stop sequence 23 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.830509,18.541138]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e15"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 2m44s on trip Trip{1:trip_418_14 21} stop sequence 23 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.830509,18.541138]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e16"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 2m44s on trip Trip{1:trip_418_13 21} stop sequence 23 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.830509,18.541138]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e17"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 2m44s on trip Trip{1:trip_418_15 21} stop sequence 23 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.830509,18.541138]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e18"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 2m44s on trip Trip{1:trip_418_10 21} stop sequence 23 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.830509,18.541138]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e19"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 2m44s on trip Trip{1:trip_418_12 21} stop sequence 23 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.830509,18.541138]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e1a"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 2m44s on trip Trip{1:trip_418_11 21} stop sequence 23 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.830509,18.541138]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e1b"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 2m44s on trip Trip{1:trip_478_3 258} stop sequence 34 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.830509,18.541138]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e1c"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 2m44s on trip Trip{1:trip_478_2 258} stop sequence 34 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.830509,18.541138]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e1d"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 2m44s on trip Trip{1:trip_478_1 258} stop sequence 34 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.830509,18.541138]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e1e"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 2m44s on trip Trip{1:trip_478_0 258} stop sequence 34 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.830509,18.541138]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e1f"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 2m44s on trip Trip{1:trip_418_6 21} stop sequence 23 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.830509,18.541138]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e20"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 2m44s on trip Trip{1:trip_418_7 21} stop sequence 23 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.830509,18.541138]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e21"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 2m44s on trip Trip{1:trip_418_8 21} stop sequence 23 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.830509,18.541138]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e22"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 2m44s on trip Trip{1:trip_418_9 21} stop sequence 23 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.830509,18.541138]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e23"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 2m44s on trip Trip{1:trip_418_0 21} stop sequence 23 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.830509,18.541138]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e24"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 2m44s on trip Trip{1:trip_418_1 21} stop sequence 23 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.830509,18.541138]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e25"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 2m44s on trip Trip{1:trip_418_2 21} stop sequence 23 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.830509,18.541138]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e26"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 2m44s on trip Trip{1:trip_418_3 21} stop sequence 23 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.830509,18.541138]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e27"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 2m44s on trip Trip{1:trip_418_4 21} stop sequence 23 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.830509,18.541138]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e28"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 2m44s on trip Trip{1:trip_418_5 21} stop sequence 23 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.830509,18.541138]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e29"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 2m45s on trip Trip{1:trip_472_23 256} stop sequence 28 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.830509,18.541138]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e2a"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 2m45s on trip Trip{1:trip_472_22 256} stop sequence 28 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.830509,18.541138]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e2b"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 2m45s on trip Trip{1:trip_472_21 256} stop sequence 28 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.830509,18.541138]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e2c"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 2m45s on trip Trip{1:trip_472_20 256} stop sequence 28 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.830509,18.541138]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e2d"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 2m45s on trip Trip{1:trip_472_19 256} stop sequence 28 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.830509,18.541138]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e2e"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 2m45s on trip Trip{1:trip_472_18 256} stop sequence 28 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.830509,18.541138]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e2f"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 2m45s on trip Trip{1:trip_472_17 256} stop sequence 28 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.830509,18.541138]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e30"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 2m45s on trip Trip{1:trip_472_12 256} stop sequence 28 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.830509,18.541138]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e31"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 2m45s on trip Trip{1:trip_472_11 256} stop sequence 28 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.830509,18.541138]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e32"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 2m45s on trip Trip{1:trip_472_10 256} stop sequence 28 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.830509,18.541138]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e33"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 2m45s on trip Trip{1:trip_472_16 256} stop sequence 28 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.830509,18.541138]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e34"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 2m45s on trip Trip{1:trip_472_15 256} stop sequence 28 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.830509,18.541138]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e35"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 2m45s on trip Trip{1:trip_472_14 256} stop sequence 28 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.830509,18.541138]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e36"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 2m45s on trip Trip{1:trip_472_13 256} stop sequence 28 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.830509,18.541138]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e37"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 2m45s on trip Trip{1:trip_472_0 256} stop sequence 28 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.830509,18.541138]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e38"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 2m45s on trip Trip{1:trip_472_1 256} stop sequence 28 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.830509,18.541138]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e39"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 2m45s on trip Trip{1:trip_472_8 256} stop sequence 28 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.830509,18.541138]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e3a"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 2m45s on trip Trip{1:trip_472_9 256} stop sequence 28 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.830509,18.541138]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e3b"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 2m45s on trip Trip{1:trip_472_6 256} stop sequence 28 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.830509,18.541138]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e3c"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 2m45s on trip Trip{1:trip_472_7 256} stop sequence 28 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.830509,18.541138]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e3d"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 2m45s on trip Trip{1:trip_472_4 256} stop sequence 28 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.830509,18.541138]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e3e"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 2m45s on trip Trip{1:trip_472_5 256} stop sequence 28 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.830509,18.541138]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e3f"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 2m45s on trip Trip{1:trip_472_2 256} stop sequence 28 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.830509,18.541138]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e40"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 2m45s on trip Trip{1:trip_472_3 256} stop sequence 28 between RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road} and RegularStop{1:30 Pune Vidhyapeeth Gate Pashan Road}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.830509,18.541138]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e41"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 2m53s on trip Trip{1:trip_920_1 66} stop sequence 36 between RegularStop{1:8202 Warje Malwadi / Warjegaon} and RegularStop{1:8202 Warje Malwadi / Warjegaon}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.806,18.4807]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e42"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 2m53s on trip Trip{1:trip_920_0 66} stop sequence 36 between RegularStop{1:8202 Warje Malwadi / Warjegaon} and RegularStop{1:8202 Warje Malwadi / Warjegaon}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.806,18.4807]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e43"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 2m53s on trip Trip{1:trip_920_2 66} stop sequence 36 between RegularStop{1:8202 Warje Malwadi / Warjegaon} and RegularStop{1:8202 Warje Malwadi / Warjegaon}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.806,18.4807]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e44"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 6m on trip Trip{1:trip_432_1 227A} stop sequence 13 between RegularStop{1:4589 Hotel Turning Point / Hotel Nisarg} and RegularStop{1:4589 Hotel Turning Point / Hotel Nisarg}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.638702,18.468833]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e45"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 6m on trip Trip{1:trip_432_0 227A} stop sequence 13 between RegularStop{1:4589 Hotel Turning Point / Hotel Nisarg} and RegularStop{1:4589 Hotel Turning Point / Hotel Nisarg}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.638702,18.468833]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e46"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 6m on trip Trip{1:trip_432_3 227A} stop sequence 13 between RegularStop{1:4589 Hotel Turning Point / Hotel Nisarg} and RegularStop{1:4589 Hotel Turning Point / Hotel Nisarg}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.638702,18.468833]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e47"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 6m on trip Trip{1:trip_432_2 227A} stop sequence 13 between RegularStop{1:4589 Hotel Turning Point / Hotel Nisarg} and RegularStop{1:4589 Hotel Turning Point / Hotel Nisarg}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.638702,18.468833]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e48"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 6m on trip Trip{1:trip_432_5 227A} stop sequence 13 between RegularStop{1:4589 Hotel Turning Point / Hotel Nisarg} and RegularStop{1:4589 Hotel Turning Point / Hotel Nisarg}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.638702,18.468833]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e49"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Zero-distance hop in 6m on trip Trip{1:trip_432_4 227A} stop sequence 13 between RegularStop{1:4589 Hotel Turning Point / Hotel Nisarg} and RegularStop{1:4589 Hotel Turning Point / Hotel Nisarg}."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.638702,18.468833]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e4a"
+  } ]
+}

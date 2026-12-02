@@ -1,0 +1,1264 @@
+{
+  "type" : "FeatureCollection",
+  "features" : [ {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:10993747560 containing vertex '{osm:node:10993747560 lat,lng=18.5726138,73.9462948}' at (73.946295, 18.572614) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 2 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.946295,18.572614],[73.946206,18.572958]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7828"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:10239746720 containing vertex '{osm:node:10239746720 lat,lng=18.4955448,73.836837}' at (73.836837, 18.495545) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 2 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.836837,18.495545],[73.837188,18.495259]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7829"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:10224923470 containing vertex '{osm:node:10224923470 lat,lng=18.5301861,73.8567745}' at (73.856775, 18.530186) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 2 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.856775,18.530186],[73.856826,18.530567]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-782a"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:10976625720 containing vertex '{osm:node:10976625720 lat,lng=18.5981714,73.7685597}' at (73.768560, 18.598171) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 2 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.76856,18.598171],[73.768592,18.598481]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-782b"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:10035865482 containing vertex '{osm:node:10035865482 lat,lng=18.5474802,73.9238432}' at (73.923843, 18.547480) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 2 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.923843,18.54748],[73.924068,18.547478]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-782c"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:10243919471 containing vertex '{osm:node:10243919471 lat,lng=18.5487965,73.7707405}' at (73.770741, 18.548797) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 2 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.770741,18.548797],[73.770625,18.548379]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-782d"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:10008640522 containing vertex '{osm:node:10008640522 lat,lng=18.484005,73.7993426}' at (73.799343, 18.484005) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 2 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.799343,18.484005],[73.799211,18.48278]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-782e"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:8024177850 containing vertex '{osm:node:8024177850 lat,lng=18.4957402,74.1390031}' at (74.139003, 18.495740) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[74.139003,18.49574],[74.140444,18.495781]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-782f"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:11061322983 containing vertex '{osm:node:11061322983 lat,lng=18.7729263,73.5772329}' at (73.577233, 18.772926) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.577233,18.772926],[73.580081,18.777897]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7830"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:4704871315 containing vertex '{osm:node:4704871315 lat,lng=18.5310019,73.8068764}' at (73.806876, 18.531002) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.806876,18.531002],[73.810679,18.528989]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7831"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:4704871093 containing vertex '{osm:node:4704871093 lat,lng=18.5367013,73.8001601}' at (73.800160, 18.536701) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.80016,18.536701],[73.79948,18.53703]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7832"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:4704871118 containing vertex '{osm:node:4704871118 lat,lng=18.5352558,73.7966263}' at (73.796626, 18.535256) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.796626,18.535256],[73.796754,18.53489]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7833"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:8013640200 containing vertex '{osm:node:8013640200 lat,lng=18.365921,73.7579619}' at (73.757962, 18.365921) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 2 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.757962,18.365921],[73.758045,18.365617]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7834"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:9572650854:WAY:1506978872 containing vertex '{osm:node:9572650854:WAY:1506978872 lat,lng=18.5070827,73.8057886}' at (73.805789, 18.507083) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.805789,18.507083],[73.805789,18.507083]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7835"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:9572650854:WAY:1506978873 containing vertex '{osm:node:9572650854:WAY:1506978873 lat,lng=18.5070827,73.8057886}' at (73.805789, 18.507083) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.805789,18.507083],[73.805789,18.507083]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7836"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:10246048671 containing vertex '{osm:node:10246048671 lat,lng=18.5744366,73.9309237}' at (73.930924, 18.574437) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.930924,18.574437],[73.930993,18.575267]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7837"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:4703258834 containing vertex '{osm:node:4703258834 lat,lng=18.4641318,73.8844618}' at (73.884462, 18.464132) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 2 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.884462,18.464132],[73.883174,18.463879]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7838"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:7999498681 containing vertex '{osm:node:7999498681 lat,lng=18.3606825,73.8394699}' at (73.839470, 18.360683) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.83947,18.360682],[73.836977,18.357501]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7839"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:2164185770 containing vertex '{osm:node:2164185770 lat,lng=18.5013269,73.8117611}' at (73.811761, 18.501327) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 2 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.811761,18.501327],[73.811567,18.500934]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-783a"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:6498011970 containing vertex '{osm:node:6498011970 lat,lng=18.5407636,73.7945739}' at (73.794574, 18.540764) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 2 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.794574,18.540764],[73.793657,18.540722]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-783b"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:10222900523 containing vertex '{osm:node:10222900523 lat,lng=18.504736,73.927776}' at (73.927776, 18.504736) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 2 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.927776,18.504736],[73.927783,18.504999]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-783c"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:10222900527 containing vertex '{osm:node:10222900527 lat,lng=18.5058315,73.9278217}' at (73.927822, 18.505832) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 2 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.927822,18.505831],[73.928293,18.505843]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-783d"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:10222900529 containing vertex '{osm:node:10222900529 lat,lng=18.5059757,73.9278436}' at (73.927844, 18.505976) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 2 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.927844,18.505976],[73.928213,18.50598]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-783e"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:10241861215 containing vertex '{osm:node:10241861215 lat,lng=18.5669809,73.861218}' at (73.861218, 18.566981) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 2 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.861218,18.566981],[73.861297,18.567649]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-783f"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:8006317223 containing vertex '{osm:node:8006317223 lat,lng=18.5868913,73.7759198}' at (73.775920, 18.586891) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 2 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.77592,18.586891],[73.776259,18.586834]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7840"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:8020942543 containing vertex '{osm:node:8020942543 lat,lng=18.4687663,74.141619}' at (74.141619, 18.468766) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[74.141619,18.468766],[74.139329,18.466522]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7841"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:10216578361 containing vertex '{osm:node:10216578361 lat,lng=18.5118328,73.9262217}' at (73.926222, 18.511833) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 2 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.926222,18.511833],[73.928727,18.511723]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7842"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:13399667874:WAY:1461223227 containing vertex '{osm:node:13399667874:WAY:1461223227 lat,lng=18.5176475,73.8439052}' at (73.843905, 18.517648) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.843905,18.517647],[73.843905,18.517647]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7843"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:7468767192 containing vertex '{osm:node:7468767192 lat,lng=18.3587306,73.9980429}' at (73.998043, 18.358731) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.998043,18.358731],[73.998547,18.360044]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7844"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:11118542829 containing vertex '{osm:node:11118542829 lat,lng=18.3598934,73.9382453}' at (73.938245, 18.359893) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.938245,18.359893],[73.937251,18.361441]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7845"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:2288801730 containing vertex '{osm:node:2288801730 lat,lng=18.3627151,73.9309627}' at (73.930963, 18.362715) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.930963,18.362715],[73.93016,18.359638]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7846"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:10222883109 containing vertex '{osm:node:10222883109 lat,lng=18.5053771,73.9287289}' at (73.928729, 18.505377) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 2 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.928729,18.505377],[73.927795,18.505351]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7847"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:5977722800 containing vertex '{osm:node:5977722800 lat,lng=18.4864167,73.5826086}' at (73.582609, 18.486417) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.582609,18.486417],[73.586129,18.482675]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7848"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:11054889019 containing vertex '{osm:node:11054889019 lat,lng=18.7815755,73.5892847}' at (73.589285, 18.781576) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.589285,18.781575],[73.589177,18.779261]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7849"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:10976428133 containing vertex '{osm:node:10976428133 lat,lng=18.6200307,73.7269779}' at (73.726978, 18.620031) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.726978,18.620031],[73.729213,18.61907]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-784a"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:8001969684 containing vertex '{osm:node:8001969684 lat,lng=18.5112683,74.1406579}' at (74.140658, 18.511268) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[74.140658,18.511268],[74.137706,18.509428]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-784b"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:10239614664 containing vertex '{osm:node:10239614664 lat,lng=18.6192145,73.7987996}' at (73.798800, 18.619215) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 2 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.7988,18.619214],[73.799302,18.619623]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-784c"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:6929474206 containing vertex '{osm:node:6929474206 lat,lng=18.4012346,73.9912926}' at (73.991293, 18.401235) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 2 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.991293,18.401235],[73.990553,18.4021]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-784d"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:8020854890 containing vertex '{osm:node:8020854890 lat,lng=18.4803548,74.1440174}' at (74.144017, 18.480355) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[74.144017,18.480355],[74.139752,18.480044]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-784e"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:10821614068 containing vertex '{osm:node:10821614068 lat,lng=18.5789001,73.9084074}' at (73.908407, 18.578900) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.908407,18.5789],[73.908341,18.578545]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-784f"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:10243905329 containing vertex '{osm:node:10243905329 lat,lng=18.5801219,73.86161}' at (73.861610, 18.580122) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 2 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.86161,18.580122],[73.861893,18.579475]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7850"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:10243905328 containing vertex '{osm:node:10243905328 lat,lng=18.5811508,73.860101}' at (73.860101, 18.581151) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 2 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.860101,18.581151],[73.860161,18.580229]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7851"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:2433595441 containing vertex '{osm:node:2433595441 lat,lng=18.5318384,73.8182083}' at (73.818208, 18.531838) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 2 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.818208,18.531838],[73.817751,18.532419]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7852"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:8007267266 containing vertex '{osm:node:8007267266 lat,lng=18.5924178,73.8839315}' at (73.883932, 18.592418) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 2 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.883932,18.592418],[73.882469,18.590913]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7853"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:10241681516 containing vertex '{osm:node:10241681516 lat,lng=18.5438706,73.7818325}' at (73.781833, 18.543871) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 2 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.781832,18.543871],[73.781726,18.544095]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7854"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:10241829890 containing vertex '{osm:node:10241829890 lat,lng=18.56385,73.8657196}' at (73.865720, 18.563850) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 2 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.86572,18.56385],[73.866435,18.563403]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7855"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:7976209425 containing vertex '{osm:node:7976209425 lat,lng=18.4013881,73.9886446}' at (73.988645, 18.401388) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 2 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.988645,18.401388],[73.977562,18.402043]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7856"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:2708275873 containing vertex '{osm:node:2708275873 lat,lng=18.5112231,73.9246369}' at (73.924637, 18.511223) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 2 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.924637,18.511223],[73.92476,18.510883]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7857"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:7976210994 containing vertex '{osm:node:7976210994 lat,lng=18.4025558,73.9819337}' at (73.981934, 18.402556) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 2 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.981934,18.402556],[73.984111,18.401514]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7858"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:6466465444 containing vertex '{osm:node:6466465444 lat,lng=18.7802867,73.745879}' at (73.745879, 18.780287) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.745879,18.780287],[73.745567,18.777209]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7859"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:13399667874:WAY:1461180121 containing vertex '{osm:node:13399667874:WAY:1461180121 lat,lng=18.5176475,73.8439052}' at (73.843905, 18.517648) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.843905,18.517647],[73.843905,18.517647]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-785a"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:8006610497 containing vertex '{osm:node:8006610497 lat,lng=18.5898398,73.8864528}' at (73.886453, 18.589840) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 2 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.886453,18.58984],[73.887158,18.588446]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-785b"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:11403064099:WAY:1160693402 containing vertex '{osm:node:11403064099:WAY:1160693402 lat,lng=18.5789976,73.9080342}' at (73.908034, 18.578998) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.908034,18.578998],[73.908034,18.578998]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-785c"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:12658140766 containing vertex '{osm:node:12658140766 lat,lng=18.779863,73.869601}' at (73.869601, 18.779863) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.869601,18.779863],[73.869871,18.781803]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-785d"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:8065901345 containing vertex '{osm:node:8065901345 lat,lng=18.7771455,74.0200199}' at (74.020020, 18.777146) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[74.02002,18.777145],[74.023155,18.782928]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-785e"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:5435469432 containing vertex '{osm:node:5435469432 lat,lng=18.7787602,73.5948814}' at (73.594881, 18.778760) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.594881,18.77876],[73.593417,18.78025]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-785f"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:7976654073 containing vertex '{osm:node:7976654073 lat,lng=18.5837173,73.9705998}' at (73.970600, 18.583717) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 2 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.9706,18.583717],[73.970548,18.584358]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7860"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:12658025181 containing vertex '{osm:node:12658025181 lat,lng=18.7798814,73.8316655}' at (73.831666, 18.779881) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.831665,18.779881],[73.83171,18.780266]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7861"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:1225169828 containing vertex '{osm:node:1225169828 lat,lng=18.5348339,73.9483278}' at (73.948328, 18.534834) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.948328,18.534834],[73.947852,18.532736]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7862"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:4704871131 containing vertex '{osm:node:4704871131 lat,lng=18.5375081,73.7975839}' at (73.797584, 18.537508) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.797584,18.537508],[73.798376,18.537805]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7863"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:10241635623 containing vertex '{osm:node:10241635623 lat,lng=18.5368543,73.7966683}' at (73.796668, 18.536854) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.796668,18.536854],[73.796663,18.537459]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7864"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:5435479616 containing vertex '{osm:node:5435479616 lat,lng=18.7814341,73.5930606}' at (73.593061, 18.781434) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.593061,18.781434],[73.589761,18.780565]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7865"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:1225169827 containing vertex '{osm:node:1225169827 lat,lng=18.5349716,73.9478665}' at (73.947867, 18.534972) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.947867,18.534972],[73.947598,18.533604]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7866"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:12825177568:WAY:1489374090 containing vertex '{osm:node:12825177568:WAY:1489374090 lat,lng=18.506778,73.8282841}' at (73.828284, 18.506778) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.828284,18.506778],[73.828284,18.506778]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7867"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:10244197335 containing vertex '{osm:node:10244197335 lat,lng=18.5347347,73.9492542}' at (73.949254, 18.534735) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.949254,18.534735],[73.948808,18.532677]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7868"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:12230827200 containing vertex '{osm:node:12230827200 lat,lng=18.5073185,73.7944245}' at (73.794425, 18.507319) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 2 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.794425,18.507319],[73.794425,18.507508]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7869"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:13556672503 containing vertex '{osm:node:13556672503 lat,lng=18.4529278,73.8583273}' at (73.858327, 18.452928) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 1 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.858327,18.452928],[73.858547,18.454163]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-786a"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:9821645477 containing vertex '{osm:node:9821645477 lat,lng=18.7289956,73.6807556}' at (73.680756, 18.728996) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 2 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.680756,18.728996],[73.680992,18.729511]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-786b"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:3987151770 containing vertex '{osm:node:3987151770 lat,lng=18.5499331,73.7816513}' at (73.781651, 18.549933) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.781651,18.549933],[73.782298,18.54977]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-786c"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:13649409738:WAY:1546891058 containing vertex '{osm:node:13649409738:WAY:1546891058 lat,lng=18.5571035,73.9090317}' at (73.909032, 18.557104) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.909032,18.557104],[73.909032,18.557104]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-786d"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:8013526493 containing vertex '{osm:node:8013526493 lat,lng=18.3648433,73.7566089}' at (73.756609, 18.364843) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 2 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.756609,18.364843],[73.75659,18.365164]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-786e"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:7986554032 containing vertex '{osm:node:7986554032 lat,lng=18.5350288,73.9477521}' at (73.947752, 18.535029) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.947752,18.535029],[73.947589,18.534227]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-786f"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:7986554030 containing vertex '{osm:node:7986554030 lat,lng=18.5350698,73.9473919}' at (73.947392, 18.535070) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.947392,18.53507],[73.947156,18.534173]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7870"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:6929474233 containing vertex '{osm:node:6929474233 lat,lng=18.401673,73.9988484}' at (73.998848, 18.401673) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 2 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.998848,18.401673],[73.99965,18.401169]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7871"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:679681764 containing vertex '{osm:node:679681764 lat,lng=18.659911,73.771731}' at (73.771731, 18.659911) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 3 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.771731,18.659911],[73.771775,18.660344]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7872"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:12825177568:WAY:344063865 containing vertex '{osm:node:12825177568:WAY:344063865 lat,lng=18.506778,73.8282841}' at (73.828284, 18.506778) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.828284,18.506778],[73.828284,18.506778]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7873"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:4636906331 containing vertex '{osm:node:4636906331 lat,lng=18.5142985,73.9247716}' at (73.924772, 18.514299) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 2 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.924772,18.514298],[73.924602,18.515467]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7874"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:13647166581:WAY:1488780257 containing vertex '{osm:node:13647166581:WAY:1488780257 lat,lng=18.562615,73.8420528}' at (73.842053, 18.562615) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.842053,18.562615],[73.842053,18.562615]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7875"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:13781679258:WAY:1506978865 containing vertex '{osm:node:13781679258:WAY:1506978865 lat,lng=18.5072547,73.8048077}' at (73.804808, 18.507255) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.804808,18.507255],[73.804808,18.507255]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7876"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:13781679258:WAY:1506978864 containing vertex '{osm:node:13781679258:WAY:1506978864 lat,lng=18.5072547,73.8048077}' at (73.804808, 18.507255) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.804808,18.507255],[73.804808,18.507255]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7877"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:10243824359 containing vertex '{osm:node:10243824359 lat,lng=18.6179698,73.8077196}' at (73.807720, 18.617970) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.80772,18.61797],[73.810531,18.616059]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7878"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:10242044894 containing vertex '{osm:node:10242044894 lat,lng=18.5387359,73.8020938}' at (73.802094, 18.538736) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 2 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.802094,18.538736],[73.802042,18.538757]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7879"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:4704871144 containing vertex '{osm:node:4704871144 lat,lng=18.5355878,73.8031262}' at (73.803126, 18.535588) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.803126,18.535588],[73.803612,18.535685]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-787a"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:11054734938 containing vertex '{osm:node:11054734938 lat,lng=18.3590768,73.7194096}' at (73.719410, 18.359077) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.71941,18.359077],[73.721641,18.360044]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-787b"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:6265161973 containing vertex '{osm:node:6265161973 lat,lng=18.4840931,73.7995231}' at (73.799523, 18.484093) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 2 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.799523,18.484093],[73.799524,18.483451]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-787c"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:7485397593 containing vertex '{osm:node:7485397593 lat,lng=18.4501353,73.8916769}' at (73.891677, 18.450135) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 4 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.891677,18.450135],[73.891752,18.450118]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-787d"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:11403064099:WAY:1229662221 containing vertex '{osm:node:11403064099:WAY:1229662221 lat,lng=18.5789976,73.9080342}' at (73.908034, 18.578998) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.908034,18.578998],[73.908034,18.578998]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-787e"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:7981120398 containing vertex '{osm:node:7981120398 lat,lng=18.5727083,73.9303573}' at (73.930357, 18.572708) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.930357,18.572708],[73.930972,18.572162]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-787f"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:13570210750 containing vertex '{osm:node:13570210750 lat,lng=18.5195998,73.8469478}' at (73.846948, 18.519600) of 1 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.846948,18.5196],[73.847383,18.520081]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7880"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:8024779258 containing vertex '{osm:node:8024779258 lat,lng=18.4896435,74.1401978}' at (74.140198, 18.489644) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[74.140198,18.489643],[74.139679,18.489725]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7881"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:10244113790 containing vertex '{osm:node:10244113790 lat,lng=18.5308,73.8063169}' at (73.806317, 18.530800) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.806317,18.5308],[73.806496,18.53078]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7882"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:7146055762 containing vertex '{osm:node:7146055762 lat,lng=18.5693498,73.9664626}' at (73.966463, 18.569350) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.966463,18.56935],[73.966396,18.569431]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7883"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:13649409738:WAY:1489080789 containing vertex '{osm:node:13649409738:WAY:1489080789 lat,lng=18.5571035,73.9090317}' at (73.909032, 18.557104) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.909032,18.557104],[73.909032,18.557104]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7884"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:13649409740:WAY:1489080782 containing vertex '{osm:node:13649409740:WAY:1489080782 lat,lng=18.5576258,73.90909}' at (73.909090, 18.557626) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.90909,18.557626],[73.90909,18.557626]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7885"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:13649409740:WAY:1489080790 containing vertex '{osm:node:13649409740:WAY:1489080790 lat,lng=18.5576258,73.90909}' at (73.909090, 18.557626) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.90909,18.557626],[73.90909,18.557626]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7886"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:13647166581:WAY:1119821719 containing vertex '{osm:node:13647166581:WAY:1119821719 lat,lng=18.562615,73.8420528}' at (73.842053, 18.562615) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.842053,18.562615],[73.842053,18.562615]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7887"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:8024177937 containing vertex '{osm:node:8024177937 lat,lng=18.4860795,74.1406078}' at (74.140608, 18.486080) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[74.140608,18.486079],[74.138138,18.485838]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7888"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:2308949830 containing vertex '{osm:node:2308949830 lat,lng=18.7515188,73.8041889}' at (73.804189, 18.751519) of 3 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 8 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.804189,18.751519],[73.802578,18.75019],[73.802677,18.749802]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7889"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph split_1569 containing vertex '{split_1569 lat,lng=18.556983641333915,73.9085949813251}' at (73.908595, 18.556984) of 2 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.908595,18.556984],[73.908595,18.556984],[73.908563,18.557028]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-788a"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph split_1857 containing vertex '{split_1857 lat,lng=18.503594315800715,73.82030043121554}' at (73.820300, 18.503594) of 2 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.8203,18.503594],[73.8203,18.503594],[73.820297,18.503599]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-788b"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph split_1741 containing vertex '{split_1741 lat,lng=18.4474956259636,73.85851774070414}' at (73.858518, 18.447496) of 2 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.858518,18.447496],[73.858518,18.447496],[73.858537,18.4475]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-788c"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph split_2105 containing vertex '{split_2105 lat,lng=18.533207987494237,73.79348934136176}' at (73.793489, 18.533208) of 2 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.793489,18.533208],[73.793489,18.533208],[73.793503,18.533199]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-788d"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph split_2177 containing vertex '{split_2177 lat,lng=18.500521094430777,73.8577027384327}' at (73.857703, 18.500521) of 2 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.857703,18.500521],[73.857703,18.500521],[73.857697,18.5005]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-788e"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph split_2169 containing vertex '{split_2169 lat,lng=18.5094993530576,73.84369982360494}' at (73.843700, 18.509499) of 2 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.8437,18.509499],[73.8437,18.509499],[73.843697,18.509501]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-788f"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph split_2143 containing vertex '{split_2143 lat,lng=18.520513256192057,73.85591874380795}' at (73.855919, 18.520513) of 2 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.855919,18.520513],[73.855919,18.520513],[73.855904,18.5205]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7890"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph split_2185 containing vertex '{split_2185 lat,lng=18.508602455844766,73.84400856061215}' at (73.844009, 18.508602) of 2 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.844009,18.508602],[73.844009,18.508602],[73.844002,18.5086]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7891"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph split_2003 containing vertex '{split_2003 lat,lng=18.52220445413312,73.85230151377706}' at (73.852302, 18.522204) of 2 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.852302,18.522204],[73.852302,18.522204],[73.852303,18.5222]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7892"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph split_726 containing vertex '{split_726 lat,lng=18.507315343198265,73.82880579552366}' at (73.828806, 18.507315) of 2 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.828806,18.507315],[73.828806,18.507315],[73.828782,18.507357]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7893"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph split_266 containing vertex '{split_266 lat,lng=18.588528593601616,73.78020988581251}' at (73.780210, 18.588529) of 2 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.78021,18.588529],[73.78021,18.588529],[73.78021,18.588543]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7894"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph split_211 containing vertex '{split_211 lat,lng=18.588667452709448,73.78050123967849}' at (73.780501, 18.588667) of 2 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.780501,18.588667],[73.780501,18.588667],[73.780502,18.588699]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7895"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph split_420 containing vertex '{split_420 lat,lng=18.572600457873186,73.80729888327663}' at (73.807299, 18.572600) of 2 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.807299,18.5726],[73.807299,18.5726],[73.807297,18.572599]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7896"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph split_695 containing vertex '{split_695 lat,lng=18.562232421413214,73.84203611693728}' at (73.842036, 18.562232) of 2 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.842036,18.562232],[73.842036,18.562232],[73.842083,18.562262]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7897"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:14381102696 containing vertex '{osm:node:14381102696 lat,lng=18.5402794,73.8672375}' at (73.867238, 18.540279) of 3 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 6 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.867238,18.540279],[73.868132,18.540608],[73.865629,18.53912]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7898"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph split_9485 containing vertex '{split_9485 lat,lng=18.508658806811052,73.92779845586593}' at (73.927798, 18.508659) of 2 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.927798,18.508659],[73.927798,18.508659],[73.927797,18.508646]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7899"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph split_9483 containing vertex '{split_9483 lat,lng=18.508812570363315,73.9278461372204}' at (73.927846, 18.508813) of 2 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.927846,18.508813],[73.927846,18.508813],[73.927842,18.508787]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-789a"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph split_9493 containing vertex '{split_9493 lat,lng=18.51251198095302,73.92607100061618}' at (73.926071, 18.512512) of 2 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.926071,18.512512],[73.926071,18.512512],[73.926075,18.512512]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-789b"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph split_9821 containing vertex '{split_9821 lat,lng=18.54509149248411,73.88290028708111}' at (73.882900, 18.545091) of 2 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.8829,18.545091],[73.8829,18.545091],[73.882896,18.545099]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-789c"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph split_9611 containing vertex '{split_9611 lat,lng=18.528232205443004,73.84184043167511}' at (73.841840, 18.528232) of 2 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.84184,18.528232],[73.84184,18.528232],[73.841839,18.528257]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-789d"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph split_9010 containing vertex '{split_9010 lat,lng=18.54209496233879,73.79119554092598}' at (73.791196, 18.542095) of 2 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.791196,18.542095],[73.791196,18.542095],[73.791199,18.542101]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-789e"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph split_9043 containing vertex '{split_9043 lat,lng=18.54295493409663,73.78799933215788}' at (73.787999, 18.542955) of 2 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.787999,18.542955],[73.787999,18.542955],[73.788002,18.542969]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-789f"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph split_9053 containing vertex '{split_9053 lat,lng=18.545076213372102,73.7784938793673}' at (73.778494, 18.545076) of 2 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.778494,18.545076],[73.778494,18.545076],[73.778503,18.545099]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-78a0"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph split_9036 containing vertex '{split_9036 lat,lng=18.54332101305015,73.7858018341248}' at (73.785802, 18.543321) of 2 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.785802,18.543321],[73.785802,18.543321],[73.785797,18.543301]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-78a1"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph split_9875 containing vertex '{split_9875 lat,lng=18.50772196267229,73.92926766994137}' at (73.929268, 18.507722) of 2 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.929268,18.507722],[73.929268,18.507722],[73.929298,18.5077]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-78a2"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph split_7907 containing vertex '{split_7907 lat,lng=18.531006822735993,73.84428442850833}' at (73.844284, 18.531007) of 2 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.844284,18.531007],[73.844284,18.531007],[73.844299,18.531]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-78a3"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph split_7583 containing vertex '{split_7583 lat,lng=18.514536681680493,73.93228395405261}' at (73.932284, 18.514537) of 2 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.932284,18.514537],[73.932284,18.514537],[73.932286,18.514549]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-78a4"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:11384859666 containing vertex '{osm:node:11384859666 lat,lng=18.5873046,73.7623821}' at (73.762382, 18.587305) of 3 street vertices and 0 stops. Edge changes: 0 to nothru, 4 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.762382,18.587305],[73.762387,18.587277],[73.762259,18.587868]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-78a5"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph split_8908 containing vertex '{split_8908 lat,lng=18.447526991004228,73.85850928711889}' at (73.858509, 18.447527) of 2 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.858509,18.447527],[73.858509,18.447527],[73.858398,18.4475]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-78a6"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph split_8999 containing vertex '{split_8999 lat,lng=18.544170822119636,73.78259529126433}' at (73.782595, 18.544171) of 2 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.782595,18.544171],[73.782595,18.544171],[73.7826,18.544201]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-78a7"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph split_8996 containing vertex '{split_8996 lat,lng=18.545217622385675,73.7788077401306}' at (73.778808, 18.545218) of 2 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.778808,18.545218],[73.778808,18.545218],[73.778801,18.5452]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-78a8"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:2558295651 containing vertex '{osm:node:2558295651 lat,lng=18.5233785,73.8310381}' at (73.831038, 18.523379) of 3 street vertices and 0 stops. Edge changes: 0 to nothru, 6 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.831038,18.523378],[73.830425,18.523215],[73.831068,18.523564]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-78a9"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph split_5696 containing vertex '{split_5696 lat,lng=18.588299709122122,73.77989764170974}' at (73.779898, 18.588300) of 2 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.779898,18.5883],[73.779898,18.5883],[73.7799,18.588301]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-78aa"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:10232930690 containing vertex '{osm:node:10232930690 lat,lng=18.5955059,73.7512667}' at (73.751267, 18.595506) of 3 street vertices and 0 stops. Edge changes: 0 to nothru, 4 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.751267,18.595506],[73.751267,18.595484],[73.751244,18.596363]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-78ab"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph split_6516 containing vertex '{split_6516 lat,lng=18.503900806754274,73.82077679351073}' at (73.820777, 18.503901) of 2 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.820777,18.503901],[73.820777,18.503901],[73.820777,18.503901]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-78ac"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph split_6938 containing vertex '{split_6938 lat,lng=18.532958357317398,73.79345302335628}' at (73.793453, 18.532958) of 2 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.793453,18.532958],[73.793453,18.532958],[73.793432,18.532973]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-78ad"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph split_6936 containing vertex '{split_6936 lat,lng=18.528575267620724,73.7914356229026}' at (73.791436, 18.528575) of 2 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.791436,18.528575],[73.791436,18.528575],[73.791409,18.528584]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-78ae"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph split_6934 containing vertex '{split_6934 lat,lng=18.52662929072023,73.78688167757348}' at (73.786882, 18.526629) of 2 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.786882,18.526629],[73.786882,18.526629],[73.786886,18.526642]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-78af"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph split_2416 containing vertex '{split_2416 lat,lng=18.56808214719975,73.7447581568421}' at (73.744758, 18.568082) of 2 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.744758,18.568082],[73.744758,18.568082],[73.744797,18.5681]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-78b0"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph split_2636 containing vertex '{split_2636 lat,lng=18.46502067580867,73.83499537630956}' at (73.834995, 18.465021) of 2 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.834995,18.465021],[73.834995,18.465021],[73.834997,18.465042]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-78b1"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph split_10346 containing vertex '{split_10346 lat,lng=18.49795142974021,73.8539202044927}' at (73.853920, 18.497951) of 2 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.85392,18.497951],[73.85392,18.497951],[73.853944,18.497955]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-78b2"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:13556708548 containing vertex '{osm:node:13556708548 lat,lng=18.4497667,73.8582407}' at (73.858241, 18.449767) of 3 street vertices and 0 stops. Edge changes: 0 to nothru, 2 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.858241,18.449767],[73.858312,18.44903],[73.858191,18.449875]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-78b3"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:13556716840 containing vertex '{osm:node:13556716840 lat,lng=18.4575342,73.8583121}' at (73.858312, 18.457534) of 3 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.858312,18.457534],[73.858526,18.456354],[73.858133,18.462584]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-78b4"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph Vehicle parking OSM:OsmWay/438990090/centroid containing vertex '{Vehicle parking OSM:OsmWay/438990090/centroid lat,lng=18.5463988,73.9124018}' at (73.912402, 18.546399) of 3 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.912402,18.546399],[73.912361,18.546478],[73.912361,18.546478]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-78b5"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph split_11160 containing vertex '{split_11160 lat,lng=18.49814403932782,73.85415328971963}' at (73.854153, 18.498144) of 2 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.854153,18.498144],[73.854153,18.498144],[73.854126,18.498142]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-78b6"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:10973393581 containing vertex '{osm:node:10973393581 lat,lng=18.5047842,73.8267579}' at (73.826758, 18.504784) of 3 street vertices and 0 stops. Edge changes: 0 to nothru, 4 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.826758,18.504784],[73.826707,18.50466],[73.826736,18.504777]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-78b7"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:6265123462 containing vertex '{osm:node:6265123462 lat,lng=18.5341721,73.9467223}' at (73.946722, 18.534172) of 4 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 6 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.946722,18.534172],[73.946887,18.535034],[73.946605,18.533646],[73.947157,18.533833]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-78b8"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:10239647678 containing vertex '{osm:node:10239647678 lat,lng=18.6206186,73.7988602}' at (73.798860, 18.620619) of 4 street vertices and 0 stops. Edge changes: 0 to nothru, 8 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.79886,18.620619],[73.799321,18.620628],[73.799068,18.620623],[73.798751,18.620616]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-78b9"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:8002588096 containing vertex '{osm:node:8002588096 lat,lng=18.6870839,73.8331606}' at (73.833161, 18.687084) of 4 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 8 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.833161,18.687084],[73.833151,18.68714],[73.833443,18.687122],[73.83344,18.687182]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-78ba"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:4704871124 containing vertex '{osm:node:4704871124 lat,lng=18.5364562,73.7963132}' at (73.796313, 18.536456) of 4 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 8 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.796313,18.536456],[73.796654,18.536053],[73.796327,18.536255],[73.796916,18.536061]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-78bb"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:10055711587 containing vertex '{osm:node:10055711587 lat,lng=18.5560275,73.7972399}' at (73.797240, 18.556028) of 4 street vertices and 0 stops. Edge changes: 0 to nothru, 6 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.79724,18.556027],[73.7971,18.556275],[73.7965,18.557568],[73.797298,18.555972]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-78bc"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:10006319503 containing vertex '{osm:node:10006319503 lat,lng=18.3859516,73.9789383}' at (73.978938, 18.385952) of 4 street vertices and 0 stops. Edge changes: 0 to nothru, 6 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.978938,18.385952],[73.977852,18.384917],[73.978075,18.385857],[73.97832,18.38252]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-78bd"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:10243781165 containing vertex '{osm:node:10243781165 lat,lng=18.6241856,73.8199894}' at (73.819989, 18.624186) of 4 street vertices and 0 stops. Edge changes: 0 to nothru, 6 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.819989,18.624186],[73.820116,18.624157],[73.819779,18.624214],[73.819463,18.624282]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-78be"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:14013923825 containing vertex '{osm:node:14013923825 lat,lng=18.636195,73.8234598}' at (73.823460, 18.636195) of 4 street vertices and 0 stops. Edge changes: 0 to nothru, 8 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.82346,18.636195],[73.823413,18.636987],[73.822063,18.637075],[73.823486,18.636769]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-78bf"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:10241680907 containing vertex '{osm:node:10241680907 lat,lng=18.5856428,73.92454}' at (73.924540, 18.585643) of 4 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 6 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.92454,18.585643],[73.92474,18.585379],[73.924437,18.584857],[73.924459,18.585883]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-78c0"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:12658140769 containing vertex '{osm:node:12658140769 lat,lng=18.7797637,73.8701821}' at (73.870182, 18.779764) of 4 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 8 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.870182,18.779764],[73.870826,18.782296],[73.87003,18.779786],[73.869906,18.779797]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-78c1"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:10732697525 containing vertex '{osm:node:10732697525 lat,lng=18.7842319,73.6336125}' at (73.633613, 18.784232) of 4 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 6 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.633612,18.784232],[73.654812,18.767398],[73.631894,18.785895],[73.628542,18.780072]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-78c2"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:10237852911 containing vertex '{osm:node:10237852911 lat,lng=18.7655788,73.5770193}' at (73.577019, 18.765579) of 4 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 6 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.577019,18.765579],[73.580096,18.764746],[73.579318,18.769431],[73.581402,18.764837]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-78c3"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:8005580670 containing vertex '{osm:node:8005580670 lat,lng=18.5877197,73.9224083}' at (73.922408, 18.587720) of 4 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 8 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.922408,18.58772],[73.923918,18.586803],[73.922762,18.587542],[73.922965,18.587756]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-78c4"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:10214374436 containing vertex '{osm:node:10214374436 lat,lng=18.5296172,73.885591}' at (73.885591, 18.529617) of 4 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 6 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.885591,18.529617],[73.885727,18.530648],[73.885375,18.528609],[73.886685,18.529274]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-78c5"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:8003982491 containing vertex '{osm:node:8003982491 lat,lng=18.6567449,73.8179852}' at (73.817985, 18.656745) of 5 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 8 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.817985,18.656745],[73.815728,18.656649],[73.818104,18.656748],[73.823438,18.656877],[73.823579,18.656976]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-78c6"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:10241829900 containing vertex '{osm:node:10241829900 lat,lng=18.5615504,73.8685602}' at (73.868560, 18.561550) of 5 street vertices and 0 stops. Edge changes: 0 to nothru, 8 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.86856,18.56155],[73.867844,18.561988],[73.869222,18.561422],[73.870273,18.560807],[73.868904,18.561611]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-78c7"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:7468767265 containing vertex '{osm:node:7468767265 lat,lng=18.3655112,74.0038623}' at (74.003862, 18.365511) of 5 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 8 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[74.003862,18.365511],[74.004786,18.365563],[74.002554,18.362401],[74.003027,18.362427],[73.999808,18.359932]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-78c8"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:11340649365 containing vertex '{osm:node:11340649365 lat,lng=18.5282032,73.8021716}' at (73.802172, 18.528203) of 5 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 8 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.802172,18.528203],[73.802798,18.527884],[73.803111,18.527941],[73.802185,18.528124],[73.803458,18.527812]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-78c9"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:10230175572 containing vertex '{osm:node:10230175572 lat,lng=18.5115702,73.9221094}' at (73.922109, 18.511570) of 5 street vertices and 0 stops. Edge changes: 0 to nothru, 8 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.922109,18.51157],[73.922107,18.511525],[73.922128,18.511942],[73.922435,18.511552],[73.922673,18.51189]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-78ca"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:2302473863 containing vertex '{osm:node:2302473863 lat,lng=18.7796317,73.6936881}' at (73.693688, 18.779632) of 6 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 10 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.693688,18.779632],[73.693189,18.779708],[73.694012,18.781535],[73.694924,18.779477],[73.695268,18.779423],[73.695216,18.781347]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-78cb"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:14089316385 containing vertex '{osm:node:14089316385 lat,lng=18.5611202,73.7624374}' at (73.762437, 18.561120) of 6 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 10 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.762437,18.56112],[73.762097,18.561207],[73.762437,18.561391],[73.76248,18.561119],[73.76257,18.561203],[73.762838,18.560874]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-78cc"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:8020942495 containing vertex '{osm:node:8020942495 lat,lng=18.4730918,74.1397962}' at (74.139796, 18.473092) of 6 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 10 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[74.139796,18.473092],[74.141133,18.473157],[74.140849,18.473842],[74.138872,18.471596],[74.138864,18.469877],[74.138703,18.470078]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-78cd"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:14173853071 containing vertex '{osm:node:14173853071 lat,lng=18.516546,73.7993258}' at (73.799326, 18.516546) of 6 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 12 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.799326,18.516546],[73.799604,18.516593],[73.798215,18.516356],[73.799495,18.515712],[73.798062,18.517125],[73.799767,18.515756]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-78ce"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:10239529895 containing vertex '{osm:node:10239529895 lat,lng=18.5538129,73.8052259}' at (73.805226, 18.553813) of 6 street vertices and 0 stops. Edge changes: 0 to nothru, 10 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.805226,18.553813],[73.805215,18.553804],[73.805443,18.553782],[73.80527,18.554049],[73.805715,18.554015],[73.805491,18.554047]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-78cf"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:8011725291 containing vertex '{osm:node:8011725291 lat,lng=18.4015283,74.0026068}' at (74.002607, 18.401528) of 6 street vertices and 0 stops. Edge changes: 0 to nothru, 10 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[74.002607,18.401528],[74.002395,18.402747],[74.002505,18.40155],[74.008031,18.400291],[74.000727,18.401639],[74.00181,18.400803]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-78d0"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:4704871097 containing vertex '{osm:node:4704871097 lat,lng=18.5353298,73.7987553}' at (73.798755, 18.535330) of 7 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 14 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.798755,18.53533],[73.800911,18.534626],[73.800329,18.53481],[73.801686,18.534456],[73.801337,18.535277],[73.801947,18.536239],[73.799252,18.53675]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-78d1"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:5435479326 containing vertex '{osm:node:5435479326 lat,lng=18.7770016,73.5949874}' at (73.594987, 18.777002) of 8 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 14 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.594987,18.777002],[73.596745,18.780245],[73.596263,18.777454],[73.596315,18.7777],[73.595645,18.775496],[73.596962,18.777915],[73.597222,18.780229],[73.5989,18.781681]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-78d2"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:8011725299 containing vertex '{osm:node:8011725299 lat,lng=18.4060153,73.999855}' at (73.999855, 18.406015) of 9 street vertices and 0 stops. Edge changes: 0 to nothru, 16 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.999855,18.406015],[73.999451,18.40526],[74.002519,18.406443],[73.999173,18.405997],[73.998938,18.405569],[73.995328,18.406654],[73.99501,18.408512],[73.995814,18.404903],[73.9967,18.407636]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-78d3"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:11308992464 containing vertex '{osm:node:11308992464 lat,lng=18.7699163,73.9989281}' at (73.998928, 18.769916) of 10 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 18 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.998928,18.769916],[73.999667,18.771362],[73.999152,18.771728],[73.999051,18.770815],[74.000049,18.769678],[74.000757,18.774142],[74.000539,18.771103],[74.001261,18.775026],[74.000384,18.780159],[74.002159,18.776101]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-78d4"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:7976211149 containing vertex '{osm:node:7976211149 lat,lng=18.4073389,73.978887}' at (73.978887, 18.407339) of 14 street vertices and 0 stops. Edge changes: 0 to nothru, 26 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.978887,18.407339],[73.978903,18.40717],[73.979917,18.407103],[73.978844,18.407803],[73.985951,18.410166],[73.978179,18.407797],[73.976676,18.407524],[73.979071,18.408117],[73.974943,18.405155],[73.97494,18.405141],[73.974926,18.405159],[73.976113,18.402081],[73.977831,18.40048],[73.978335,18.401353]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-78d5"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:6953185308 containing vertex '{osm:node:6953185308 lat,lng=18.5753975,73.7405011}' at (73.740501, 18.575398) of 14 street vertices and 0 stops. Edge changes: 0 to nothru, 30 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.740501,18.575398],[73.74181,18.575682],[73.741721,18.575883],[73.741766,18.575759],[73.740593,18.57672],[73.739598,18.575442],[73.741684,18.575932],[73.740436,18.576866],[73.739022,18.576571],[73.738822,18.575176],[73.740485,18.577017],[73.740293,18.576881],[73.738174,18.577481],[73.738583,18.57507]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-78d6"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:10242066322 containing vertex '{osm:node:10242066322 lat,lng=18.563302,73.8708994}' at (73.870899, 18.563302) of 22 street vertices and 0 stops. Edge changes: 0 to nothru, 44 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.870899,18.563302],[73.870621,18.563474],[73.871117,18.564544],[73.870488,18.562538],[73.871522,18.564615],[73.8672,18.564807],[73.869878,18.564415],[73.870735,18.561918],[73.869322,18.562125],[73.867094,18.56497],[73.863766,18.556042],[73.867124,18.564764],[73.866765,18.56372],[73.869355,18.564371],[73.869891,18.563858],[73.870639,18.561573],[73.871338,18.561755],[73.869066,18.562068],[73.86861,18.562973],[73.869335,18.56498],[73.868231,18.56222],[73.870266,18.561107]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-78d7"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:13891961272 containing vertex '{osm:node:13891961272 lat,lng=18.594524,73.8893592}' at (73.889359, 18.594524) of 23 street vertices and 0 stops. Edge changes: 0 to nothru, 54 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.889359,18.594524],[73.889603,18.594268],[73.887748,18.591064],[73.887942,18.591295],[73.887617,18.591029],[73.887685,18.591042],[73.88754,18.590994],[73.88743,18.590997],[73.887896,18.59125],[73.887358,18.590681],[73.88727,18.59103],[73.886948,18.589833],[73.887133,18.590957],[73.887057,18.591188],[73.887015,18.591093],[73.887157,18.591358],[73.886922,18.591302],[73.886918,18.591583],[73.886826,18.591653],[73.886917,18.591658],[73.887,18.591586],[73.886998,18.591663],[73.887037,18.591587]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-78d8"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:7999599347 containing vertex '{osm:node:7999599347 lat,lng=18.372588,73.8285218}' at (73.828522, 18.372588) of 23 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 44 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.828522,18.372588],[73.832971,18.365163],[73.832749,18.366336],[73.833125,18.364682],[73.832255,18.364692],[73.834463,18.364473],[73.83094,18.360501],[73.837044,18.369],[73.834509,18.364134],[73.826718,18.365683],[73.830828,18.357198],[73.837395,18.370227],[73.837878,18.368929],[73.834801,18.362781],[73.835402,18.365041],[73.826301,18.365634],[73.826468,18.36735],[73.838039,18.370288],[73.837701,18.369462],[73.835785,18.359968],[73.834259,18.361104],[73.836563,18.357304],[73.836906,18.360266]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-78d9"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:10727170947 containing vertex '{osm:node:10727170947 lat,lng=18.7805599,73.7399887}' at (73.739989, 18.780560) of 26 street vertices and 0 stops. Edge changes: 0 to nothru, 50 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.739989,18.78056],[73.737407,18.777499],[73.743976,18.778662],[73.740646,18.781694],[73.741634,18.772816],[73.744345,18.778447],[73.741382,18.772171],[73.740454,18.77336],[73.743287,18.774279],[73.744957,18.780534],[73.740942,18.77112],[73.743936,18.771699],[73.741152,18.774314],[73.74025,18.772994],[73.740213,18.769632],[73.744982,18.77532],[73.744918,18.771283],[73.739387,18.77112],[73.739049,18.764755],[73.743431,18.767443],[73.745277,18.771179],[73.738861,18.769784],[73.745449,18.77113],[73.749102,18.769033],[73.751231,18.767839],[73.749161,18.767326]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-78da"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned CAR subgraph osm:node:4445200294 containing vertex '{osm:node:4445200294 lat,lng=18.5602583,73.867735}' at (73.867735, 18.560258) of 40 street vertices and 0 stops. Edge changes: 0 to nothru, 84 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.867735,18.560258],[73.866865,18.560398],[73.865095,18.558844],[73.86713,18.56025],[73.868131,18.560985],[73.867809,18.559972],[73.866553,18.560614],[73.866447,18.560001],[73.867249,18.561573],[73.868157,18.560729],[73.868057,18.558747],[73.868786,18.560174],[73.866036,18.560973],[73.86565,18.559966],[73.867536,18.561961],[73.866958,18.561766],[73.868103,18.558343],[73.869837,18.559092],[73.869099,18.560852],[73.869113,18.560082],[73.864775,18.561848],[73.866648,18.561973],[73.867635,18.562106],[73.867213,18.562128],[73.868643,18.557204],[73.86832,18.558167],[73.869972,18.559124],[73.869709,18.558682],[73.868375,18.561278],[73.869562,18.56059],[73.870074,18.559336],[73.86887,18.560018],[73.866291,18.562211],[73.867082,18.562335],[73.868388,18.557904],[73.8684,18.558301],[73.870028,18.558788],[73.871178,18.55931],[73.868306,18.55974],[73.86894,18.559741]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-78db"
+  } ]
+}

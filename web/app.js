@@ -70,69 +70,233 @@ function orderedStops(name) {
   return out;
 }
 
-map.on('style.load', () => {   // 'load' waits on basemap tiles that never settle on this host; 'style.load' is reliable
-  BUSMAP.warm(map);   // positron warmed toward the busrouter cream
+let METRO_FC = null, METRO_STATIONS_FC = null, STOP_SIDES_FC = null;
+let dataBooted = false, interactionsBound = false, pendingCam = null;
+let activeSel = { kind: null, feats: [], many: false };
+let currentMapStyle = (() => {
+  try {
+    const s = localStorage.getItem('pmpmlMapStyle') || 'default';
+    return /^(default|satellite|transit|traffic)$/.test(s) ? s : 'default';
+  } catch (e) { return 'default'; }
+})();
+let MAP_CONFIG = null;
+let POSITRON_CACHE = null;
 
-  // sources
-  map.addSource('routes', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
-  map.addSource('metro',  { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
-  map.addSource('stops',  { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
-  // street zoom: a pin per side of the road (bus_stop_sides.geojson, dataset/fix_stop_sides.py), not one per place
-  map.addSource('stop-sides', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
-  map.addSource('sel',    { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+function getMapConfig() {
+  if (MAP_CONFIG) return Promise.resolve(MAP_CONFIG);
+  return fetch('api/map/config').then(r => r.ok ? r.json() : null).catch(() => null).then(cfg => {
+    MAP_CONFIG = cfg || {
+      satellite: {
+        provider: 'esri_world_imagery',
+        tile_url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+        labels_tile_url: 'https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',
+        attribution: 'Imagery © Esri, Maxar, Earthstar Geographics',
+        maxzoom: 19,
+      },
+      traffic: { external_live_provider_configured: false },
+    };
+    return MAP_CONFIG;
+  });
+}
 
-  // metro under bus routes
-  map.addLayer({ id: 'metro', type: 'line', source: 'metro',
-    paint: { 'line-color': ['coalesce', ['get', 'color'], '#7c3aed'], 'line-width': 2.2, 'line-opacity': 0.75, 'line-dasharray': [1, 2] } });
-  // bus routes — single clean line per service (main == 1); full workings load into `sel` on selection
-  map.addLayer({ id: 'routes', type: 'line', source: 'routes',
-    filter: ['==', ['get', 'main'], 1],
-    layout: { 'line-cap': 'round', 'line-join': 'round' },
-    paint: { 'line-color': ['get', 'color'],
-      'line-width': ['interpolate', ['linear'], ['zoom'], 10, 0.9, 13, 1.8, 15, 2.4, 17, 3.0],
-      'line-opacity': 0.65 } });
-  // selected route(s) highlight — a static glowing line (blurred halo under a crisp line; no animation → no freeze on big hubs)
-  map.addLayer({ id: 'sel-glow', type: 'line', source: 'sel', layout: { 'line-cap': 'round', 'line-join': 'round' },
-    paint: { 'line-color': ['get', 'color'], 'line-width': 13, 'line-blur': 7, 'line-opacity': 0.5 } });
-  map.addLayer({ id: 'sel-line', type: 'line', source: 'sel', layout: { 'line-cap': 'round', 'line-join': 'round' },
-    paint: { 'line-color': ['get', 'color'], 'line-width': 4.5, 'line-opacity': 0.98 } });
-  map.addLayer({ id: 'route-labels', type: 'symbol', source: 'routes', minzoom: 13.2,
-    filter: ['==', ['get', 'main'], 1],
-    layout: { 'symbol-placement': 'line', 'text-field': ['case', ['>', ['length', ['get', 'sn']], 14], ['concat', ['slice', ['get', 'sn'], 0, 13], '…'], ['get', 'sn']], 'text-size': 11,
-      'text-font': ['Noto Sans Bold'], 'symbol-spacing': 260, 'text-allow-overlap': false, 'text-padding': 6 },
-    paint: { 'text-color': ['get', 'color'], 'text-halo-color': '#fff', 'text-halo-width': 1.8 } });
-  // bus stops as points (keep stops above route lines)
-  map.addLayer({ id: 'stops', type: 'circle', source: 'stops', minzoom: 12, maxzoom: 15.5,
-    paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 12, 1.6, 14, 3, 16, 5],
-      'circle-color': '#f01b48', 'circle-stroke-color': '#fff', 'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 12, 0.4, 15, 1.2] } });
-  // street zoom: a stop is a red square with a bus on it, big enough for a finger
+function getPositronStyle() {
+  if (POSITRON_CACHE) return Promise.resolve(JSON.parse(JSON.stringify(POSITRON_CACHE)));
+  return fetch('https://tiles.openfreemap.org/styles/positron').then(r => r.json()).then(st => {
+    POSITRON_CACHE = st;
+    return JSON.parse(JSON.stringify(st));
+  });
+}
+
+function defaultRoutesOpacity() {
+  if (currentMapStyle === 'traffic' || (window.__PUNE_TRAFFIC__ && window.__PUNE_TRAFFIC__.isOn && window.__PUNE_TRAFFIC__.isOn())) return 0.20;
+  if (currentMapStyle === 'transit') return ['interpolate', ['linear'], ['zoom'], 10, 0.56, 13, 0.78, 16, 0.90];
+  if (currentMapStyle === 'satellite') return ['interpolate', ['linear'], ['zoom'], 10, 0.52, 13, 0.78, 16, 0.90];
+  return ['interpolate', ['linear'], ['zoom'], 10, 0.34, 13, 0.54, 16, 0.72];
+}
+
+function styleBaseLayersForMode(mode) {
+  try {
+    if (mode === 'satellite') return;
+    if (document.body.classList.contains('bm-dark')) return;
+    const layers = (map.getStyle() && map.getStyle().layers) || [];
+    if (mode === 'transit') {
+      layers.forEach(l => {
+        if (l.type === 'background') map.setPaintProperty(l.id, 'background-color', '#f3f6fa');
+        else if (l.type === 'fill' && /water|ocean|sea/i.test(l.id)) map.setPaintProperty(l.id, 'fill-color', '#cde7f7');
+        else if (l.type === 'fill' && /(wood|forest|park|grass|landcover|landuse_|cemetery|pitch)/i.test(l.id)) {
+          try { map.setPaintProperty(l.id, 'fill-color', '#e5f0e3'); } catch (e) {}
+        } else if (l.type === 'line' && /road|street|highway|motorway|trunk|primary/i.test(l.id)) {
+          try { map.setPaintProperty(l.id, 'line-opacity', 0.45); } catch (e) {}
+        }
+      });
+    } else if (mode === 'traffic') {
+      layers.forEach(l => {
+        if (l.type === 'background') map.setPaintProperty(l.id, 'background-color', '#f1f5f9');
+        else if (l.type === 'fill' && /water|ocean|sea/i.test(l.id)) map.setPaintProperty(l.id, 'fill-color', '#d6e6f2');
+        else if (l.type === 'line' && /road|street|highway|motorway|trunk|primary/i.test(l.id)) {
+          try { map.setPaintProperty(l.id, 'line-opacity', 0.55); } catch (e) {}
+        }
+      });
+    } else {
+      BUSMAP.warm(map);
+    }
+  } catch (e) {}
+}
+
+let styleSeq = 0;
+async function setMapStyle(mode) {
+  if (!/^(default|satellite|transit|traffic)$/.test(mode)) mode = 'default';
+  const prev = currentMapStyle;
+  currentMapStyle = mode;
+  try { localStorage.setItem('pmpmlMapStyle', mode); } catch (e) {}
+  document.body.dataset.mapStyle = mode;
+  window.dispatchEvent(new CustomEvent('pune-map-style-selected', { detail: { style: mode, previous: prev } }));
+
+  const seq = ++styleSeq;
+  const cam = {
+    center: map.getCenter(),
+    zoom: map.getZoom(),
+    bearing: map.getBearing(),
+    pitch: map.getPitch(),
+  };
+
+  let spec = null;
+  if (mode === 'satellite') {
+    const cfg = await getMapConfig();
+    if (seq !== styleSeq) return;
+    const sat = (cfg && cfg.satellite) || {};
+    spec = {
+      version: 8,
+      name: 'PuneBus Satellite',
+      glyphs: 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
+      sources: {
+        'esri-sat': {
+          type: 'raster',
+          tiles: [sat.tile_url || 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],
+          tileSize: 256,
+          maxzoom: sat.maxzoom || 19,
+          attribution: sat.attribution || 'Imagery © Esri',
+        },
+        'esri-labels': {
+          type: 'raster',
+          tiles: [sat.labels_tile_url || 'https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}'],
+          tileSize: 256,
+          maxzoom: 19,
+        },
+      },
+      layers: [
+        { id: 'sat-bg', type: 'background', paint: { 'background-color': '#101820' } },
+        { id: 'sat-imagery', type: 'raster', source: 'esri-sat' },
+        { id: 'sat-labels', type: 'raster', source: 'esri-labels', paint: { 'raster-opacity': 0.92 } },
+      ],
+    };
+  } else {
+    spec = await getPositronStyle().catch(() => 'https://tiles.openfreemap.org/styles/positron');
+    if (seq !== styleSeq) return;
+  }
+
+  pendingCam = cam;
+  map.setStyle(spec, { diff: false });
+}
+
+map.on('style.load', () => {
+  if (pendingCam) {
+    try { map.jumpTo(pendingCam); } catch (e) {}
+    pendingCam = null;
+  }
+  styleBaseLayersForMode(currentMapStyle);
+  const isSat = currentMapStyle === 'satellite';
+  const isTransit = currentMapStyle === 'transit';
+  const haloCol = isSat ? '#0f172a' : '#ffffff';
+
+  if (!map.getSource('routes')) map.addSource('routes', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+  if (!map.getSource('metro')) map.addSource('metro', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+  if (!map.getSource('metro-stations')) map.addSource('metro-stations', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+  if (!map.getSource('stops')) map.addSource('stops', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+  if (!map.getSource('stop-sides')) map.addSource('stop-sides', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+  if (!map.getSource('sel')) map.addSource('sel', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+
+  if (!map.getLayer('metro-casing')) {
+    map.addLayer({ id: 'metro-casing', type: 'line', source: 'metro',
+      layout: { 'line-cap': 'round', 'line-join': 'round' },
+      paint: { 'line-color': isSat ? '#0f172a' : '#ffffff', 'line-width': ['interpolate', ['linear'], ['zoom'], 10, isTransit ? 4.2 : 3.2, 14, isTransit ? 6.4 : 5.2], 'line-opacity': 0.88 } });
+  }
+  if (!map.getLayer('metro')) {
+    map.addLayer({ id: 'metro', type: 'line', source: 'metro',
+      layout: { 'line-cap': 'round', 'line-join': 'round' },
+      paint: { 'line-color': ['coalesce', ['get', 'hex'], ['get', 'color'], '#7C3AED'],
+        'line-width': ['interpolate', ['linear'], ['zoom'], 10, isTransit ? 2.6 : 2.0, 14, isTransit ? 4.4 : 3.6], 'line-opacity': 0.95 } });
+  }
+  if (!map.getLayer('metro-stations')) {
+    map.addLayer({ id: 'metro-stations', type: 'circle', source: 'metro-stations',
+      paint: {
+        'circle-radius': ['interpolate', ['linear'], ['zoom'], 10, isTransit ? 4.2 : 3.5, 13, isTransit ? 6.2 : 5.5, 16, 7.8],
+        'circle-color': ['coalesce', ['get', 'color'], '#0284C7'],
+        'circle-stroke-color': '#ffffff',
+        'circle-stroke-width': ['case', ['get', 'is_interchange'], 2.6, 1.8],
+      } });
+  }
+  if (!map.getLayer('metro-labels')) {
+    map.addLayer({ id: 'metro-labels', type: 'symbol', source: 'metro-stations', minzoom: isTransit ? 11.4 : 12.2,
+      layout: {
+        'text-field': ['concat', 'M · ', ['get', 'name']],
+        'text-size': 11,
+        'text-font': ['Noto Sans Bold'],
+        'text-offset': [0, 1.15],
+        'text-anchor': 'top',
+        'text-optional': true,
+      },
+      paint: { 'text-color': isSat ? '#f8fafc' : ['coalesce', ['get', 'color'], '#0284C7'], 'text-halo-color': haloCol, 'text-halo-width': 1.8 } });
+  }
+  if (!map.getLayer('routes')) {
+    map.addLayer({ id: 'routes', type: 'line', source: 'routes',
+      filter: ['==', ['get', 'main'], 1],
+      layout: { 'line-cap': 'round', 'line-join': 'round' },
+      paint: { 'line-color': ['get', 'color'],
+        'line-width': ['interpolate', ['linear'], ['zoom'], 10, isTransit ? 1.3 : 0.9, 13, isTransit ? 2.2 : 1.8, 15, isTransit ? 2.9 : 2.5, 17, 3.4],
+        'line-opacity': defaultRoutesOpacity() } });
+  }
+  if (!map.getLayer('sel-glow')) {
+    map.addLayer({ id: 'sel-glow', type: 'line', source: 'sel', layout: { 'line-cap': 'round', 'line-join': 'round' },
+      paint: { 'line-color': ['get', 'color'], 'line-width': 13, 'line-blur': 7, 'line-opacity': 0.5 } });
+  }
+  if (!map.getLayer('sel-line')) {
+    map.addLayer({ id: 'sel-line', type: 'line', source: 'sel', layout: { 'line-cap': 'round', 'line-join': 'round' },
+      paint: { 'line-color': ['get', 'color'], 'line-width': 4.5, 'line-opacity': 0.98 } });
+  }
+  if (!map.getLayer('route-labels')) {
+    map.addLayer({ id: 'route-labels', type: 'symbol', source: 'routes', minzoom: isTransit ? 12.6 : 13.2,
+      filter: ['==', ['get', 'main'], 1],
+      layout: { 'symbol-placement': 'line', 'text-field': ['case', ['>', ['length', ['get', 'sn']], 14], ['concat', ['slice', ['get', 'sn'], 0, 13], '…'], ['get', 'sn']], 'text-size': 11,
+        'text-font': ['Noto Sans Bold'], 'symbol-spacing': 260, 'text-allow-overlap': false, 'text-padding': 6 },
+      paint: { 'text-color': isSat ? '#f8fafc' : ['get', 'color'], 'text-halo-color': haloCol, 'text-halo-width': 1.8 } });
+  }
+  if (!map.getLayer('stops')) {
+    map.addLayer({ id: 'stops', type: 'circle', source: 'stops', minzoom: isTransit ? 11.4 : 12, maxzoom: 15.5,
+      paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 12, isTransit ? 2.2 : 1.6, 14, 3.2, 16, 5],
+        'circle-color': '#E91E4D', 'circle-stroke-color': '#fff', 'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 12, 0.5, 15, 1.3] } });
+  }
   if (!map.hasImage('stop-sq')) {
     const S = 44, cv = document.createElement('canvas'); cv.width = cv.height = S;
     const g = cv.getContext('2d'), rr = (x, y, w, h, r) => { g.beginPath(); g.roundRect(x, y, w, h, r); };
-    rr(2, 2, S - 4, S - 4, 9); g.fillStyle = '#f01b48'; g.fill(); g.lineWidth = 3; g.strokeStyle = '#fff'; g.stroke();
-    // the bus, from the front: body, windscreen, lamps, wheels
+    rr(2, 2, S - 4, S - 4, 9); g.fillStyle = '#E91E4D'; g.fill(); g.lineWidth = 3; g.strokeStyle = '#fff'; g.stroke();
     rr(12, 9, 20, 22, 4); g.fillStyle = '#fff'; g.fill();
-    rr(14.5, 12, 15, 9, 1.5); g.fillStyle = '#f01b48'; g.fill();
-    g.fillStyle = '#f01b48'; g.beginPath(); g.arc(16.5, 26, 1.6, 0, 7); g.arc(27.5, 26, 1.6, 0, 7); g.fill();
+    rr(14.5, 12, 15, 9, 1.5); g.fillStyle = '#E91E4D'; g.fill();
+    g.fillStyle = '#E91E4D'; g.beginPath(); g.arc(16.5, 26, 1.6, 0, 7); g.arc(27.5, 26, 1.6, 0, 7); g.fill();
     g.fillStyle = '#fff'; rr(13.5, 31, 4, 4, 1); g.fill(); rr(26.5, 31, 4, 4, 1); g.fill();
     map.addImage('stop-sq', g.getImageData(0, 0, S, S), { pixelRatio: 2 });
   }
-  map.addLayer({ id: 'stop-icons', type: 'symbol', source: 'stop-sides', minzoom: 15.5,
-    layout: { 'icon-image': 'stop-sq', 'icon-size': ['interpolate', ['linear'], ['zoom'], 15.5, 0.8, 17, 1, 19, 1.25],
-      'icon-allow-overlap': true, 'icon-ignore-placement': true } });
-  // stop name labels (more info on zoom)
-  map.addLayer({ id: 'stop-labels', type: 'symbol', source: 'stop-sides', minzoom: 15.5,
-    layout: { 'text-field': ['get', 'Stop Name'], 'text-size': 11, 'text-font': ['Noto Sans Regular'],
-      'text-offset': [0, 1.5], 'text-anchor': 'top', 'text-optional': true },
-    paint: { 'text-color': '#444', 'text-halo-color': '#fff', 'text-halo-width': 1.3 } });
-
-  /* Which way the bus runs, drawn on the map itself.
-
-     A text glyph was the first attempt and it was too faint to read against a
-     5px line — '\u203A' at 20px is a thin hairline. A sprite icon is crisp at
-     any size, so the arrowhead is painted into a canvas and registered once.
-     With `icon-rotation-alignment: map` the icon's +x axis follows the line
-     direction, so a triangle drawn pointing right points the way the bus goes. */
+  if (!map.getLayer('stop-icons')) {
+    map.addLayer({ id: 'stop-icons', type: 'symbol', source: 'stop-sides', minzoom: 15.5,
+      layout: { 'icon-image': 'stop-sq', 'icon-size': ['interpolate', ['linear'], ['zoom'], 15.5, 0.8, 17, 1, 19, 1.25],
+        'icon-allow-overlap': true, 'icon-ignore-placement': true } });
+  }
+  if (!map.getLayer('stop-labels')) {
+    map.addLayer({ id: 'stop-labels', type: 'symbol', source: 'stop-sides', minzoom: 15.5,
+      layout: { 'text-field': ['get', 'Stop Name'], 'text-size': 11, 'text-font': ['Noto Sans Regular'],
+        'text-offset': [0, 1.5], 'text-anchor': 'top', 'text-optional': true },
+      paint: { 'text-color': isSat ? '#f8fafc' : '#334155', 'text-halo-color': haloCol, 'text-halo-width': 1.5 } });
+  }
   if (!map.hasImage('route-arrow')) {
     const S = 34, cv = document.createElement('canvas');
     cv.width = cv.height = S;
@@ -148,56 +312,108 @@ map.on('style.load', () => {   // 'load' waits on basemap tiles that never settl
     g.stroke(); g.fill();
     map.addImage('route-arrow', g.getImageData(0, 0, S, S), { pixelRatio: 2 });
   }
-  map.addLayer({ id: 'sel-arrows', type: 'symbol', source: 'sel', minzoom: 9,
-    layout: { 'symbol-placement': 'line',
-      'symbol-spacing': ['interpolate', ['linear'], ['zoom'], 9, 60, 15, 120],
-      'icon-image': 'route-arrow',
-      'icon-size': ['interpolate', ['linear'], ['zoom'], 9, 0.55, 15, 0.85],
-      'icon-rotation-alignment': 'map', 'icon-pitch-alignment': 'map',
-      'icon-keep-upright': false, 'icon-allow-overlap': true, 'icon-ignore-placement': true },
-    paint: { 'icon-opacity': 0.98 } });
-  // route-number labels along the lines (chalo feature) — GL collision handles density
+  if (!map.getLayer('sel-arrows')) {
+    map.addLayer({ id: 'sel-arrows', type: 'symbol', source: 'sel', minzoom: 9,
+      layout: { 'symbol-placement': 'line',
+        'symbol-spacing': ['interpolate', ['linear'], ['zoom'], 9, 60, 15, 120],
+        'icon-image': 'route-arrow',
+        'icon-size': ['interpolate', ['linear'], ['zoom'], 9, 0.55, 15, 0.85],
+        'icon-rotation-alignment': 'map', 'icon-pitch-alignment': 'map',
+        'icon-keep-upright': false, 'icon-allow-overlap': true, 'icon-ignore-placement': true },
+      paint: { 'icon-opacity': 0.98 } });
+  }
 
-  // interactions
-  const ptr = id => { map.on('mouseenter', id, () => map.getCanvas().style.cursor = 'pointer'); map.on('mouseleave', id, () => map.getCanvas().style.cursor = ''); };
-  // a live bus or an observed-speed segment drawn on top takes the click (live.js, traffic.js)
-  const underBus = e => (window.liveBusAt && window.liveBusAt(e.point)) || (window.trafficAt && window.trafficAt(e.point));
-  // a stop takes the click from the route lines under it, within a finger's reach (the lines are
-  // wide and many; a click used to open the route even on the stop's dot)
-  const REACH = matchMedia('(pointer: coarse)').matches ? 18 : 10;
-  const stopNear = p => {
-    const ids = ['stops', 'stop-icons'].filter(id => map.getLayer(id));
-    const fs = map.queryRenderedFeatures([[p.x - REACH, p.y - REACH], [p.x + REACH, p.y + REACH]], { layers: ids });
-    let best = null, bd = Infinity;
-    for (const f of fs) {
-      const q = map.project(f.geometry.coordinates), d = Math.hypot(q.x - p.x, q.y - p.y);
-      if (d < bd) { bd = d; best = f; }
-    }
-    return best;
-  };
-  map.on('click', e => { if (underBus(e)) return; const f = stopNear(e.point); if (f) openStop(f); });
-  ptr('stops'); ptr('stop-icons');
-  map.on('click', e => {
-    if (underBus(e) || stopNear(e.point)) return;
-    const lab = map.queryRenderedFeatures([[e.point.x - 4, e.point.y - 4], [e.point.x + 4, e.point.y + 4]], { layers: ['route-labels'] })[0];
-    if (lab) { const p = lab.properties; selectRoute(p.sn || p.route_name, p.code); return; }
-    const hit = map.queryRenderedFeatures([[e.point.x - 6, e.point.y - 6], [e.point.x + 6, e.point.y + 6]], { layers: ['routes'] });
-    const seen = [];
-    for (const f of hit) {
-      const sn = f.properties.sn || f.properties.route_name;
-      if (sn && ROUTE_IDX[sn] && !seen.includes(sn)) seen.push(sn);
-    }
-    if (seen.length === 1) selectRoute(seen[0], hit[0].properties.code);
-    else if (seen.length > 1) openRoad([e.lngLat.lng, e.lngLat.lat], seen);
+  // Re-populate GeoJSON sources immediately from cached memory when switching styles
+  if (ROUTES_SHOWN && map.getSource('routes')) map.getSource('routes').setData(ROUTES_SHOWN);
+  if (METRO_FC && map.getSource('metro')) map.getSource('metro').setData(METRO_FC);
+  if (METRO_STATIONS_FC && map.getSource('metro-stations')) map.getSource('metro-stations').setData(METRO_STATIONS_FC);
+  if (STOPS && map.getSource('stops')) map.getSource('stops').setData(STOPS);
+  if (STOP_SIDES_FC && map.getSource('stop-sides')) map.getSource('stop-sides').setData(STOP_SIDES_FC);
+
+  // Restore active selection (route / stop / terminus fan)
+  if (selectedRoute && ROUTE_IDX[selectedRoute] && map.getSource('sel')) {
+    map.getSource('sel').setData({ type: 'FeatureCollection', features: ROUTE_IDX[selectedRoute].feats });
+    map.setPaintProperty('routes', 'line-opacity', 0.18);
+    map.setPaintProperty('sel-line', 'line-width', 5);
+    map.setPaintProperty('sel-glow', 'line-width', 15);
+    map.setPaintProperty('sel-glow', 'line-blur', 9);
+    map.setLayoutProperty('sel-arrows', 'visibility', 'visible');
+  } else if (activeSel.feats && activeSel.feats.length && map.getSource('sel')) {
+    map.getSource('sel').setData({ type: 'FeatureCollection', features: activeSel.feats });
+    map.setPaintProperty('routes', 'line-opacity', 0.12);
+    map.setPaintProperty('sel-line', 'line-width', activeSel.many ? 2.6 : 5);
+    map.setPaintProperty('sel-glow', 'line-width', activeSel.many ? 7 : 15);
+    map.setPaintProperty('sel-glow', 'line-blur', activeSel.many ? 4 : 9);
+    map.setLayoutProperty('sel-arrows', 'visibility', activeSel.many ? 'none' : 'visible');
+  }
+
+  // Re-apply user layer visibility toggles
+  const LAYER_IDS_LOCAL = { routes: ['routes'], labels: ['route-labels'], stops: ['stops', 'stop-icons', 'stop-labels'], metro: ['metro-casing', 'metro', 'metro-stations', 'metro-labels'], termini: [] };
+  Object.entries(enabled).forEach(([key, onVal]) => {
+    if (key === 'termini') return;
+    (LAYER_IDS_LOCAL[key] || []).forEach(id => map.getLayer(id) && map.setLayoutProperty(id, 'visibility', onVal ? 'visible' : 'none'));
   });
-  ptr('routes'); ptr('route-labels');
-  // the per-side pins (~0.8 MB) only once someone reaches street zoom
-  let sidesAsked = false;
-  const sides = () => { if (sidesAsked || map.getZoom() < 15) return; sidesAsked = true;
-    fetch(`data/bus_stop_sides.geojson?v=${DATA_V}s1`).then(r => r.ok ? r.json() : null).then(fc => fc && map.getSource('stop-sides').setData(fc)).catch(() => { sidesAsked = false; }); };
-  map.on('zoomend', sides); map.once('idle', sides);
 
-  loadData();
+  if (!interactionsBound) {
+    interactionsBound = true;
+    const ptr = id => { map.on('mouseenter', id, () => map.getCanvas().style.cursor = 'pointer'); map.on('mouseleave', id, () => map.getCanvas().style.cursor = ''); };
+    const underBus = e => (window.liveBusAt && window.liveBusAt(e.point)) || (window.trafficAt && window.trafficAt(e.point));
+    const REACH = matchMedia('(pointer: coarse)').matches ? 18 : 10;
+    const stopNear = p => {
+      const ids = ['stops', 'stop-icons'].filter(id => map.getLayer(id));
+      if (!ids.length) return null;
+      const fs = map.queryRenderedFeatures([[p.x - REACH, p.y - REACH], [p.x + REACH, p.y + REACH]], { layers: ids });
+      let best = null, bd = Infinity;
+      for (const f of fs) {
+        const q = map.project(f.geometry.coordinates), d = Math.hypot(q.x - p.x, q.y - p.y);
+        if (d < bd) { bd = d; best = f; }
+      }
+      return best;
+    };
+    map.on('click', e => { if (underBus(e)) return; const f = stopNear(e.point); if (f) openStop(f); });
+    ptr('stops'); ptr('stop-icons');
+    map.on('click', e => {
+      if (underBus(e) || stopNear(e.point)) return;
+      const ms = map.getLayer('metro-stations')
+        ? map.queryRenderedFeatures([[e.point.x - 10, e.point.y - 10], [e.point.x + 10, e.point.y + 10]], { layers: ['metro-stations'] })[0]
+        : null;
+      if (ms) { openMetroStation(ms); return; }
+      const lab = map.getLayer('route-labels')
+        ? map.queryRenderedFeatures([[e.point.x - 4, e.point.y - 4], [e.point.x + 4, e.point.y + 4]], { layers: ['route-labels'] })[0]
+        : null;
+      if (lab) { const p = lab.properties; selectRoute(p.sn || p.route_name, p.code); return; }
+      const hit = map.getLayer('routes')
+        ? map.queryRenderedFeatures([[e.point.x - 6, e.point.y - 6], [e.point.x + 6, e.point.y + 6]], { layers: ['routes'] })
+        : [];
+      const seen = [];
+      for (const f of hit) {
+        const sn = f.properties.sn || f.properties.route_name;
+        if (sn && ROUTE_IDX[sn] && !seen.includes(sn)) seen.push(sn);
+      }
+      if (seen.length === 1) selectRoute(seen[0], hit[0].properties.code);
+      else if (seen.length > 1) openRoad([e.lngLat.lng, e.lngLat.lat], seen);
+    });
+    ptr('metro-stations'); ptr('routes'); ptr('route-labels');
+    let sidesAsked = false;
+    const sides = () => {
+      if (sidesAsked || map.getZoom() < 15) return;
+      sidesAsked = true;
+      fetch(`data/bus_stop_sides.geojson?v=${DATA_V}s1`).then(r => r.ok ? r.json() : null).then(fc => {
+        if (fc) { STOP_SIDES_FC = fc; if (map.getSource('stop-sides')) map.getSource('stop-sides').setData(fc); }
+      }).catch(() => { sidesAsked = false; });
+    };
+    map.on('zoomend', sides); map.once('idle', sides);
+  }
+
+  if (!dataBooted) {
+    dataBooted = true;
+    loadData();
+    if (currentMapStyle !== 'default') {
+      setTimeout(() => setMapStyle(currentMapStyle), 60);
+    }
+  }
+
+  window.dispatchEvent(new CustomEvent('pune-map-style-ready', { detail: { style: currentMapStyle } }));
 });
 
 /* Routes in two steps. At start, data/routes_lite.geojson: every working, but only each route number's main
@@ -268,7 +484,8 @@ function loadData() {
     });
     map.getSource('routes').setData(fc);
   });
-  fetch(`${DATA}/metro_lines.geojson`).then(r => r.json()).then(fc => map.getSource('metro').setData(fc));
+  fetch(`${DATA}/metro_lines.geojson?v=${DATA_V}`).then(r => r.json()).then(fc => { METRO_FC = fc; if (map.getSource('metro')) map.getSource('metro').setData(fc); });
+  fetch(`${DATA}/metro_stations.geojson?v=${DATA_V}`).then(r => r.json()).then(fc => { METRO_STATIONS_FC = fc; if (map.getSource('metro-stations')) map.getSource('metro-stations').setData(fc); }).catch(() => {});
   dataJoin('bus_termini.geojson').then(fc => {
     TERMINI_FC = fc;                          // lazy viewport-based pin rendering
     map.on('moveend', renderTermini);
@@ -293,8 +510,8 @@ function useWorking(e, w) {
 }
 
 /* ── cards ── */
-function showCard() { $('card').classList.add('open'); document.body.classList.add('card-open'); setSearch(false); }
-function closeCard() { $('card').classList.remove('open'); document.body.classList.remove('card-open'); clearSelection(); if (selStopMarker) { selStopMarker.remove(); selStopMarker = null; } }
+function showCard() { $('card').classList.add('open'); document.body.classList.add('card-open'); if (window.innerWidth < 1160) setSearch(false); window.dispatchEvent(new Event('pune-layout-change')); setTimeout(() => { try { map.resize(); window.dispatchEvent(new Event('pune-layout-change')); } catch (e) {} }, 220); }
+function closeCard() { $('card').classList.remove('open'); document.body.classList.remove('card-open'); clearSelection(); if (selStopMarker) { selStopMarker.remove(); selStopMarker = null; } window.dispatchEvent(new Event('pune-layout-change')); setTimeout(() => { try { map.resize(); window.dispatchEvent(new Event('pune-layout-change')); } catch (e) {} }, 220); }
 $('card-close').addEventListener('click', closeCard);
 function tagHTML(name, cat) {
   const m = /^(.*?)\s*\((\d+)\)$/.exec(String(name || ''));
@@ -304,9 +521,10 @@ function tagHTML(name, cat) {
 
 function clearSelection() {
   selectedRoute = null;
+  activeSel = { kind: null, feats: [], many: false };
   if (map.getSource('sel')) map.getSource('sel').setData({ type: 'FeatureCollection', features: [] });
   selMarkers.forEach(m => m.remove()); selMarkers = [];
-  if (map.getLayer('routes')) map.setPaintProperty('routes', 'line-opacity', 0.65);
+  if (map.getLayer('routes')) map.setPaintProperty('routes', 'line-opacity', defaultRoutesOpacity());
 }
 
 function selectRoute(name, workCode) {
@@ -557,15 +775,17 @@ function openStop(f) {
   $('card-body').innerHTML = `<div class="seclbl">Routes passing here</div>` +
     (rs.length ? `<div class="pillwrap">${rs.map(r => tagHTML(r, ROUTE_IDX[r] && ROUTE_IDX[r].category)).join('')}</div>` : '<span style="color:var(--muted)">No route info</span>');
   $('card-body').querySelectorAll('.service-tag').forEach((t, i) => t.addEventListener('click', () => selectRoute(rs[i])));
+  window.dispatchEvent(new CustomEvent('pune-stop-selected', { detail: { feature: f, routes: rs, coords: c } }));
   showCard();
   // highlight every route that passes through this stop, then zoom out to reveal them (busrouter behaviour)
   selMarkers.forEach(m => m.remove()); selMarkers = [];
   selectedRoute = null;
   const feats = [], b = new maplibregl.LngLatBounds(); b.extend(c);
   rs.forEach(rn => { const e = ROUTE_IDX[rn]; if (e) { feats.push(...e.feats); e.coords.forEach(p => b.extend(p)); } });
+  const many = rs.length > 4;
+  activeSel = { kind: 'stop', feats, many };
   map.getSource('sel').setData({ type: 'FeatureCollection', features: feats });
   map.setPaintProperty('routes', 'line-opacity', feats.length ? 0.1 : 0.7);
-  const many = rs.length > 4;
   map.setPaintProperty('sel-line', 'line-width', many ? 2.6 : 5);
   map.setPaintProperty('sel-glow', 'line-width', many ? 7 : 15); map.setPaintProperty('sel-glow', 'line-blur', many ? 4 : 9);
   // chevrons only make sense on a single traced line; on a fan of routes from
@@ -591,6 +811,7 @@ function openRoad(c, names) {
   selMarkers.forEach(m => m.remove()); selMarkers = [];
   selectedRoute = null;
   const feats = []; rs.forEach(e => feats.push(...e.feats));
+  activeSel = { kind: 'road', feats, many: true };
   map.getSource('sel').setData({ type: 'FeatureCollection', features: feats });
   map.setPaintProperty('routes', 'line-opacity', 0.12);
   map.setPaintProperty('sel-line', 'line-width', 2.6);
@@ -613,9 +834,10 @@ function openTerminus(f) {
   selectedRoute = null;
   const feats = [], b = new maplibregl.LngLatBounds(); b.extend(c);
   rel.forEach(e => { feats.push(...e.feats); e.coords.forEach(p => b.extend(p)); });
+  const many = rel.length > 4;
+  activeSel = { kind: 'terminus', feats, many };
   map.getSource('sel').setData({ type: 'FeatureCollection', features: feats });
   map.setPaintProperty('routes', 'line-opacity', feats.length ? 0.1 : 0.7);
-  const many = rel.length > 4;
   map.setPaintProperty('sel-line', 'line-width', many ? 2.6 : 5);
   map.setPaintProperty('sel-glow', 'line-width', many ? 7 : 15); map.setPaintProperty('sel-glow', 'line-blur', many ? 4 : 9);
   // chevrons only make sense on a single traced line; on a fan of routes from
@@ -649,11 +871,43 @@ $('q').addEventListener('input', () => {
   $('results').querySelectorAll('[data-s]').forEach(el => el.addEventListener('click', () => openStop(sts[+el.dataset.s])));
   window.dispatchEvent(new CustomEvent('pune-search-input', { detail: { query: $('q').value.trim() } }));
 });
-window.__PUNE_APP__ = { get ROUTE_IDX() { return ROUTE_IDX; }, get STOPS() { return STOPS; }, selectRoute: (...a) => selectRoute(...a), openStop: (...a) => openStop(...a), showCard, closeCard, setSearch };
+function openMetroStation(f) {
+  const c = f.geometry.coordinates, p = f.properties || {};
+  $('card-title').innerHTML = `<span class="ttl"><span class="pb-badge" style="background:${p.color || '#0284c7'};color:#fff;font-size:11px;padding:2px 7px;border-radius:6px;margin-right:6px">M ${p.code || ''}</span><span>${p.name}</span></span>`;
+  $('card-sub').innerHTML = `Pune Metro · ${p.line || 'Maha Metro'} · 06:00–23:00 daily (6–10 min)`;
+  $('card-body').innerHTML =
+    `<div class="pb-fare-box"><b>Maha Metro Operations</b><br>` +
+    `<small style="color:var(--muted)">Peak (08:00–11:00, 16:00–20:00): every 6 min · Off-peak: every 10 min</small>` +
+    (p.is_interchange ? `<div style="margin-top:5px;color:#7e22ce;font-weight:700">⇄ Interchange between Purple &amp; Aqua Lines</div>` : '') +
+    `</div>` +
+    `<div class="pb-row2"><button class="pb-go" id="ms-from">Plan From Here</button><button class="pb-go" id="ms-to" style="background:#0284c7">Plan To Here</button></div>`;
+  showCard();
+  if (selStopMarker) { selStopMarker.remove(); selStopMarker = null; }
+  selStopMarker = new maplibregl.Marker({ element: BUSMAP.pinEl(p.color || '#0284c7', 1.15), anchor: 'bottom' }).setLngLat(c).addTo(map);
+  map.flyTo({ center: c, zoom: Math.max(map.getZoom(), 14.5), duration: 550 });
+  $('ms-from').addEventListener('click', () => window.dispatchEvent(new CustomEvent('pune-pick-place', { detail: { role: 'orig', place: { name: `${p.name} Metro Station`, lat: c[1], lon: c[0], code: p.code } } })));
+  $('ms-to').addEventListener('click', () => window.dispatchEvent(new CustomEvent('pune-pick-place', { detail: { role: 'dest', place: { name: `${p.name} Metro Station`, lat: c[1], lon: c[0], code: p.code } } })));
+}
+
+window.__PUNE_APP__ = {
+  get ROUTE_IDX() { return ROUTE_IDX; },
+  get STOPS() { return STOPS; },
+  get map() { return map; },
+  get selectedRoute() { return selectedRoute; },
+  getMapStyle: () => currentMapStyle,
+  setMapStyle,
+  defaultRoutesOpacity,
+  selectRoute: (...a) => selectRoute(...a),
+  openStop: (...a) => openStop(...a),
+  showCard,
+  closeCard,
+  setSearch,
+};
+addEventListener('resize', () => { try { map.resize(); } catch (e) {} });
 
 /* ── layer toggles ── */
 const lm = $('layer-menu');
-const LAYER_IDS = { routes: ['routes'], labels: ['route-labels'], stops: ['stops', 'stop-icons', 'stop-labels'], metro: ['metro'], termini: [] };
+const LAYER_IDS = { routes: ['routes'], labels: ['route-labels'], stops: ['stops', 'stop-icons', 'stop-labels'], metro: ['metro-casing', 'metro', 'metro-stations', 'metro-labels'], termini: [] };
 lm.querySelectorAll('button[data-lyr]').forEach(b => b.addEventListener('click', () => {
   const key = b.dataset.lyr; const on = b.classList.toggle('on'); enabled[key] = on;
   if (key === 'termini') { terminiMarkers.forEach(o => o.m.getElement().style.display = on ? '' : 'none'); return; }

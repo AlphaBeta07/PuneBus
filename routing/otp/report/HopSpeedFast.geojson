@@ -1,0 +1,74 @@
+{
+  "type" : "FeatureCollection",
+  "features" : [ {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Excessive speed of 160 kph over 2674.8m on route 1:305A trip 1:trip_573_1 stop sequence 18 between RegularStop{1:5926 Mask Company} and RegularStop{1:5927 Vishal Lawns}."
+    },
+    "geometry" : {"type":"LineString","coordinates":[[73.670998,18.752199],[73.652901,18.7353]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-6f42"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Excessive speed of 160 kph over 2674.8m on route 1:305A trip 1:trip_573_0 stop sequence 18 between RegularStop{1:5926 Mask Company} and RegularStop{1:5927 Vishal Lawns}."
+    },
+    "geometry" : {"type":"LineString","coordinates":[[73.670998,18.752199],[73.652901,18.7353]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-6f43"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Excessive speed of 160 kph over 2674.8m on route 1:305A trip 1:trip_573_3 stop sequence 18 between RegularStop{1:5926 Mask Company} and RegularStop{1:5927 Vishal Lawns}."
+    },
+    "geometry" : {"type":"LineString","coordinates":[[73.670998,18.752199],[73.652901,18.7353]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-6f44"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Excessive speed of 160 kph over 2674.8m on route 1:305A trip 1:trip_573_2 stop sequence 18 between RegularStop{1:5926 Mask Company} and RegularStop{1:5927 Vishal Lawns}."
+    },
+    "geometry" : {"type":"LineString","coordinates":[[73.670998,18.752199],[73.652901,18.7353]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-6f45"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Excessive speed of 160 kph over 2674.8m on route 1:305A trip 1:trip_573_5 stop sequence 18 between RegularStop{1:5926 Mask Company} and RegularStop{1:5927 Vishal Lawns}."
+    },
+    "geometry" : {"type":"LineString","coordinates":[[73.670998,18.752199],[73.652901,18.7353]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-6f46"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Excessive speed of 160 kph over 2674.8m on route 1:305A trip 1:trip_573_4 stop sequence 18 between RegularStop{1:5926 Mask Company} and RegularStop{1:5927 Vishal Lawns}."
+    },
+    "geometry" : {"type":"LineString","coordinates":[[73.670998,18.752199],[73.652901,18.7353]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-6f47"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Excessive speed of 160 kph over 2674.8m on route 1:305B trip 1:trip_575_1 stop sequence 24 between RegularStop{1:5926 Mask Company} and RegularStop{1:5927 Vishal Lawns}."
+    },
+    "geometry" : {"type":"LineString","coordinates":[[73.670998,18.752199],[73.652901,18.7353]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-6f48"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Excessive speed of 160 kph over 2674.8m on route 1:305B trip 1:trip_575_0 stop sequence 24 between RegularStop{1:5926 Mask Company} and RegularStop{1:5927 Vishal Lawns}."
+    },
+    "geometry" : {"type":"LineString","coordinates":[[73.670998,18.752199],[73.652901,18.7353]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-6f49"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Excessive speed of 178 kph over 2970.4m on route 1:193 trip 1:trip_331_1 stop sequence 20 between RegularStop{1:3671 Gada Modi Chowk Khamgaon} and RegularStop{1:3672 Pinglevasti Khamgaon}."
+    },
+    "geometry" : {"type":"LineString","coordinates":[[74.222477,18.541466],[74.230698,18.5159]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-6f4a"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Excessive speed of 178 kph over 2970.4m on route 1:193 trip 1:trip_331_0 stop sequence 20 between RegularStop{1:3671 Gada Modi Chowk Khamgaon} and RegularStop{1:3672 Pinglevasti Khamgaon}."
+    },
+    "geometry" : {"type":"LineString","coordinates":[[74.222477,18.541466],[74.230698,18.5159]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-6f4b"
+  } ]
+}

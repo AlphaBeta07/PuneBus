@@ -1,0 +1,235 @@
+{
+  "type" : "FeatureCollection",
+  "features" : [ {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Area 359814461 has no connection to street network"
+    },
+    "geometry" : {"type":"Polygon","coordinates":[[[73.863785,18.538668],[73.863993,18.538578],[73.863957,18.538501],[73.863748,18.538591],[73.863785,18.538668]]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-77ff"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Area 216972763 has no connection to street network"
+    },
+    "geometry" : {"type":"Polygon","coordinates":[[[73.8575,18.486365],[73.857477,18.486363],[73.857446,18.486839],[73.85747,18.48684],[73.8575,18.486365]]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7800"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Area 1266102137 has no connection to street network"
+    },
+    "geometry" : {"type":"Polygon","coordinates":[[[73.942423,18.481573],[73.945061,18.479712],[73.945017,18.479662],[73.942388,18.481525],[73.942423,18.481573]]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7801"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Area 1570586146 has no connection to street network"
+    },
+    "geometry" : {"type":"Polygon","coordinates":[[[73.814976,18.519687],[73.815076,18.519685],[73.815074,18.519651],[73.814974,18.519654],[73.814976,18.519687]]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7802"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Area 216972776 has no connection to street network"
+    },
+    "geometry" : {"type":"Polygon","coordinates":[[[73.857542,18.487168],[73.857517,18.487669],[73.857541,18.48767],[73.857566,18.487169],[73.857542,18.487168]]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7803"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Area 352313352 has no connection to street network"
+    },
+    "geometry" : {"type":"Polygon","coordinates":[[[73.889035,18.473196],[73.889077,18.473186],[73.889058,18.472943],[73.889019,18.472939],[73.889035,18.473196]]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7804"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Area 1570586143 has no connection to street network"
+    },
+    "geometry" : {"type":"Polygon","coordinates":[[[73.81492,18.5198],[73.81492,18.519812],[73.815028,18.51981],[73.815028,18.519798],[73.81492,18.5198]]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7805"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Area 216972769 has no connection to street network"
+    },
+    "geometry" : {"type":"Polygon","coordinates":[[[73.857127,18.480629],[73.857117,18.481129],[73.857145,18.48113],[73.857154,18.48063],[73.857127,18.480629]]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7806"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Area 216972782 has no connection to street network"
+    },
+    "geometry" : {"type":"Polygon","coordinates":[[[73.857237,18.481311],[73.857252,18.481789],[73.857281,18.481788],[73.857266,18.48131],[73.857237,18.481311]]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7807"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Area 1531434094 has no connection to street network"
+    },
+    "geometry" : {"type":"Polygon","coordinates":[[[73.873069,18.528882],[73.873123,18.528882],[73.873125,18.528792],[73.873071,18.528792],[73.873069,18.528882]]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7808"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Area 359796035 has no connection to street network"
+    },
+    "geometry" : {"type":"Polygon","coordinates":[[[73.863719,18.540342],[73.863849,18.540302],[73.863809,18.540184],[73.863678,18.540224],[73.863719,18.540342]]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7809"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Area 216972781 has no connection to street network"
+    },
+    "geometry" : {"type":"Polygon","coordinates":[[[73.857741,18.492602],[73.857783,18.493187],[73.857815,18.493184],[73.857772,18.4926],[73.857741,18.492602]]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-780a"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Area 235145494 has no connection to street network"
+    },
+    "geometry" : {"type":"Polygon","coordinates":[[[73.801247,18.624157],[73.803604,18.621559],[73.803557,18.621521],[73.8012,18.624119],[73.801247,18.624157]]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-780b"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Area 1266102120 has no connection to street network"
+    },
+    "geometry" : {"type":"Polygon","coordinates":[[[73.999359,18.458263],[74.001718,18.457531],[74.003612,18.456937],[74.003594,18.456887],[73.999336,18.458203],[73.999359,18.458263]]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-780c"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Area 664889206 has no connection to street network"
+    },
+    "geometry" : {"type":"Polygon","coordinates":[[[73.814975,18.519689],[73.815075,18.519687],[73.815074,18.519653],[73.814973,18.519656],[73.814975,18.519689]]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-780d"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Area 1428264532 has no connection to street network"
+    },
+    "geometry" : {"type":"Polygon","coordinates":[[[73.713305,18.623544],[73.71348,18.623483],[73.713452,18.623415],[73.713258,18.623487],[73.713305,18.623544]]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-780e"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Area 248473506 has no connection to street network"
+    },
+    "geometry" : {"type":"Polygon","coordinates":[[[74.136197,18.49409],[74.141898,18.494108],[74.141898,18.494061],[74.136197,18.494043],[74.136197,18.49409]]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-780f"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Area 235145497 has no connection to street network"
+    },
+    "geometry" : {"type":"Polygon","coordinates":[[[73.803649,18.621648],[73.801261,18.624283],[73.801324,18.624334],[73.802358,18.623233],[73.803712,18.621699],[73.803649,18.621648]]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7810"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Area 1266102138 has no connection to street network"
+    },
+    "geometry" : {"type":"Polygon","coordinates":[[[73.94494,18.479599],[73.944889,18.47954],[73.942303,18.481397],[73.942346,18.48145],[73.94494,18.479599]]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7811"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Area 1266102119 has no connection to street network"
+    },
+    "geometry" : {"type":"Polygon","coordinates":[[[73.999255,18.458032],[74.003515,18.456712],[74.003486,18.456627],[73.999225,18.457947],[73.999255,18.458032]]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7812"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Area 235145493 has no connection to street network"
+    },
+    "geometry" : {"type":"Polygon","coordinates":[[[73.765559,18.647596],[73.76552,18.647554],[73.763337,18.649327],[73.763375,18.649369],[73.765559,18.647596]]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7813"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Area 1148135122 has no connection to street network"
+    },
+    "geometry" : {"type":"Polygon","coordinates":[[[73.91301,18.559265],[73.913106,18.559293],[73.913114,18.559268],[73.913018,18.559241],[73.91301,18.559265]]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7814"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Area 1531434092 has no connection to street network"
+    },
+    "geometry" : {"type":"Polygon","coordinates":[[[73.873379,18.528907],[73.873459,18.528909],[73.873463,18.528731],[73.873384,18.528728],[73.873379,18.528907]]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7815"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Area 216972765 has no connection to street network"
+    },
+    "geometry" : {"type":"Polygon","coordinates":[[[73.857372,18.488633],[73.857372,18.489087],[73.857399,18.489087],[73.8574,18.488633],[73.857372,18.488633]]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7816"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Area 1531022581 has no connection to street network"
+    },
+    "geometry" : {"type":"Polygon","coordinates":[[[73.886559,18.660771],[73.886505,18.660772],[73.886539,18.661114],[73.886592,18.661109],[73.886559,18.660771]]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7817"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Area 1459189250 has no connection to street network"
+    },
+    "geometry" : {"type":"Polygon","coordinates":[[[73.863292,18.538821],[73.863658,18.538726],[73.863652,18.538688],[73.863282,18.538786],[73.863292,18.538821]]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7818"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Area 216972764 has no connection to street network"
+    },
+    "geometry" : {"type":"Polygon","coordinates":[[[73.857547,18.489536],[73.857605,18.490037],[73.857631,18.490035],[73.857573,18.489533],[73.857547,18.489536]]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7819"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Area 1266102090 has no connection to street network"
+    },
+    "geometry" : {"type":"Polygon","coordinates":[[[74.066014,18.463486],[74.066031,18.463391],[74.062154,18.462758],[74.062137,18.462853],[74.066014,18.463486]]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-781a"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Area 1428270419 has no connection to street network"
+    },
+    "geometry" : {"type":"Polygon","coordinates":[[[73.830022,18.537943],[73.830059,18.537953],[73.830067,18.537894],[73.830027,18.537884],[73.830022,18.537943]]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-781b"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Area 216972757 has no connection to street network"
+    },
+    "geometry" : {"type":"Polygon","coordinates":[[[73.857625,18.491723],[73.857635,18.492241],[73.857666,18.49224],[73.857655,18.491723],[73.857625,18.491723]]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-781c"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Area 664889208 has no connection to street network"
+    },
+    "geometry" : {"type":"Polygon","coordinates":[[[73.814919,18.519802],[73.814919,18.519814],[73.815027,18.519812],[73.815027,18.5198],[73.814919,18.519802]]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-781d"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Area 1148135121 has no connection to street network"
+    },
+    "geometry" : {"type":"Polygon","coordinates":[[[73.912699,18.559162],[73.912791,18.559199],[73.912802,18.559175],[73.912709,18.559138],[73.912699,18.559162]]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-781e"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Area 1266102091 has no connection to street network"
+    },
+    "geometry" : {"type":"Polygon","coordinates":[[[74.062184,18.462655],[74.066028,18.463265],[74.066039,18.463196],[74.062196,18.462586],[74.062184,18.462655]]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-781f"
+  } ]
+}

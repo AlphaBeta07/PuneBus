@@ -6,8 +6,11 @@ COPY requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
 
 COPY assets ./assets
+COPY backend ./backend
 COPY data/bus.zip ./data/bus.zip
+COPY data/pune_metro_gtfs.zip ./data/pune_metro_gtfs.zip
 COPY pipeline/adapt_pune_gtfs.py ./pipeline/adapt_pune_gtfs.py
+COPY pipeline/build_pune_metro_gtfs.py ./pipeline/build_pune_metro_gtfs.py
 COPY server ./server
 COPY web ./web
 

@@ -15,6 +15,7 @@ sys.path.insert(0, os.path.join(ROOT, 'server', 'eta_stage'))
 import nowcast_pune  # noqa: E402
 import pune_fares  # noqa: E402
 import pune_live_collector  # noqa: E402
+import pune_metro_fares  # noqa: E402
 import pune_places_router  # noqa: E402
 import serve_pune  # noqa: E402
 
@@ -100,7 +101,7 @@ def test_collector_validates_bbox_and_never_fabricates_offline():
         }, 'test_provider')
         assert len(snap['v']) == 1
         assert snap['v'][0][0] == 'MH12TEST1'
-        assert snap['v'][0][6] == 'a'
+        assert 'a' in snap['v'][0][6]
         assert c.last_status['rejected_bbox'] == 1
 
         # Offline mode MUST return 0 vehicles rather than fabricating
@@ -112,12 +113,105 @@ def test_collector_validates_bbox_and_never_fabricates_offline():
         )
         off_snap = c_off.poll_once(force=True)
         assert off_snap['v'] == []
-        assert c_off.last_status['status'] == 'OFFLINE'
+        assert c_off.last_status['status'].lower() == 'offline'
+
+
+def test_real_provider_probe_gtfs_matching_and_status_state_machine():
+    from backend.app.providers import ReclaimProvider, ApliPMPMLProvider, ChartrProvider, FallbackProvider
+
+    # Verify auth-gated adapters stay cleanly inactive until authorized creds are set
+    assert not ApliPMPMLProvider(vehicle_url='').is_configured()
+    assert not ChartrProvider(base_url='', api_key='').is_configured()
+
+    with tempfile.TemporaryDirectory() as tmp:
+        c = pune_live_collector.PuneLiveCollector(
+            data_dir=os.path.join(ROOT, 'web', 'data'),
+            live_dir=os.path.join(tmp, 'live'),
+            archive_dir=os.path.join(tmp, 'arch'),
+            offline_mode=False,
+        )
+        # 1. Active GTFS calendar + full trip_id match vs unmatched route honesty
+        active_sids = c.matcher.active_service_ids()
+        assert len(active_sids) >= 1
+        assert c.matcher.gtfs_trips and c.matcher.gtfs_routes
+
+        now_t = int(time.time())
+        sample_tid = next(iter(c.matcher.gtfs_trips.keys()))
+        from backend.app.providers.base_provider import VehicleObservation
+        m_trip = c.matcher.match_vehicle('', sample_tid, 18.52, 73.85)
+        assert m_trip['matched'] and m_trip['match_method'] == 'gtfs_trip_id'
+        m_none = c.matcher.match_vehicle('c:UNLISTED999', '', 18.52, 73.85)
+        assert not m_none['matched'] and m_none['code'] == ''
+
+        # 2. Deduplication, partial matching, delayed stale freeze, and HTTP 200-stale-to-offline rule
+        obs_fresh_partial = {
+            't': now_t,
+            'raw_count': 2,
+            'observations': [
+                VehicleObservation(vehicle_id='MH12DUP1', registration='MH12DUP1', lat=18.520, lon=73.856, route_id='6', fix_timestamp=now_t - 60, ac=True),
+                VehicleObservation(vehicle_id='MH12DUP1', registration='MH12DUP1', lat=18.521, lon=73.857, route_id='6', fix_timestamp=now_t - 10, ac=True),
+                VehicleObservation(vehicle_id='MH12UNM2', registration='MH12UNM2', lat=18.530, lon=73.860, route_id='c:NONE', fix_timestamp=now_t - 15),
+            ],
+        }
+        snap_p = c._normalize_and_enrich(obs_fresh_partial, 'unit_check', write_disk=True)
+        assert c.last_status['vehicles_valid'] == 2  # deduplicated MH12DUP1
+        assert c.last_status['vehicles_matched'] == 1
+        assert c.last_status['status'] == 'partial'
+        assert snap_p['vehicles'][1]['route_unavailable'] is True
+
+        # Delayed window (181s..1800s old) -> status='delayed' and vehicles flagged 's' (STALE)
+        t_delayed = now_t - 600
+        snap_d = c._normalize_and_enrich({'t': t_delayed, 'v': [['MH12DEL1', '6', 18.52, 73.85, 90, t_delayed, '', []]]}, 'unit_check', write_disk=True)
+        assert c.last_status['status'] == 'delayed'
+        assert 's' in snap_d['v'][0][6]
+        assert FallbackProvider(os.path.join(tmp, 'live', 'vehicles.json')).get_vehicle_positions() is not None
+
+        # 3. Live probe of REAL ReclaimProvider endpoint (zero fake coordinates)
+        rp = ReclaimProvider(timeout=10.0)
+        real_raw = rp.get_vehicle_positions()
+        assert rp.last_fetch_epoch is not None
+        if real_raw and real_raw.get('observations'):
+            assert all(pune_live_collector.in_pune_bbox(o.lat, o.lon) for o in real_raw['observations'])
+            snap_real = c._normalize_and_enrich(real_raw, rp.name, write_disk=False)
+            assert c.last_status['status'] in ('online', 'partial', 'delayed', 'stale', 'offline')
+            assert c.last_status['last_gps_update'] is not None
+            assert c.last_status['records_received'] == len(real_raw['observations'])
+            if c.last_status['status'] in ('offline', 'stale'):
+                assert snap_real['v'] == []
+                assert c.last_status['rendered_vehicles'] == 0
+                assert c.last_status['stale_vehicles'] == c.last_status['valid_coordinates']
+                assert c.last_status['rejected_stale'] == c.last_status['stale_vehicles'] + c.last_status['unknown_freshness_vehicles']
+
+
+def test_live_api_endpoints_contracts():
+    app = serve_pune.create_app(offline_mode=False, enable_bg_poll=False)
+    client = TestClient(app)
+    r_v = client.get('/api/live/vehicles')
+    assert r_v.status_code == 200
+    r_s = client.get('/api/live/status')
+    assert r_s.status_code == 200
+    st = r_s.json()
+    for k in (
+        'provider', 'status', 'records_received', 'valid_coordinates',
+        'fresh_vehicles', 'stale_vehicles', 'matched_vehicles', 'rendered_vehicles',
+        'feed_age_seconds', 'last_successful_fetch', 'last_gps_update',
+        'last_vehicle_timestamp', 'vehicles_received', 'vehicles_valid', 'vehicles_matched', 'error',
+    ):
+        assert k in st
+    assert st['status'] in ('online', 'partial', 'delayed', 'stale', 'offline')
+    r_tu = client.get('/api/live/trip-updates')
+    assert r_tu.status_code == 200
+    assert 'trip_updates' in r_tu.json()
 
 
 def test_fastapi_endpoints_places_nearby_fares_and_journey_planner():
     app = serve_pune.create_app(offline_mode=True, enable_bg_poll=False)
     client = TestClient(app)
+
+    assert client.get('/ping').status_code == 200
+    assert client.head('/ping').status_code == 200
+    assert client.get('/api/health').status_code == 200
+    assert client.head('/api/health').status_code == 200
 
     r_fare = client.get('/api/fares/route/6')
     assert r_fare.status_code == 200
@@ -132,7 +226,20 @@ def test_fastapi_endpoints_places_nearby_fares_and_journey_planner():
     r_nb = client.get('/api/places/nearby-stops', params={'lat': hits[0]['lat'], 'lon': hits[0]['lon']})
     assert r_nb.status_code == 200
     assert len(r_nb.json()['stops']) >= 1
-    assert r_nb.json()['stops'][0]['walking_basis'] == 'straight_line_approx'
+    assert r_nb.json()['stops'][0]['walking_basis'] in ('valhalla_osm_pedestrian', 'otp_osm_street', 'straight_line_approx')
+
+    # Check honest straight-line fallback label when street routers disabled
+    old_val = os.environ.get('PUNEBUS_DISABLE_VALHALLA')
+    os.environ['PUNEBUS_DISABLE_VALHALLA'] = '1'
+    try:
+        r_off_w = client.get('/api/walk/route', params={'from_lat': 18.5289, 'from_lon': 73.8744, 'to_lat': 18.5268, 'to_lon': 73.8573})
+        assert r_off_w.status_code == 200
+        assert r_off_w.json()['walking_basis'] == 'straight_line_approx'
+    finally:
+        if old_val is None:
+            os.environ.pop('PUNEBUS_DISABLE_VALHALLA', None)
+        else:
+            os.environ['PUNEBUS_DISABLE_VALHALLA'] = old_val
 
     # Journey plan: Swargate -> Shivajinagar at 09:00 IST
     r_jp = client.post('/api/journey/plan', json={
@@ -151,3 +258,376 @@ def test_fastapi_endpoints_places_nearby_fares_and_journey_planner():
     r_dl = client.get('/pune-bus/MH12TEST', follow_redirects=False)
     assert r_dl.status_code in (302, 307)
     assert 'pune-bus=MH12TEST' in r_dl.headers['location']
+
+
+def test_pune_metro_fares_and_gtfs_dataset():
+    import zipfile
+    metro_zip = os.path.join(ROOT, 'data', 'pune_metro_gtfs.zip')
+    assert os.path.exists(metro_zip)
+    with zipfile.ZipFile(metro_zip) as z:
+        assert {'agency.txt', 'stops.txt', 'routes.txt', 'trips.txt', 'stop_times.txt', 'transfers.txt', 'calendar.txt'}.issubset(set(z.namelist()))
+    gj = json.load(open(os.path.join(ROOT, 'web', 'data', 'metro_stations.geojson'), encoding='utf-8'))
+    assert len(gj['features']) == 28
+    codes = {f['properties']['code'] for f in gj['features']}
+    assert 'CVC' in codes and 'PIM' in codes and 'SGT' in codes and 'VNZ' in codes and 'RAW' in codes
+    assert 'RANGE HILL' not in {f['properties']['name'].upper() for f in gj['features']}
+
+    assert pune_metro_fares.calculate_metro_fare('PIM', 'SGT')['fare_inr'] == 30
+    assert pune_metro_fares.calculate_metro_fare('VNZ', 'RAW')['fare_inr'] == 30
+    assert pune_metro_fares.calculate_metro_fare('CVC', 'PRS')['fare_inr'] == 10
+    assert pune_metro_fares.calculate_metro_fare('PIM', 'RAW')['fare_inr'] == 35
+    ncmc = pune_metro_fares.calculate_metro_fare('PIM', 'SGT', ticket_type='ncmc')
+    assert ncmc['fare_inr'] == 27
+    assert pune_metro_fares.calculate_metro_fare('UNKNOWN_XYZ', 'SGT')['verified'] is False
+
+
+def test_six_multimodal_corridors_and_sort_modes():
+    app = serve_pune.create_app(offline_mode=True, enable_bg_poll=False)
+    client = TestClient(app)
+
+    assert len(client.get('/api/metro/stations').json()['stations']) == 28
+    assert client.get('/api/metro/fares', params={'from_station': 'Deccan Gymkhana', 'to_station': 'Ramwadi'}).json()['fare_inr'] == 25
+
+    corridors = [
+        (18.5289, 73.8744, 18.5913, 73.7389),  # Pune Railway Station <-> Hinjawadi
+        (18.5018, 73.8636, 18.5679, 73.9143),  # Swargate <-> Viman Nagar
+        (18.5308, 73.8475, 18.4998, 73.8136),  # Shivajinagar <-> Kothrud
+        (18.5913, 73.7389, 18.5268, 73.8573),  # Hinjawadi <-> Civil Court
+        (18.4475, 73.8585, 18.5289, 73.8744),  # Katraj <-> Pune Railway Station
+        (18.5158, 73.8414, 18.5570, 73.9086),  # Deccan Gymkhana <-> Ramwadi
+    ]
+    for la1, lo1, la2, lo2 in corridors:
+        r = client.post('/api/journey/plan', json={
+            'origin': {'lat': la1, 'lon': lo1},
+            'destination': {'lat': la2, 'lon': lo2},
+            'departure_time': '09:00',
+            'max_walk_distance': 1500,
+            'max_transfers': 2,
+        })
+        assert r.status_code == 200
+        d = r.json()
+        assert len(d['journeys']) >= 1
+        j0 = d['journeys'][0]
+        assert j0['total_minutes'] > 0
+        assert j0['fare_status'] == 'VERIFIED'
+
+    # Continuous Purple->Aqua Metro interchange through District Court = Rs 35 single ticket
+    r_x = client.post('/api/journey/plan', json={
+        'origin': {'lat': 18.6293, 'lon': 73.8033},
+        'destination': {'lat': 18.5570, 'lon': 73.9086},
+        'departure_time': '09:15',
+        'modes': ['WALK', 'METRO'],
+        'max_transfers': 2,
+    })
+    j_x = r_x.json()['journeys'][0]
+    assert any(l['mode'] == 'METRO' for l in j_x['legs'])
+    assert j_x['total_metro_fare_inr'] == 35
+    assert j_x['total_fare_inr'] == 35
+
+    # Built-in fallback test when OTP disabled
+    old_otp = os.environ.get('PUNEBUS_DISABLE_OTP')
+    os.environ['PUNEBUS_DISABLE_OTP'] = '1'
+    try:
+        r_fb = client.post('/api/journey/plan', json={
+            'origin': {'lat': 18.5164, 'lon': 73.8444},
+            'destination': {'lat': 18.5570, 'lon': 73.9086},
+            'departure_time': '09:00',
+            'modes': ['WALK', 'METRO'],
+        })
+        assert r_fb.status_code == 200
+        d_fb = r_fb.json()
+        assert d_fb['routing_engine'] == 'builtin_gtfs_multimodal_fallback'
+        assert d_fb['journeys'][0]['total_metro_fare_inr'] == 25
+    finally:
+        if old_otp is None:
+            os.environ.pop('PUNEBUS_DISABLE_OTP', None)
+        else:
+            os.environ['PUNEBUS_DISABLE_OTP'] = old_otp
+
+
+def test_live_pipeline_timestamp_variants_and_unmatched_preservation():
+    """Verify ms/ISO timestamps, c: prefix handling, delayed cutoff tolerance, and unmatched GPS display."""
+    from backend.app.providers import ApliPMPMLProvider, ChartrProvider, ReclaimProvider
+    from backend.app.providers.base_provider import parse_epoch_seconds
+
+    now_t = int(time.time())
+    assert parse_epoch_seconds(now_t * 1000) == now_t
+    assert parse_epoch_seconds(dt_str := time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(now_t))) == now_t, dt_str
+
+    rp = ReclaimProvider()
+    obs_c = rp.normalize_vehicle(['MH12C1', 'c:C-1', 18.5204, 73.8567, 45, now_t * 1000, 'a', []], now_t)
+    assert obs_c is not None and obs_c.route_short_name == 'C-1' and obs_c.fix_timestamp == now_t
+
+    apli = ApliPMPMLProvider(vehicle_url='https://example.invalid/rt')
+    obs_a = apli.normalize_vehicle({'vehicleId': 'MH12A1', 'lat': '18.531', 'lng': '73.845', 'heading': 120, 'route_no': '100', 'timestamp': now_t * 1000}, now_t)
+    assert obs_a is not None and obs_a.vehicle_id == 'MH12A1' and obs_a.lon == 73.845 and obs_a.bearing == 120
+
+    ch = ChartrProvider(base_url='https://example.invalid', api_key='x')
+    obs_ch = ch.normalize_vehicle({'id': 'MH12CH1', 'latitude': 18.501, 'longitude': 73.863, 'heading': 270, 'route': '71', 'timestamp': now_t}, now_t)
+    assert obs_ch is not None and obs_ch.bearing == 270 and obs_ch.route_short_name == '71'
+
+    with tempfile.TemporaryDirectory() as tmp:
+        c = pune_live_collector.PuneLiveCollector(
+            data_dir=os.path.join(ROOT, 'web', 'data'),
+            live_dir=os.path.join(tmp, 'live'),
+            archive_dir=os.path.join(tmp, 'arch'),
+            offline_mode=False,
+        )
+        # Preserve genuine unmatched route (reported_route in API + row[8] in fmt:2) & accept delayed 1500s fix
+        snap = c._normalize_and_enrich({
+            't': now_t,
+            'v': [
+                ['MH12GEN1', '6', 18.5204, 73.8567, 90, now_t - 20, '', []],
+                ['MH12UNK1', 'c:109RING', 18.5601, 73.8012, 180, now_t - 25, 'a', []],
+                ['MH12DEL2', '71', 18.6608, 73.8483, 16, now_t - 1500, '', []],
+                ['BAD_ROW'],
+            ],
+        }, 'test_variant', write_disk=False)
+        assert c.last_status['vehicles_valid'] == 3
+        assert c.last_status['vehicles_matched'] == 2
+        assert c.last_status['vehicles_unmatched'] == 1
+        assert c.last_status['rejected_parse'] == 1
+        unk_row = next(r for r in snap['v'] if r[0] == 'MH12UNK1')
+        assert unk_row[1] == '' and 'n' in unk_row[6] and len(unk_row) == 9 and unk_row[8] == '109RING'
+        unk_obj = next(o for o in snap['vehicles'] if o['vehicle_id'] == 'MH12UNK1')
+        assert unk_obj['route_unavailable'] is True and unk_obj['reported_route'] == '109RING'
+
+
+def test_live_freshness_thresholds_recovery_and_all_8_scenarios():
+    """Verify all 8 live pipeline failure/recovery scenarios required by Section 9."""
+    from unittest.mock import patch
+    from backend.app.providers import FallbackProvider, ReclaimProvider
+
+    now_t = int(time.time())
+    with tempfile.TemporaryDirectory() as tmp:
+        c = pune_live_collector.PuneLiveCollector(
+            data_dir=os.path.join(ROOT, 'web', 'data'),
+            live_dir=os.path.join(tmp, 'live'),
+            archive_dir=os.path.join(tmp, 'arch'),
+            offline_mode=False,
+        )
+
+        # 1. Fresh provider response -> ONLINE
+        snap_on = c._normalize_and_enrich({
+            't': now_t - 5,
+            'v': [['MH12F1', '6', 18.5204, 73.8567, 90, now_t - 5, 'a', []]],
+        }, 'unit_live', write_disk=False)
+        assert c.last_status['status'] == 'online'
+        assert c.last_status['fresh_vehicles'] == 1
+        assert c.last_status['rendered_vehicles'] == 1
+        assert c.last_status['matched_vehicles'] == 1
+        assert len(snap_on['v']) == 1
+
+        # 2. Stale provider response (128,400s old) -> STALE with 0 rendered live, include_stale inspects frozen
+        old_t = now_t - 128400
+        snap_stale = c._normalize_and_enrich({
+            't': old_t,
+            'v': [
+                ['MH12ST1', '6', 18.5204, 73.8567, 90, old_t - 30, '', []],
+                ['MH12ST2', '71', 18.6608, 73.8483, 15, old_t - 20, 'a', []],
+            ],
+        }, 'reclaim_pmpml_live', write_disk=True)
+        assert c.last_status['status'] == 'stale'
+        assert c.last_status['records_received'] == 2
+        assert c.last_status['valid_coordinates'] == 2
+        assert c.last_status['fresh_vehicles'] == 0
+        assert c.last_status['stale_vehicles'] == 2
+        assert c.last_status['rejected_stale'] == 2
+        assert c.last_status['rendered_vehicles'] == 0
+        assert c.last_status['error'] is None
+        assert snap_stale['v'] == []
+        inspected = c.get_vehicles_payload(include_stale=True)
+        assert len(inspected['v']) == 2
+        assert all('s' in r[6] for r in inspected['v'])
+
+        # 3. Old cached response on disk (> DELAYED_THRESHOLD_S) rejected by FallbackProvider
+        old_cache = os.path.join(tmp, 'live', 'old_cache.json')
+        json.dump({'t': now_t - 3600, 'v': [['MH12OC1', '6', 18.52, 73.85, 0, now_t - 3600, '', []]]}, open(old_cache, 'w'))
+        assert FallbackProvider(old_cache).get_vehicle_positions() is None
+
+        # 4 & 5. Missing vehicle timestamp -> UNKNOWN freshness (never uses time.time()); Invalid coords rejected
+        c._normalize_and_enrich({
+            't': now_t,
+            'v': [
+                ['MH12NOTS', '6', 18.5204, 73.8567, 90, None, '', []],
+                ['MH12EMPTY', '6', 18.5204, 73.8567, 90, '', '', []],
+                ['KA01BLR', '6', 12.9716, 77.5946, 90, now_t - 5, '', []],  # Bengaluru rejected!
+                ['BADLAT', '6', 'not_a_float', 73.85, 0, now_t - 5, '', []],
+            ],
+        }, 'unit_missing', write_disk=False)
+        assert c.last_status['records_received'] == 4
+        assert c.last_status['valid_coordinates'] == 2
+        assert c.last_status['unknown_freshness_vehicles'] == 2
+        assert c.last_status['rejected_bbox'] == 1
+        assert c.last_status['rejected_parse'] == 1
+        assert c.last_status['fresh_vehicles'] == 0
+        assert c.last_status['rendered_vehicles'] == 0
+        assert c.last_status['status'] == 'offline'
+
+        # 8. Partial vehicle updates: mix of fresh matched, fresh unmatched, stale, missing ts, Chennai out-of-bbox
+        snap_part = c._normalize_and_enrich({
+            't': now_t,
+            'v': [
+                ['MH12FR1', '6', 18.5204, 73.8567, 45, now_t - 20, 'a', []],
+                ['MH12FR2', 'c:109RING', 18.5310, 73.8440, 120, now_t - 30, '', []],
+                ['MH12OLD', '71', 18.6608, 73.8483, 10, now_t - 5000, '', []],
+                ['MH12NOTS2', '6', 18.5100, 73.8500, 10, 0, '', []],
+                ['TN01BAD', '6', 13.0827, 80.2707, 10, now_t - 10, '', []],
+            ],
+        }, 'unit_partial', write_disk=False)
+        assert c.last_status['status'] == 'partial'
+        assert c.last_status['records_received'] == 5
+        assert c.last_status['valid_coordinates'] == 4
+        assert c.last_status['fresh_vehicles'] == 2
+        assert c.last_status['stale_vehicles'] == 1
+        assert c.last_status['unknown_freshness_vehicles'] == 1
+        assert c.last_status['rendered_vehicles'] == 2  # stale & unknown excluded cleanly!
+        assert c.last_status['matched_vehicles'] == 1
+        assert c.last_status['rejected_bbox'] == 1
+        assert len(snap_part['v']) == 2
+
+        # 6 & 7. Provider HTTP error -> offline, followed by automatic recovery to ONLINE on fresh update
+        c.chartr_live_provider.disabled = True
+        with patch.object(ReclaimProvider, 'get_vehicle_positions', return_value=None):
+            c.reclaim_provider.last_error = 'HTTP 503 from upstream'
+            c.poll_once(force=True)
+            assert c.last_status['status'] == 'offline'
+            assert c.last_status['rendered_vehicles'] == 0
+            assert '503' in (c.last_status['error'] or '')
+
+        fresh_payload = {'t': now_t, 'raw_count': 1, 'v': [['MH12REC1', '6', 18.5204, 73.8567, 90, now_t - 3, '', []]]}
+        with patch.object(ReclaimProvider, 'get_vehicle_positions', return_value=fresh_payload), \
+             patch.object(ReclaimProvider, 'fetch_aux', return_value=None):
+            c.poll_once(force=True)
+            assert c.last_status['status'] == 'online'
+            assert c.last_status['fresh_vehicles'] == 1
+            assert c.last_status['rendered_vehicles'] == 1
+            assert c.last_status['error'] is None
+
+
+def test_chartr_live_provider_normalization_and_live_probe():
+    """Verify ChartrLiveProvider normalizes string coords, preserves timestamp honesty, and fetches live Pune buses."""
+    from backend.app.providers import ChartrLiveProvider, in_pune_bbox
+
+    prov = ChartrLiveProvider(min_poll_interval_s=0.0)
+    now_t = int(time.time())
+
+    # Unit normalization: string lat/lon, AC & near_depot flags, missing timestamp rejected from FRESH
+    obs_ok = prov.normalize_vehicle({
+        'id': 'MH12XX0001',
+        'lat': '18.5204',
+        'lon': '73.8567',
+        'orientation': 135,
+        'ac': 'ac',
+        'near_depot': True,
+        'route': '120DOWN',
+        'route_id': '70',
+        'timestamp': now_t - 12,
+    }, now_t)
+    assert obs_ok is not None
+    assert obs_ok.freshness == 'FRESH'
+    assert obs_ok.ac is True
+    assert 'a' in obs_ok.flags and 'p' in obs_ok.flags
+    assert obs_ok.bearing == 135
+    assert obs_ok.route_id == '70'
+
+    obs_nots = prov.normalize_vehicle({
+        'id': 'MH12XX0002',
+        'lat': '18.5300',
+        'lon': '73.8500',
+        'timestamp': None,
+    }, now_t)
+    assert obs_nots is not None
+    assert obs_nots.fix_timestamp == 0
+    assert obs_nots.freshness == 'UNKNOWN'
+
+    assert prov.normalize_vehicle({'id': 'BAD', 'lat': '0', 'lon': '0', 'timestamp': now_t}, now_t) is None
+
+    # Live integration against https://pmpml-live-web.chartr.in/api/buses
+    res = prov.get_vehicle_positions()
+    assert res is not None, f"ChartrLiveProvider fetch failed: {prov.last_error}"
+    assert prov.last_http_status == 200
+    assert prov.requires_auth is False
+    obs_list = res['observations']
+    assert len(obs_list) > 100
+    fresh = [o for o in obs_list if o.freshness == 'FRESH']
+    assert len(fresh) > 50
+    assert all(in_pune_bbox(o.lat, o.lon) for o in obs_list)
+
+    with tempfile.TemporaryDirectory() as tmp:
+        c = pune_live_collector.PuneLiveCollector(
+            data_dir=os.path.join(ROOT, 'web', 'data'),
+            live_dir=os.path.join(tmp, 'live'),
+            archive_dir=os.path.join(tmp, 'arch'),
+            offline_mode=False,
+        )
+        snap = c.poll_once(force=True)
+        assert c.last_status['provider'] == 'chartr_live_web'
+        assert c.last_status['status'] in ('online', 'partial')
+        assert c.last_status['fresh_vehicles'] > 50
+        assert c.last_status['matched_vehicles'] > 50
+        assert c.last_status['rendered_vehicles'] > 50
+        assert len(snap['v']) == c.last_status['rendered_vehicles']
+
+
+def test_audit_fixes_infosys_proximity_bounds_and_security_headers():
+    """Verify IT park landmark accuracy, opposite-bay stop dedup, external bounds rejection, and security headers."""
+    from fastapi.testclient import TestClient
+    import serve_pune
+
+    client = TestClient(serve_pune.app)
+
+    # 1. External city query rejected cleanly before geocoding Pune streets
+    r_lon = client.get('/api/geocoding/search', params={'q': 'London'})
+    assert r_lon.status_code == 200
+    assert r_lon.json()['results'] == []
+    assert r_lon.json().get('outside_service_area') is True
+
+    # 2. Out-of-bounds coordinates rejected in journey planner
+    r_mum = client.post('/api/journey/plan', json={
+        'origin': {'lat': 19.0760, 'lon': 72.8777, 'name': 'Mumbai'},
+        'destination': {'lat': 18.5289, 'lon': 73.8744, 'name': 'Pune Station'},
+    })
+    assert r_mum.status_code == 200
+    assert r_mum.json()['journeys'] == []
+    assert r_mum.json().get('routing_engine') == 'bounds_rejected'
+
+    # 3. Infosys Hinjawadi Phase 2 aligns closely with Infosys Phase 2 GTFS stop without duplicate Wipro bay entries
+    r_inf = client.get('/api/geocoding/search', params={'q': 'Infosys'})
+    top = r_inf.json()['results'][0]
+    assert 'Infosys' in top['name']
+    nb = client.get('/api/places/nearby-stops', params={'lat': top['lat'], 'lon': top['lon'], 'limit': 5}).json()
+    stops = nb.get('stops') or []
+    assert stops and 'Infosys' in stops[0]['stop_name']
+    assert stops[0]['straight_m'] < 100
+    stop_names = [s['stop_name'] for s in stops]
+    assert len(stop_names) == len(set(stop_names))
+
+    # 4. Security headers present on responses
+    r_ping = client.get('/ping')
+    assert r_ping.status_code == 200
+    assert r_ping.headers.get('X-Content-Type-Options') == 'nosniff'
+    assert r_ping.headers.get('X-Frame-Options') == 'SAMEORIGIN'
+
+
+def test_map_config_and_honest_traffic_endpoints():
+    """Verify Google-style layer backend config never leaks secrets and reports traffic honestly."""
+    from fastapi.testclient import TestClient
+    import serve_pune
+
+    client = TestClient(serve_pune.app)
+    r_cfg = client.get('/api/map/config')
+    assert r_cfg.status_code == 200
+    cfg = r_cfg.json()
+    assert 'satellite' in cfg and 'traffic' in cfg
+    assert cfg['satellite']['tile_url']
+    assert 'GEMINI' not in json.dumps(cfg)
+
+    r_tf = client.get('/api/map/traffic-status')
+    assert r_tf.status_code == 200
+    tf = r_tf.json()
+    assert tf['external_status'] in ('ONLINE', 'UNAVAILABLE')
+    assert 'pmpml_observed_speeds' in tf
+    if not tf['external_live_provider_configured']:
+        assert tf['external_status'] == 'UNAVAILABLE'
+        assert client.get('/api/tiles/traffic/12/2888/1825').status_code == 404

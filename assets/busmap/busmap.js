@@ -54,10 +54,16 @@ const BUSMAP = (() => {
      paddings can exceed the viewport, and MapLibre answers that by zooming all
      the way out, so never claim more than 35% of the width per side. */
   function fitPad() {
-    if (window.innerWidth <= 700) return { top: 60, bottom: 330, left: 20, right: 20 };
-    const cap = window.innerWidth * 0.35;
+    if (window.innerWidth <= 700) return { top: 72, bottom: 340, left: 20, right: 20 };
+    const cap = window.innerWidth * 0.36;
     const searching = document.body.classList.contains('search-open');
-    return { top: 70, bottom: 60, left: Math.min(searching ? 380 : 90, cap), right: Math.min(410, cap) };
+    const cardOpen = document.body.classList.contains('card-open');
+    return {
+      top: 86,
+      bottom: 54,
+      left: Math.min(searching ? 426 : 64, cap),
+      right: Math.min(cardOpen ? 464 : 80, cap),
+    };
   }
 
   /* warm positron toward busrouter cream (best-effort) */
@@ -90,6 +96,10 @@ const BUSMAP = (() => {
   }
   function applyDark(map, onIt) {
     document.body.classList.toggle('bm-dark', onIt);
+    if (window.__PUNE_APP__ && window.__PUNE_APP__.getMapStyle && window.__PUNE_APP__.getMapStyle() === 'satellite') {
+      saved.clear();
+      return;
+    }
     const layers = (map.getStyle() && map.getStyle().layers) || [];
     if (!onIt) {
       for (const [k, v] of saved) { const [id, prop] = k.split('|'); try { if (map.getLayer(id)) map.setPaintProperty(id, prop, v); } catch (e) {} }
@@ -116,7 +126,7 @@ const BUSMAP = (() => {
   /* Adds "Dark map" to the layers menu and applies the saved choice on every style load.
      onChange(on) lets a page repaint anything of its own (canvas sprites, pins). */
   function dark(map, onChange) {
-    const lm = $('layer-menu');
+    const lm = $('pb-layer-overlays') || $('layer-menu');
     let btn = null;
     if (lm && !lm.querySelector('[data-dark]')) {
       btn = document.createElement('button');
@@ -157,22 +167,26 @@ const BUSMAP = (() => {
     const inert = t => t.closest('button, a, input, select, textarea, .service-tag');
     function setSearch(open) {
       document.body.classList.toggle('search-open', open);
-      $('search-fab').setAttribute('aria-expanded', open ? 'true' : 'false');
-      if (open) setTimeout(() => { try { $('q').focus({ preventScroll: true }); } catch (e) {} }, 140);
+      if ($('search-fab')) $('search-fab').setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open && window.innerWidth < 1160 && document.body.classList.contains('card-open') && $('card-close')) {
+        $('card-close').click();
+      }
+      if (open && $('pb-search-hdr') && getComputedStyle($('pb-search-hdr')).display !== 'none') {
+        setTimeout(() => { try { $('q').focus({ preventScroll: true }); } catch (e) {} }, 140);
+      }
+      window.dispatchEvent(new Event('pune-layout-change'));
       settle();
     }
-    $('search-fab').addEventListener('click', e => { e.stopPropagation(); setSearch(!document.body.classList.contains('search-open')); });
-    $('panel').addEventListener('click', e => { if (e.target.closest('.ptop') && !inert(e.target)) setSearch(false); });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') setSearch(false); });
-    document.addEventListener('click', e => {
-      if (!document.body.classList.contains('search-open')) return;
-      if (e.target.closest('#panel') || e.target.closest('#fabs')) return;
-      setSearch(false);
+    if ($('search-fab')) $('search-fab').addEventListener('click', e => { e.stopPropagation(); setSearch(!document.body.classList.contains('search-open')); });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && $('panel') && document.body.classList.contains('search-open') && window.innerWidth < 700) {
+        setSearch(false);
+      }
     });
     $('card').addEventListener('click', e => {
       const card = $('card');
-      if (card.classList.contains('min')) { card.classList.remove('min'); settle(); return; }
-      if (e.target.closest('.chead') && !inert(e.target)) { card.classList.add('min'); settle(); }
+      if (card.classList.contains('min')) { card.classList.remove('min'); window.dispatchEvent(new Event('pune-layout-change')); settle(); return; }
+      if (e.target.closest('.chead') && !inert(e.target)) { card.classList.add('min'); window.dispatchEvent(new Event('pune-layout-change')); settle(); }
     });
     (() => {
       const vv = window.visualViewport; if (!vv) return;
@@ -184,9 +198,28 @@ const BUSMAP = (() => {
       vv.addEventListener('resize', fit); vv.addEventListener('scroll', fit); fit();
     })();
     const lm = $('layer-menu');
+    const lb = $('pb-layer-backdrop');
     if (lm && $('layers-btn')) {
-      $('layers-btn').addEventListener('click', e => { e.stopPropagation(); lm.classList.toggle('open'); });
-      document.addEventListener('click', e => { if (!lm.contains(e.target) && e.target.closest('#layers-btn') == null) lm.classList.remove('open'); });
+      const setLyrOpen = open => {
+        lm.classList.toggle('open', open);
+        if (lb) lb.classList.toggle('open', open);
+        $('layers-btn').classList.toggle('on', open);
+        $('layers-btn').setAttribute('aria-expanded', String(open));
+      };
+      $('layers-btn').addEventListener('click', e => {
+        e.stopPropagation();
+        const nextOpen = !lm.classList.contains('open');
+        if (nextOpen && $('pb-map-info')) {
+          $('pb-map-info').classList.remove('open');
+          if ($('pb-info-btn')) $('pb-info-btn').setAttribute('aria-expanded', 'false');
+        }
+        setLyrOpen(nextOpen);
+      });
+      if ($('pb-lyr-close')) $('pb-lyr-close').addEventListener('click', () => setLyrOpen(false));
+      if (lb) lb.addEventListener('click', () => setLyrOpen(false));
+      document.addEventListener('click', e => {
+        if (!lm.contains(e.target) && e.target.closest('#layers-btn') == null) setLyrOpen(false);
+      });
     }
     const tb = $('tilt-btn');
     if (tb) {

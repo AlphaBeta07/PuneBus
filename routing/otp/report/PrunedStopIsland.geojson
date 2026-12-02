@@ -1,0 +1,753 @@
+{
+  "type" : "FeatureCollection",
+  "features" : [ {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph osm:node:10246432043 of 1 street vertices and 1 stops 1:6017. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.754874,18.654121],[73.754898,18.6542]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-751b"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph split_1029 of 2 street vertices and 1 stops 1:4614. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.738217,18.499405],[73.738217,18.499405],[73.738197,18.499399]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-751c"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph split_1245 of 2 street vertices and 1 stops 1:4762. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.76545,18.572906],[73.76545,18.572906],[73.765503,18.572901]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-751d"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph split_2313 of 2 street vertices and 1 stops 1:481. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.809191,18.559249],[73.809191,18.559249],[73.809196,18.559299]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-751e"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph split_777 of 2 street vertices and 1 stops 1:4424. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.835617,18.456369],[73.835617,18.456369],[73.835602,18.4564]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-751f"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph split_913 of 2 street vertices and 1 stops 1:4505. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.829639,18.527712],[73.829639,18.527712],[73.829697,18.5277]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7520"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph split_919 of 2 street vertices and 1 stops 1:4537. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.794681,18.507799],[73.794681,18.507799],[73.794701,18.507799]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7521"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph split_9159 of 2 street vertices and 1 stops 1:1949. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.790305,18.48948],[73.790305,18.48948],[73.790298,18.4895]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7522"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph split_9973 of 2 street vertices and 1 stops 1:2218. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.889389,18.661065],[73.889389,18.661065],[73.889408,18.661062]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7523"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph split_69 of 2 street vertices and 1 stops 1:3661. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.92375,18.472976],[73.92375,18.472976],[73.923698,18.473]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7524"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph split_7710 of 2 street vertices and 1 stops 1:1097. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.682452,18.590509],[73.682452,18.590509],[73.682404,18.5905]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7525"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph osm:node:2864316748 of 2 street vertices and 1 stops 1:1959. Edge changes: 0 to nothru, 0 to no walking, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.851641,18.514326],[73.85159,18.514318],[73.8517,18.514299]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7526"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph osm:node:2864316745 of 2 street vertices and 1 stops 1:1960. Edge changes: 0 to nothru, 0 to no walking, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.849109,18.514],[73.849171,18.514007],[73.849197,18.514]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7527"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph osm:node:2864316725 of 2 street vertices and 1 stops 1:115. Edge changes: 0 to nothru, 0 to no walking, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.819469,18.510363],[73.819574,18.510358],[73.819603,18.510401]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7528"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph split_7556 of 2 street vertices and 1 stops 2:METRO_CVC_A. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.857558,18.526951],[73.857558,18.526951],[73.857748,18.52672]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7529"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph split_7554 of 2 street vertices and 1 stops 2:METRO_CVC_P. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.856977,18.527036],[73.856977,18.527036],[73.856899,18.526786]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-752a"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph split_7510 of 2 street vertices and 1 stops 1:8894. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.793437,18.660177],[73.793437,18.660177],[73.793404,18.6602]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-752b"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph split_8776 of 2 street vertices and 1 stops 1:1677. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.87642,18.524263],[73.87642,18.524263],[73.876434,18.524307]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-752c"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph split_8823 of 2 street vertices and 1 stops 1:1731. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.828128,18.59568],[73.828128,18.59568],[73.828117,18.595701]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-752d"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph split_5128 of 2 street vertices and 1 stops 1:6520. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.763604,18.598164],[73.763604,18.598164],[73.763603,18.5982]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-752e"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph split_5506 of 2 street vertices and 1 stops 1:6810. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.839809,18.650425],[73.839809,18.650425],[73.839798,18.6504]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-752f"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph split_5577 of 2 street vertices and 1 stops 1:6827. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.829266,18.657494],[73.829266,18.657494],[73.8293,18.657499]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7530"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph split_5575 of 2 street vertices and 1 stops 1:6826. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.827925,18.658683],[73.827925,18.658683],[73.827904,18.658701]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7531"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph split_5799 of 2 street vertices and 1 stops 2:METRO_SGT. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.857231,18.499792],[73.857231,18.499792],[73.85746,18.499745]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7532"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph split_10654 of 2 street vertices and 1 stops 1:2882. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.959122,18.551546],[73.959122,18.551546],[73.959099,18.5516]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7533"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph split_10608 of 2 street vertices and 1 stops 1:2879. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.937594,18.553449],[73.937594,18.553449],[73.937599,18.553499]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7534"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph split_2780 of 2 street vertices and 1 stops 1:5077. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.903873,18.675881],[73.903873,18.675881],[73.903801,18.6759]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7535"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph split_10888 of 2 street vertices and 1 stops 1:3146. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.887413,18.439042],[73.887413,18.439042],[73.887398,18.4391]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7536"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph split_10851 of 2 street vertices and 1 stops 1:3129. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.891405,18.47346],[73.891405,18.47346],[73.891403,18.473499]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7537"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph split_10342 of 2 street vertices and 1 stops 1:2518. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.857286,18.496868],[73.857286,18.496868],[73.857239,18.496874]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7538"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph split_10006 of 2 street vertices and 1 stops 1:2235. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.910877,18.619105],[73.910877,18.619105],[73.910896,18.619101]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7539"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph split_3361 of 2 street vertices and 1 stops 1:879. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.812642,18.629037],[73.812642,18.629037],[73.812665,18.629032]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-753a"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph split_3031 of 2 street vertices and 1 stops 1:5106. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.766968,18.556792],[73.766968,18.556792],[73.766998,18.556801]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-753b"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph split_3042 of 2 street vertices and 1 stops 1:5113. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.767103,18.556402],[73.767103,18.556402],[73.767097,18.5564]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-753c"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph split_3788 of 2 street vertices and 1 stops 1:5351. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.802005,18.499731],[73.802005,18.499731],[73.802002,18.499701]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-753d"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph split_11118 of 2 street vertices and 1 stops 1:3261. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.914902,18.453396],[73.914902,18.453396],[73.914902,18.4534]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-753e"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph split_11056 of 2 street vertices and 1 stops 1:3246. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.8765,18.527047],[73.8765,18.527047],[73.876495,18.527079]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-753f"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph split_11000 of 2 street vertices and 1 stops 1:3201. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.909698,18.525037],[73.909698,18.525037],[73.909698,18.525]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7540"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph split_11027 of 2 street vertices and 1 stops 1:3232. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.899441,18.472396],[73.899441,18.472396],[73.899453,18.472372]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7541"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph split_11014 of 2 street vertices and 1 stops 1:3227. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.910517,18.463094],[73.910517,18.463094],[73.91049,18.463093]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7542"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph split_4864 of 2 street vertices and 1 stops 1:6322. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.802499,18.609455],[73.802499,18.609455],[73.802498,18.609501]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7543"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph split_4294 of 2 street vertices and 1 stops 1:5974. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.696873,18.604345],[73.696873,18.604345],[73.6968,18.604401]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7544"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph split_4296 of 2 street vertices and 1 stops 1:5973. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.69472,18.603141],[73.69472,18.603141],[73.694702,18.603201]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7545"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph split_4300 of 2 street vertices and 1 stops 1:5975. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.696297,18.609101],[73.696297,18.609101],[73.696297,18.608999]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7546"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph split_4310 of 2 street vertices and 1 stops 1:5980. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.708843,18.617185],[73.708843,18.617185],[73.7089,18.6171]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7547"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph split_4360 of 2 street vertices and 1 stops 1:6009. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.696404,18.609101],[73.696404,18.609101],[73.696404,18.6091]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7548"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph split_4324 of 2 street vertices and 1 stops 1:6000. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.719862,18.610073],[73.719862,18.610073],[73.719803,18.6101]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7549"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph split_4368 of 2 street vertices and 1 stops 1:6013. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.688789,18.604393],[73.688789,18.604393],[73.688797,18.604401]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-754a"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph split_4366 of 2 street vertices and 1 stops 1:6012. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.691295,18.603089],[73.691295,18.603089],[73.691299,18.6031]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-754b"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph split_4364 of 2 street vertices and 1 stops 1:6011. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.693001,18.602786],[73.693001,18.602786],[73.693001,18.6028]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-754c"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph split_4362 of 2 street vertices and 1 stops 1:6010. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.696895,18.6043],[73.696895,18.6043],[73.696899,18.6043]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-754d"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph split_4268 of 2 street vertices and 1 stops 1:5971. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.688946,18.604477],[73.688946,18.604477],[73.688904,18.6045]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-754e"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph split_4274 of 2 street vertices and 1 stops 1:5984. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.720108,18.610097],[73.720108,18.610097],[73.7201,18.6101]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-754f"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph split_4532 of 2 street vertices and 1 stops 1:6107. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.695001,18.513824],[73.695001,18.513824],[73.695,18.5138]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7550"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph osm:node:10226994620 of 3 street vertices and 1 stops 1:404. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.861035,18.499394],[73.861133,18.500107],[73.861133,18.500107],[73.861198,18.500099]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7551"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph osm:node:10214232475 of 3 street vertices and 1 stops 1:4495. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.853942,18.454359],[73.853954,18.454493],[73.853954,18.454493],[73.853916,18.454496]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7552"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph osm:node:8002073791 of 3 street vertices and 1 stops 1:4570. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[74.004278,18.584941],[74.0043,18.583128],[74.0043,18.583128],[74.004295,18.583128]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7553"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph osm:node:6275856032 of 3 street vertices and 1 stops 1:3778. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.932994,18.469077],[73.933096,18.469106],[73.933096,18.469106],[73.933098,18.469101]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7554"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph osm:node:8009529883 of 3 street vertices and 1 stops 1:2069. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[74.014133,18.602616],[74.013914,18.605214],[74.013914,18.605214],[74.013901,18.6052]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7555"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph osm:node:10978557659 of 3 street vertices and 1 stops 1:8594. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.774381,18.499294],[73.774211,18.499949],[73.774211,18.499949],[73.7742,18.5]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7556"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph osm:node:4333699161 of 3 street vertices and 1 stops 1:8714. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.819728,18.442806],[73.821988,18.443246],[73.821988,18.443246],[73.821999,18.443199]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7557"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph osm:node:10978160537 of 3 street vertices and 1 stops 1:8811. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.90707,18.56209],[73.907094,18.5623],[73.907094,18.5623],[73.907097,18.5623]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7558"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph osm:node:4458770675 of 3 street vertices and 1 stops 1:6540. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.765252,18.596025],[73.763801,18.596074],[73.763801,18.596074],[73.763802,18.5961]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7559"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph osm:node:10246087030 of 3 street vertices and 1 stops 1:6465. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.80747,18.662596],[73.807982,18.662511],[73.807982,18.662511],[73.807999,18.6626]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-755a"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph osm:node:10230937489 of 3 street vertices and 1 stops 1:6445. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.783206,18.609516],[73.782479,18.60965],[73.782479,18.60965],[73.782501,18.609699]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-755b"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph osm:node:13749122146 of 3 street vertices and 1 stops 1:6828. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.830746,18.656823],[73.830492,18.656504],[73.830492,18.656504],[73.830498,18.6565]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-755c"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph osm:node:4338058095 of 3 street vertices and 1 stops 1:7800. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.793842,18.438665],[73.79332,18.438588],[73.79332,18.438588],[73.793297,18.4387]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-755d"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph osm:node:13964163738 of 3 street vertices and 1 stops 1:2904. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.960698,18.554862],[73.961516,18.554648],[73.961516,18.554648],[73.961502,18.5546]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-755e"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph osm:node:10232614678 of 3 street vertices and 1 stops 1:3117. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.891418,18.457823],[73.8909,18.4578],[73.8909,18.4578],[73.8909,18.4578]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-755f"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph osm:node:7991623101 of 3 street vertices and 1 stops 1:3060. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.910628,18.529317],[73.91056,18.530407],[73.91056,18.530407],[73.9105,18.530399]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7560"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph osm:node:11001307772 of 3 street vertices and 1 stops 1:3071. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.905462,18.528725],[73.90601,18.528829],[73.90601,18.528829],[73.905998,18.5289]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7561"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph osm:node:10225654892 of 3 street vertices and 1 stops 1:2542. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.897986,18.536107],[73.897202,18.536104],[73.897202,18.536104],[73.897202,18.5361]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7562"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph osm:node:283166317 of 3 street vertices and 1 stops 1:2556. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.904847,18.539518],[73.904736,18.538895],[73.904736,18.538895],[73.904701,18.5389]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7563"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph osm:node:10973232840 of 3 street vertices and 1 stops 1:5105. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.763786,18.556272],[73.764191,18.555996],[73.764191,18.555996],[73.764297,18.556]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7564"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph osm:node:13271104284 of 3 street vertices and 1 stops 1:5785. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.857687,18.527114],[73.857715,18.527155],[73.857715,18.527155],[73.857803,18.5271]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7565"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph osm:node:12043517500 of 3 street vertices and 1 stops 1:3546. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.942082,18.457497],[73.942047,18.457293],[73.942047,18.457293],[73.942001,18.4573]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7566"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph osm:node:3747253085 of 3 street vertices and 1 stops 1:3520. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.933851,18.480641],[73.931297,18.480499],[73.931297,18.480499],[73.931297,18.480499]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7567"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph osm:node:10241728397 of 3 street vertices and 1 stops 1:3361. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.848589,18.534024],[73.84871,18.534779],[73.84871,18.534779],[73.848701,18.5348]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7568"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph osm:node:9572921060 of 4 street vertices and 1 stops 2:METRO_KWA. Edge changes: 0 to nothru, 0 to no walking, 4 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.827578,18.599063],[73.827054,18.600217],[73.827315,18.599641],[73.827315,18.599641],[73.827264,18.59962]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7569"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph osm:node:2868690861 of 4 street vertices and 1 stops 1:218. Edge changes: 0 to nothru, 0 to no walking, 4 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.824202,18.505604],[73.824202,18.505604],[73.824155,18.505592],[73.824232,18.505612],[73.824203,18.5056]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-756a"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph osm:node:10224875499 of 4 street vertices and 1 stops 1:4615. Edge changes: 0 to nothru, 0 to no walking, 4 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.741004,18.500567],[73.741004,18.500567],[73.741006,18.500568],[73.740898,18.500547],[73.740997,18.500601]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-756b"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph osm:node:9572650928 of 4 street vertices and 1 stops 2:METRO_AND. Edge changes: 0 to nothru, 0 to no walking, 4 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.814065,18.509633],[73.814065,18.509633],[73.813394,18.509556],[73.814719,18.509739],[73.814075,18.509572]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-756c"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph osm:node:2864316754 of 4 street vertices and 1 stops 1:345. Edge changes: 0 to nothru, 0 to no walking, 4 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.856712,18.518505],[73.856712,18.518505],[73.856633,18.518506],[73.856714,18.518505],[73.856713,18.518519]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-756d"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph osm:node:2864316721 of 4 street vertices and 1 stops 1:114. Edge changes: 0 to nothru, 0 to no walking, 4 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.817103,18.510093],[73.817103,18.510093],[73.817231,18.510126],[73.817097,18.510091],[73.817101,18.510099]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-756e"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph osm:node:10227733932 of 4 street vertices and 1 stops 1:8683. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.94313,18.487308],[73.943096,18.487117],[73.943096,18.487117],[73.943243,18.488221],[73.943087,18.487118]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-756f"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph osm:node:10230226229 of 4 street vertices and 1 stops 1:1366. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.920575,18.555101],[73.920777,18.555049],[73.920777,18.555049],[73.920688,18.555606],[73.920768,18.555019]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7570"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph osm:node:4458797502 of 4 street vertices and 1 stops 1:6541. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.764472,18.593646],[73.763299,18.593641],[73.763299,18.593641],[73.764493,18.593346],[73.763298,18.593599]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7571"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph osm:node:9572650817 of 4 street vertices and 1 stops 2:METRO_VNZ. Edge changes: 0 to nothru, 0 to no walking, 4 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.805885,18.507215],[73.804567,18.50708],[73.8052,18.507145],[73.8052,18.507145],[73.805195,18.507185]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7572"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph osm:node:9572921070 of 4 street vertices and 1 stops 2:METRO_STG. Edge changes: 0 to nothru, 0 to no walking, 4 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.815385,18.615025],[73.816221,18.614051],[73.815787,18.614557],[73.815787,18.614557],[73.815746,18.614525]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7573"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph osm:node:2864316781 of 4 street vertices and 1 stops 1:3529. Edge changes: 0 to nothru, 0 to no walking, 4 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.872071,18.524499],[73.872181,18.524513],[73.872101,18.524503],[73.872101,18.524503],[73.872101,18.5245]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7574"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph osm:node:10972436014 of 5 street vertices and 1 stops 1:3826. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.873657,18.475158],[73.873911,18.476102],[73.873911,18.476102],[73.873157,18.475257],[73.873569,18.474982],[73.8739,18.4761]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7575"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph osm:node:2282918116 of 5 street vertices and 1 stops 1:106759. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.78921,18.485931],[73.789188,18.486173],[73.789188,18.486173],[73.789434,18.484836],[73.789472,18.4851],[73.789227,18.486176]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7576"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph osm:node:8018040183 of 5 street vertices and 1 stops 1:8718. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.828042,18.438082],[73.828104,18.438093],[73.828104,18.438093],[73.828255,18.437362],[73.827491,18.437976],[73.828102,18.438101]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7577"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph osm:node:10214377418 of 5 street vertices and 1 stops 1:3175. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.871523,18.516445],[73.871525,18.5164],[73.871525,18.5164],[73.87178,18.516464],[73.871488,18.51662],[73.871498,18.516399]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7578"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph osm:node:10980457963 of 5 street vertices and 1 stops 1:3119. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.893238,18.446671],[73.89311,18.446747],[73.89311,18.446747],[73.893125,18.446422],[73.894207,18.44632],[73.893097,18.446699]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7579"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph osm:node:9890466404 of 5 street vertices and 1 stops 1:5424. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.8602,18.440665],[73.860084,18.440636],[73.860084,18.440636],[73.860668,18.440792],[73.860275,18.440393],[73.860085,18.440634]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-757a"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph osm:node:7986997606 of 6 street vertices and 1 stops 1:3823. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.883735,18.454631],[73.884309,18.454763],[73.884309,18.454763],[73.883266,18.454567],[73.882981,18.454715],[73.88309,18.454113],[73.8843,18.4548]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-757b"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph osm:node:12299193594 of 6 street vertices and 1 stops 1:9235. Edge changes: 0 to nothru, 0 to no walking, 14 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.885993,18.545127],[73.887307,18.545325],[73.887292,18.545392],[73.886654,18.545262],[73.886009,18.54506],[73.886654,18.545262],[73.886656,18.545257]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-757c"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph osm:node:13659225247 of 6 street vertices and 1 stops 1:1802. Edge changes: 0 to nothru, 0 to no walking, 14 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.859659,18.44756],[73.859559,18.447545],[73.859641,18.447515],[73.859644,18.447522],[73.859578,18.44759],[73.859644,18.447522],[73.859703,18.4475]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-757d"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph osm:node:10246423158 of 6 street vertices and 1 stops 1:6678. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.732858,18.634214],[73.73372,18.634046],[73.73372,18.634046],[73.732513,18.634514],[73.732359,18.634123],[73.732524,18.63428],[73.733723,18.634061]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-757e"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph osm:node:10174942971 of 6 street vertices and 1 stops 1:5366. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.84517,18.436138],[73.845349,18.43587],[73.845349,18.43587],[73.845048,18.436454],[73.845054,18.436307],[73.845015,18.436228],[73.845398,18.4359]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-757f"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph osm:node:12484151743 of 7 street vertices and 1 stops 1:3283. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.911446,18.574996],[73.911434,18.574896],[73.911434,18.574896],[73.91146,18.575078],[73.911561,18.575565],[73.910462,18.575663],[73.909852,18.575904],[73.9114,18.5749]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7580"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph osm:node:6724866404 of 9 street vertices and 1 stops 1:1643. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.858255,18.529379],[73.858561,18.529417],[73.858561,18.529417],[73.858582,18.529091],[73.858212,18.529133],[73.857531,18.529525],[73.857561,18.529145],[73.85706,18.52926],[73.857546,18.529081],[73.858562,18.52941]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7581"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph osm:node:6782053988 of 12 street vertices and 1 stops 1:5972. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.692595,18.60294],[73.691199,18.603198],[73.691199,18.603198],[73.695747,18.60346],[73.692599,18.602845],[73.693346,18.602851],[73.693351,18.602795],[73.69486,18.603074],[73.694873,18.603023],[73.695606,18.603298],[73.695625,18.603247],[73.694905,18.602795],[73.6912,18.603201]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7582"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph osm:node:7156078516 of 16 street vertices and 1 stops 1:5114. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.764201,18.560326],[73.764606,18.56037],[73.764606,18.56037],[73.764211,18.560399],[73.763881,18.560357],[73.763925,18.56067],[73.763893,18.560441],[73.763826,18.560363],[73.763617,18.56071],[73.763585,18.560482],[73.763573,18.560396],[73.763814,18.560257],[73.763222,18.560497],[73.76345,18.560469],[73.763448,18.56041],[73.763079,18.560097],[73.764603,18.5604]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7583"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph osm:node:7169831500 of 18 street vertices and 1 stops 1:1531. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[74.012826,18.575718],[74.01283,18.575001],[74.01283,18.575001],[74.012893,18.577028],[74.011964,18.576935],[74.013496,18.577029],[74.012918,18.577865],[74.01217,18.577895],[74.014299,18.577761],[74.012931,18.578406],[74.014126,18.577227],[74.014752,18.577435],[74.012945,18.57903],[74.013751,18.578372],[74.013013,18.580032],[74.014183,18.57851],[74.014576,18.579304],[74.012641,18.580189],[74.012802,18.575001]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7584"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Unlinked stops from pruned walk subgraph osm:node:10239740528 of 24 street vertices and 1 stops 1:4499. Edge changes: 0 to nothru, 0 to no walking, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.838437,18.498575],[73.838599,18.498568],[73.838599,18.498568],[73.838208,18.498584],[73.838205,18.498836],[73.83803,18.498583],[73.838226,18.498248],[73.838204,18.498939],[73.837848,18.498581],[73.838039,18.498238],[73.838202,18.499063],[73.837862,18.498942],[73.837662,18.49858],[73.837851,18.498252],[73.837666,18.498977],[73.837486,18.498578],[73.837669,18.498224],[73.83731,18.498577],[73.837488,18.499005],[73.83748,18.498224],[73.837126,18.498575],[73.837316,18.499005],[73.8373,18.498219],[73.837127,18.498221],[73.8386,18.4986]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7585"
+  } ]
+}

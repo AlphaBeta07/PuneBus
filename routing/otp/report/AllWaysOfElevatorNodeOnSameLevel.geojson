@@ -1,0 +1,11 @@
+{
+  "type" : "FeatureCollection",
+  "features" : [ {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "All ways connected to elevator node 11403064099 are on the same level. Level information is parsed from the level or layer tag and defaults to 0 without tag data. Please check whether the node is correctly modeled."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.908034,18.578998]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-6f41"
+  } ]
+}

@@ -1,0 +1,60 @@
+{
+  "type" : "FeatureCollection",
+  "features" : [ {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Elevator node 13762985538 has only one routable connection. This makes the elevator unusable. Please check whether the node is correctly modeled."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.853861,18.52284]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7820"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Elevator node 13762985537 has only one routable connection. This makes the elevator unusable. Please check whether the node is correctly modeled."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.853124,18.523101]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7821"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Elevator node 13811878568 has only one routable connection. This makes the elevator unusable. Please check whether the node is correctly modeled."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.905807,18.54509]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7822"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Elevator node 13696002705 has only one routable connection. This makes the elevator unusable. Please check whether the node is correctly modeled."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.872945,18.529941]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7823"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Elevator node 13762980562 has only one routable connection. This makes the elevator unusable. Please check whether the node is correctly modeled."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.820473,18.609466]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7824"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Elevator node 13762980531 has only one routable connection. This makes the elevator unusable. Please check whether the node is correctly modeled."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.833576,18.583417]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7825"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Elevator node 13811878567 has only one routable connection. This makes the elevator unusable. Please check whether the node is correctly modeled."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.906092,18.545003]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7826"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Elevator node 13762989301 has only one routable connection. This makes the elevator unusable. Please check whether the node is correctly modeled."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.802525,18.629567]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7827"
+  } ]
+}

@@ -1,0 +1,2587 @@
+{
+  "type" : "FeatureCollection",
+  "features" : [ {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:10222920609 containing vertex '{osm:node:10222920609 lat,lng=18.4588452,73.8601873}' at (73.860187, 18.458845) of 1 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.860187,18.458845]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e90"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:14308324094 containing vertex '{osm:node:14308324094 lat,lng=18.5196787,73.8148566}' at (73.814857, 18.519679) of 1 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.814857,18.519679]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e91"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:14308324060 containing vertex '{osm:node:14308324060 lat,lng=18.5190867,73.814843}' at (73.814843, 18.519087) of 1 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.814843,18.519087]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e92"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:5940603193 containing vertex '{osm:node:5940603193 lat,lng=18.450264,73.8631074}' at (73.863107, 18.450264) of 1 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.863107,18.450264]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e93"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:4643483790 containing vertex '{osm:node:4643483790 lat,lng=18.5054944,73.9303893}' at (73.930389, 18.505494) of 1 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.930389,18.505494]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e94"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:4643437785 containing vertex '{osm:node:4643437785 lat,lng=18.5097531,73.9295878}' at (73.929588, 18.509753) of 1 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.929588,18.509753]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e95"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:4605626249 containing vertex '{osm:node:4605626249 lat,lng=18.5464848,73.9173159}' at (73.917316, 18.546485) of 1 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.917316,18.546485]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e96"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:6223440421 containing vertex '{osm:node:6223440421 lat,lng=18.5190887,73.8148421}' at (73.814842, 18.519089) of 1 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.814842,18.519089]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e97"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:6223440417 containing vertex '{osm:node:6223440417 lat,lng=18.5196807,73.8148557}' at (73.814856, 18.519681) of 1 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.814856,18.519681]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e98"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:5260314678 containing vertex '{osm:node:5260314678 lat,lng=18.6601625,73.8077638}' at (73.807764, 18.660163) of 1 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.807764,18.660162]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e99"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:4648947164 containing vertex '{osm:node:4648947164 lat,lng=18.5144836,73.9308039}' at (73.930804, 18.514484) of 1 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.930804,18.514484]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e9a"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:14245000215 containing vertex '{osm:node:14245000215 lat,lng=18.4994529,73.9393117}' at (73.939312, 18.499453) of 1 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.939312,18.499453]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e9b"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:12098067652 containing vertex '{osm:node:12098067652 lat,lng=18.5943699,73.7962063}' at (73.796206, 18.594370) of 1 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.796206,18.59437]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e9c"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:9800579808 containing vertex '{osm:node:9800579808 lat,lng=18.5232475,73.7678542}' at (73.767854, 18.523248) of 1 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.767854,18.523248]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e9d"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:4639453298 containing vertex '{osm:node:4639453298 lat,lng=18.5118667,73.7909434}' at (73.790943, 18.511867) of 1 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.790943,18.511867]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e9e"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:5940735419 containing vertex '{osm:node:5940735419 lat,lng=18.487458,73.8746819}' at (73.874682, 18.487458) of 1 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.874682,18.487458]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e9f"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:12366135408 containing vertex '{osm:node:12366135408 lat,lng=18.5793293,73.9117963}' at (73.911796, 18.579329) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.911796,18.579329],[73.911636,18.579621]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7ea0"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:12366135414 containing vertex '{osm:node:12366135414 lat,lng=18.5794443,73.9110226}' at (73.911023, 18.579444) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.911023,18.579444],[73.910866,18.57975]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7ea1"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:12366135411 containing vertex '{osm:node:12366135411 lat,lng=18.5793911,73.9113802}' at (73.911380, 18.579391) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.91138,18.579391],[73.91125,18.579693]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7ea2"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:13048365981 containing vertex '{osm:node:13048365981 lat,lng=18.579569,73.9097617}' at (73.909762, 18.579569) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.909762,18.579569],[73.909613,18.579898]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7ea3"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:12366135418 containing vertex '{osm:node:12366135418 lat,lng=18.5795541,73.9102831}' at (73.910283, 18.579554) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.910283,18.579554],[73.910102,18.579857]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7ea4"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:12366135415 containing vertex '{osm:node:12366135415 lat,lng=18.5795024,73.910631}' at (73.910631, 18.579502) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.910631,18.579502],[73.910491,18.579805]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7ea5"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:12366135427 containing vertex '{osm:node:12366135427 lat,lng=18.579697,73.9089261}' at (73.908926, 18.579697) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.908926,18.579697],[73.908807,18.580051]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7ea6"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:13048365982 containing vertex '{osm:node:13048365982 lat,lng=18.5796309,73.9093575}' at (73.909358, 18.579631) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.909357,18.579631],[73.909174,18.579991]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7ea7"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:12366135431 containing vertex '{osm:node:12366135431 lat,lng=18.5797604,73.9082332}' at (73.908233, 18.579760) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.908233,18.57976],[73.908023,18.580158]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7ea8"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:12366135430 containing vertex '{osm:node:12366135430 lat,lng=18.5797505,73.9085497}' at (73.908550, 18.579751) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.90855,18.57975],[73.908415,18.580107]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7ea9"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:12047629061 containing vertex '{osm:node:12047629061 lat,lng=18.5844214,73.6877695}' at (73.687770, 18.584421) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.68777,18.584421],[73.687779,18.584454]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7eaa"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:8024177850 containing vertex '{osm:node:8024177850 lat,lng=18.4957402,74.1390031}' at (74.139003, 18.495740) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 2 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[74.139003,18.49574],[74.140444,18.495781]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7eab"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:8932788622 containing vertex '{osm:node:8932788622 lat,lng=18.6696367,73.8034728}' at (73.803473, 18.669637) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.803473,18.669637],[73.803573,18.669586]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7eac"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:4650408248 containing vertex '{osm:node:4650408248 lat,lng=18.4923485,73.9919407}' at (73.991941, 18.492349) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 4 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.991941,18.492348],[73.991489,18.492625]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7ead"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:9572921114 containing vertex '{osm:node:9572921114 lat,lng=18.5916594,73.8308324}' at (73.830832, 18.591659) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.830832,18.591659],[73.831362,18.590508]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7eae"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:9572921069 containing vertex '{osm:node:9572921069 lat,lng=18.6139829,73.8161332}' at (73.816133, 18.613983) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.816133,18.613983],[73.815297,18.614957]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7eaf"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:9572921071 containing vertex '{osm:node:9572921071 lat,lng=18.6087692,73.8204798}' at (73.820480, 18.608769) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.82048,18.608769],[73.819642,18.609742]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7eb0"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:9572921080 containing vertex '{osm:node:9572921080 lat,lng=18.5917026,73.8309367}' at (73.830937, 18.591703) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.830937,18.591703],[73.831467,18.590551]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7eb1"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:9572921111 containing vertex '{osm:node:9572921111 lat,lng=18.5990207,73.827473}' at (73.827473, 18.599021) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.827473,18.599021],[73.826949,18.600175]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7eb2"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:9572921107 containing vertex '{osm:node:9572921107 lat,lng=18.6288661,73.8037411}' at (73.803741, 18.628866) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.803741,18.628866],[73.802913,18.629847]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7eb3"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:9572921103 containing vertex '{osm:node:9572921103 lat,lng=18.6088374,73.820568}' at (73.820568, 18.608837) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.820568,18.608837],[73.81973,18.609811]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7eb4"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:9572921033 containing vertex '{osm:node:9572921033 lat,lng=18.6287987,73.8036523}' at (73.803652, 18.628799) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.803652,18.628799],[73.802824,18.629779]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7eb5"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:11035186396 containing vertex '{osm:node:11035186396 lat,lng=18.5077392,73.7984008}' at (73.798401, 18.507739) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.798401,18.507739],[73.798507,18.507724]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7eb6"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:11061322983 containing vertex '{osm:node:11061322983 lat,lng=18.7729263,73.5772329}' at (73.577233, 18.772926) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 2 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.577233,18.772926],[73.580081,18.777897]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7eb7"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:4704871315 containing vertex '{osm:node:4704871315 lat,lng=18.5310019,73.8068764}' at (73.806876, 18.531002) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 2 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.806876,18.531002],[73.810679,18.528989]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7eb8"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:4704871093 containing vertex '{osm:node:4704871093 lat,lng=18.5367013,73.8001601}' at (73.800160, 18.536701) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 2 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.80016,18.536701],[73.79948,18.53703]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7eb9"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:4704871118 containing vertex '{osm:node:4704871118 lat,lng=18.5352558,73.7966263}' at (73.796626, 18.535256) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 2 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.796626,18.535256],[73.796754,18.53489]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7eba"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:11575623928 containing vertex '{osm:node:11575623928 lat,lng=18.5928034,73.8167298}' at (73.816730, 18.592803) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.81673,18.592803],[73.818037,18.592883]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7ebb"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:8002621107 containing vertex '{osm:node:8002621107 lat,lng=18.6610726,73.7307043}' at (73.730704, 18.661073) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 2 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.730704,18.661073],[73.731278,18.661075]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7ebc"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:14381102634 containing vertex '{osm:node:14381102634 lat,lng=18.5419847,73.9043952}' at (73.904395, 18.541985) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.904395,18.541985],[73.90475,18.541923]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7ebd"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:13958011037 containing vertex '{osm:node:13958011037 lat,lng=18.544771,73.8236124}' at (73.823612, 18.544771) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.823612,18.544771],[73.826454,18.542652]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7ebe"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:4637208096 containing vertex '{osm:node:4637208096 lat,lng=18.5137293,73.9216972}' at (73.921697, 18.513729) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.921697,18.513729],[73.920595,18.51498]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7ebf"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:10246048671 containing vertex '{osm:node:10246048671 lat,lng=18.5744366,73.9309237}' at (73.930924, 18.574437) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 2 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.930924,18.574437],[73.930993,18.575267]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7ec0"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:2183045436 containing vertex '{osm:node:2183045436 lat,lng=18.6756874,73.70668}' at (73.706680, 18.675687) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 4 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.70668,18.675687],[73.706442,18.673277]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7ec1"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:2870389577 containing vertex '{osm:node:2870389577 lat,lng=18.5075607,73.7999369}' at (73.799937, 18.507561) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.799937,18.507561],[73.79983,18.507576]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7ec2"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:2870389579 containing vertex '{osm:node:2870389579 lat,lng=18.5079051,73.7970949}' at (73.797095, 18.507905) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.797095,18.507905],[73.797012,18.507913]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7ec3"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:2870389581 containing vertex '{osm:node:2870389581 lat,lng=18.5080208,73.7957389}' at (73.795739, 18.508021) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.795739,18.508021],[73.795662,18.508022]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7ec4"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:2870389576 containing vertex '{osm:node:2870389576 lat,lng=18.5073491,73.7992646}' at (73.799265, 18.507349) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.799265,18.507349],[73.799339,18.507345]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7ec5"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:2870389593 containing vertex '{osm:node:2870389593 lat,lng=18.5174738,73.8562943}' at (73.856294, 18.517474) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.856294,18.517474],[73.856294,18.517528]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7ec6"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:2870389595 containing vertex '{osm:node:2870389595 lat,lng=18.5184361,73.8563057}' at (73.856306, 18.518436) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.856306,18.518436],[73.85631,18.518357]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7ec7"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:2870389583 containing vertex '{osm:node:2870389583 lat,lng=18.5134375,73.8443519}' at (73.844352, 18.513438) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.844352,18.513437],[73.844382,18.513475]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7ec8"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:2870389585 containing vertex '{osm:node:2870389585 lat,lng=18.5158155,73.8466741}' at (73.846674, 18.515816) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.846674,18.515815],[73.84672,18.515831]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7ec9"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:2870389587 containing vertex '{osm:node:2870389587 lat,lng=18.5162515,73.8490617}' at (73.849062, 18.516252) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.849062,18.516251],[73.849111,18.516253]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7eca"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:2870389592 containing vertex '{osm:node:2870389592 lat,lng=18.516468,73.8530921}' at (73.853092, 18.516468) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.853092,18.516468],[73.85313,18.516466]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7ecb"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:2870389589 containing vertex '{osm:node:2870389589 lat,lng=18.5163678,73.8530754}' at (73.853075, 18.516368) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.853075,18.516368],[73.853113,18.516368]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7ecc"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:2870389553 containing vertex '{osm:node:2870389553 lat,lng=18.5044228,73.8040034}' at (73.804003, 18.504423) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.804003,18.504423],[73.803954,18.504423]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7ecd"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:2870389556 containing vertex '{osm:node:2870389556 lat,lng=18.5069608,73.8042176}' at (73.804218, 18.506961) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.804218,18.506961],[73.804312,18.506966]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7ece"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:7999498681 containing vertex '{osm:node:7999498681 lat,lng=18.3606825,73.8394699}' at (73.839470, 18.360683) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 2 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.83947,18.360682],[73.836977,18.357501]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7ecf"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:11436625764 containing vertex '{osm:node:11436625764 lat,lng=18.5443278,73.7807976}' at (73.780798, 18.544328) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.780798,18.544328],[73.780847,18.544314]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7ed0"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:11982446666 containing vertex '{osm:node:11982446666 lat,lng=18.5288808,73.7465959}' at (73.746596, 18.528881) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.746596,18.528881],[73.745096,18.530461]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7ed1"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:10222895352 containing vertex '{osm:node:10222895352 lat,lng=18.4976125,73.8323872}' at (73.832387, 18.497613) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.832387,18.497612],[73.832461,18.497543]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7ed2"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:11927396054 containing vertex '{osm:node:11927396054 lat,lng=18.5740035,74.0203592}' at (74.020359, 18.574004) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[74.020359,18.574003],[74.019943,18.57474]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7ed3"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:12651969237 containing vertex '{osm:node:12651969237 lat,lng=18.5253846,73.7302244}' at (73.730224, 18.525385) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.730224,18.525385],[73.732466,18.525545]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7ed4"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:12651969242 containing vertex '{osm:node:12651969242 lat,lng=18.5255941,73.7324762}' at (73.732476, 18.525594) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.732476,18.525594],[73.730201,18.525418]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7ed5"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:8020942543 containing vertex '{osm:node:8020942543 lat,lng=18.4687663,74.141619}' at (74.141619, 18.468766) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 2 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[74.141619,18.468766],[74.139329,18.466522]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7ed6"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:7468767192 containing vertex '{osm:node:7468767192 lat,lng=18.3587306,73.9980429}' at (73.998043, 18.358731) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 2 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.998043,18.358731],[73.998547,18.360044]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7ed7"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:11118542829 containing vertex '{osm:node:11118542829 lat,lng=18.3598934,73.9382453}' at (73.938245, 18.359893) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 2 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.938245,18.359893],[73.937251,18.361441]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7ed8"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:2288801730 containing vertex '{osm:node:2288801730 lat,lng=18.3627151,73.9309627}' at (73.930963, 18.362715) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 2 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.930963,18.362715],[73.93016,18.359638]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7ed9"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:13602977725 containing vertex '{osm:node:13602977725 lat,lng=18.5292011,73.8707521}' at (73.870752, 18.529201) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.870752,18.529201],[73.870731,18.529498]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7eda"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:13624469594 containing vertex '{osm:node:13624469594 lat,lng=18.6462503,73.7753827}' at (73.775383, 18.646250) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.775383,18.64625],[73.775386,18.646207]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7edb"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:5977722800 containing vertex '{osm:node:5977722800 lat,lng=18.4864167,73.5826086}' at (73.582609, 18.486417) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 2 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.582609,18.486417],[73.586129,18.482675]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7edc"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:11054889019 containing vertex '{osm:node:11054889019 lat,lng=18.7815755,73.5892847}' at (73.589285, 18.781576) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 2 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.589285,18.781575],[73.589177,18.779261]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7edd"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:10976428133 containing vertex '{osm:node:10976428133 lat,lng=18.6200307,73.7269779}' at (73.726978, 18.620031) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 2 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.726978,18.620031],[73.729213,18.61907]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7ede"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:8001969684 containing vertex '{osm:node:8001969684 lat,lng=18.5112683,74.1406579}' at (74.140658, 18.511268) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 2 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[74.140658,18.511268],[74.137706,18.509428]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7edf"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:8020854890 containing vertex '{osm:node:8020854890 lat,lng=18.4803548,74.1440174}' at (74.144017, 18.480355) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 2 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[74.144017,18.480355],[74.139752,18.480044]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7ee0"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:10246432043 containing vertex '{osm:node:10246432043 lat,lng=18.6541215,73.7548739}' at (73.754874, 18.654122) of 1 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.754874,18.654121],[73.754898,18.6542]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7ee1"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:10821614068 containing vertex '{osm:node:10821614068 lat,lng=18.5789001,73.9084074}' at (73.908407, 18.578900) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 2 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.908407,18.5789],[73.908341,18.578545]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7ee2"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:12451107569 containing vertex '{osm:node:12451107569 lat,lng=18.662574,73.7161685}' at (73.716169, 18.662574) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.716168,18.662574],[73.716728,18.662447]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7ee3"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:14106783692 containing vertex '{osm:node:14106783692 lat,lng=18.4925438,73.8396346}' at (73.839635, 18.492544) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.839635,18.492544],[73.839793,18.492467]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7ee4"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:2868690842 containing vertex '{osm:node:2868690842 lat,lng=18.4949448,73.8134008}' at (73.813401, 18.494945) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.813401,18.494945],[73.813389,18.494865]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7ee5"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:2868690846 containing vertex '{osm:node:2868690846 lat,lng=18.4958025,73.8132895}' at (73.813290, 18.495803) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.813289,18.495802],[73.813274,18.495732]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7ee6"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:2868690851 containing vertex '{osm:node:2868690851 lat,lng=18.5017075,73.8151658}' at (73.815166, 18.501708) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.815166,18.501707],[73.815095,18.501669]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7ee7"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:2868690847 containing vertex '{osm:node:2868690847 lat,lng=18.4992433,73.8138208}' at (73.813821, 18.499243) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.813821,18.499243],[73.813822,18.499301]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7ee8"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:2868690855 containing vertex '{osm:node:2868690855 lat,lng=18.5035653,73.8203637}' at (73.820364, 18.503565) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.820364,18.503565],[73.820311,18.503526]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7ee9"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:2868690853 containing vertex '{osm:node:2868690853 lat,lng=18.502393,73.8165333}' at (73.816533, 18.502393) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.816533,18.502393],[73.816454,18.502376]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7eea"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:2868690857 containing vertex '{osm:node:2868690857 lat,lng=18.5037223,73.8201012}' at (73.820101, 18.503722) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.820101,18.503722],[73.820054,18.503687]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7eeb"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:2868690859 containing vertex '{osm:node:2868690859 lat,lng=18.5053876,73.8243426}' at (73.824343, 18.505388) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.824343,18.505388],[73.824429,18.505412]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7eec"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:2868690866 containing vertex '{osm:node:2868690866 lat,lng=18.5091619,73.8217084}' at (73.821708, 18.509162) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.821708,18.509162],[73.821757,18.509103]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7eed"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:2868690863 containing vertex '{osm:node:2868690863 lat,lng=18.5070642,73.8284444}' at (73.828444, 18.507064) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.828444,18.507064],[73.82852,18.507099]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7eee"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:2273609138 containing vertex '{osm:node:2273609138 lat,lng=18.5230403,73.8614765}' at (73.861477, 18.523040) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.861476,18.52304],[73.861618,18.523041]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7eef"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:6466465444 containing vertex '{osm:node:6466465444 lat,lng=18.7802867,73.745879}' at (73.745879, 18.780287) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 2 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.745879,18.780287],[73.745567,18.777209]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7ef0"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:9572650826 containing vertex '{osm:node:9572650826 lat,lng=18.5084405,73.8226154}' at (73.822615, 18.508441) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.822615,18.50844],[73.821773,18.509409]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7ef1"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:9572650841 containing vertex '{osm:node:9572650841 lat,lng=18.5071661,73.8045553}' at (73.804555, 18.507166) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.804555,18.507166],[73.805869,18.507302]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7ef2"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:9572650864 containing vertex '{osm:node:9572650864 lat,lng=18.5094312,73.8134085}' at (73.813409, 18.509431) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.813408,18.509431],[73.814744,18.509616]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7ef3"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:9572650883 containing vertex '{osm:node:9572650883 lat,lng=18.5117436,73.837424}' at (73.837424, 18.511744) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.837424,18.511744],[73.838606,18.51234]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7ef4"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:9572650820 containing vertex '{osm:node:9572650820 lat,lng=18.5083605,73.822513}' at (73.822513, 18.508361) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.822513,18.50836],[73.821671,18.509329]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7ef5"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:12658140766 containing vertex '{osm:node:12658140766 lat,lng=18.779863,73.869601}' at (73.869601, 18.779863) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 2 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.869601,18.779863],[73.869871,18.781803]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7ef6"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:10243761320 containing vertex '{osm:node:10243761320 lat,lng=18.5154491,73.8079095}' at (73.807910, 18.515449) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.807909,18.515449],[73.807911,18.515495]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7ef7"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:8065901345 containing vertex '{osm:node:8065901345 lat,lng=18.7771455,74.0200199}' at (74.020020, 18.777146) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 2 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[74.02002,18.777145],[74.023155,18.782928]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7ef8"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:5331697478 containing vertex '{osm:node:5331697478 lat,lng=18.4625911,73.8893405}' at (73.889341, 18.462591) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 4 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.889341,18.462591],[73.889546,18.46268]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7ef9"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:5435469432 containing vertex '{osm:node:5435469432 lat,lng=18.7787602,73.5948814}' at (73.594881, 18.778760) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 2 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.594881,18.77876],[73.593417,18.78025]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7efa"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:3644246183 containing vertex '{osm:node:3644246183 lat,lng=18.5513221,73.7991867}' at (73.799187, 18.551322) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.799187,18.551322],[73.798974,18.551911]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7efb"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:2279233371 containing vertex '{osm:node:2279233371 lat,lng=18.4996525,73.8134475}' at (73.813448, 18.499653) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.813447,18.499652],[73.813608,18.500119]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7efc"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:2279233544 containing vertex '{osm:node:2279233544 lat,lng=18.5073796,73.8290497}' at (73.829050, 18.507380) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.82905,18.50738],[73.828976,18.507345]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7efd"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:12658025181 containing vertex '{osm:node:12658025181 lat,lng=18.7798814,73.8316655}' at (73.831666, 18.779881) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 2 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.831665,18.779881],[73.83171,18.780266]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7efe"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:2864316741 containing vertex '{osm:node:2864316741 lat,lng=18.5135721,73.8506001}' at (73.850600, 18.513572) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.8506,18.513572],[73.850665,18.513581]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7eff"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:2864316740 containing vertex '{osm:node:2864316740 lat,lng=18.5135502,73.8410682}' at (73.841068, 18.513550) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.841068,18.51355],[73.841004,18.513496]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f00"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:2864316737 containing vertex '{osm:node:2864316737 lat,lng=18.5133009,73.8411443}' at (73.841144, 18.513301) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.841144,18.513301],[73.841239,18.513368]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f01"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:2864316749 containing vertex '{osm:node:2864316749 lat,lng=18.5148588,73.8536944}' at (73.853694, 18.514859) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.853694,18.514859],[73.853693,18.514919]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f02"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:2864316743 containing vertex '{osm:node:2864316743 lat,lng=18.5136749,73.84614}' at (73.846140, 18.513675) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.84614,18.513675],[73.8462,18.513691]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f03"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:2864316757 containing vertex '{osm:node:2864316757 lat,lng=18.5188017,73.8601304}' at (73.860130, 18.518802) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.86013,18.518802],[73.860203,18.518837]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f04"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:2864316751 containing vertex '{osm:node:2864316751 lat,lng=18.5156423,73.8566133}' at (73.856613, 18.515642) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.856613,18.515642],[73.856719,18.515654]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f05"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:2864316756 containing vertex '{osm:node:2864316756 lat,lng=18.5186025,73.8566389}' at (73.856639, 18.518603) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.856639,18.518603],[73.856572,18.518603]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f06"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:2864316759 containing vertex '{osm:node:2864316759 lat,lng=18.5189064,73.8600746}' at (73.860075, 18.518906) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.860075,18.518906],[73.86014,18.518936]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f07"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:2864316761 containing vertex '{osm:node:2864316761 lat,lng=18.5194342,73.8646013}' at (73.864601, 18.519434) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.864601,18.519434],[73.864556,18.519436]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f08"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:2864316767 containing vertex '{osm:node:2864316767 lat,lng=18.5196361,73.8544509}' at (73.854451, 18.519636) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.854451,18.519636],[73.85445,18.519699]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f09"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:2864316771 containing vertex '{osm:node:2864316771 lat,lng=18.5205122,73.8675947}' at (73.867595, 18.520512) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.867595,18.520512],[73.86765,18.520434]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f0a"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:2864316701 containing vertex '{osm:node:2864316701 lat,lng=18.5072761,73.8233024}' at (73.823302, 18.507276) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.823302,18.507276],[73.82324,18.507356]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f0b"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:2864316709 containing vertex '{osm:node:2864316709 lat,lng=18.5091512,73.8320089}' at (73.832009, 18.509151) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.832009,18.509151],[73.832074,18.509183]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f0c"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:2864316703 containing vertex '{osm:node:2864316703 lat,lng=18.507643,73.8079398}' at (73.807940, 18.507643) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.80794,18.507643],[73.808001,18.507675]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f0d"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:2864316708 containing vertex '{osm:node:2864316708 lat,lng=18.5088746,73.8320292}' at (73.832029, 18.508875) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.832029,18.508875],[73.831961,18.50884]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f0e"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:2864316705 containing vertex '{osm:node:2864316705 lat,lng=18.5083814,73.8096753}' at (73.809675, 18.508381) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.809675,18.508381],[73.809759,18.50839]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f0f"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:2864316717 containing vertex '{osm:node:2864316717 lat,lng=18.5097941,73.8143536}' at (73.814354, 18.509794) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.814354,18.509794],[73.814448,18.509812]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f10"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:2864316713 containing vertex '{osm:node:2864316713 lat,lng=18.5094711,73.8144234}' at (73.814423, 18.509471) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.814423,18.509471],[73.814516,18.509489]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f11"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:2864316726 containing vertex '{osm:node:2864316726 lat,lng=18.5105685,73.8348392}' at (73.834839, 18.510569) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.834839,18.510569],[73.834781,18.51054]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f12"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:2864316720 containing vertex '{osm:node:2864316720 lat,lng=18.5101224,73.82107}' at (73.821070, 18.510122) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.82107,18.510122],[73.821012,18.510169]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f13"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:2864316733 containing vertex '{osm:node:2864316733 lat,lng=18.5129321,73.8447529}' at (73.844753, 18.512932) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.844753,18.512932],[73.844804,18.512939]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f14"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:2864316727 containing vertex '{osm:node:2864316727 lat,lng=18.5103918,73.8350187}' at (73.835019, 18.510392) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.835019,18.510392],[73.835131,18.510443]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f15"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:2864316732 containing vertex '{osm:node:2864316732 lat,lng=18.5123426,73.8389386}' at (73.838939, 18.512343) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.838939,18.512343],[73.838835,18.51229]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f16"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:2864316729 containing vertex '{osm:node:2864316729 lat,lng=18.5109161,73.8184492}' at (73.818449, 18.510916) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.818449,18.510916],[73.818533,18.510942]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f17"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:2864316814 containing vertex '{osm:node:2864316814 lat,lng=18.5275688,73.8730293}' at (73.873029, 18.527569) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.873029,18.527569],[73.872909,18.5277]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f18"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:14334230168 containing vertex '{osm:node:14334230168 lat,lng=18.5943186,73.7090364}' at (73.709036, 18.594319) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.709036,18.594319],[73.70908,18.594247]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f19"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:1225169828 containing vertex '{osm:node:1225169828 lat,lng=18.5348339,73.9483278}' at (73.948328, 18.534834) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 2 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.948328,18.534834],[73.947852,18.532736]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f1a"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:4704871131 containing vertex '{osm:node:4704871131 lat,lng=18.5375081,73.7975839}' at (73.797584, 18.537508) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 2 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.797584,18.537508],[73.798376,18.537805]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f1b"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:10241635623 containing vertex '{osm:node:10241635623 lat,lng=18.5368543,73.7966683}' at (73.796668, 18.536854) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 2 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.796668,18.536854],[73.796663,18.537459]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f1c"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:5435479616 containing vertex '{osm:node:5435479616 lat,lng=18.7814341,73.5930606}' at (73.593061, 18.781434) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 2 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.593061,18.781434],[73.589761,18.780565]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f1d"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:1225169827 containing vertex '{osm:node:1225169827 lat,lng=18.5349716,73.9478665}' at (73.947867, 18.534972) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 2 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.947867,18.534972],[73.947598,18.533604]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f1e"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:7153001882 containing vertex '{osm:node:7153001882 lat,lng=18.519984,73.9253333}' at (73.925333, 18.519984) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 4 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.925333,18.519984],[73.924746,18.520315]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f1f"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:10244197335 containing vertex '{osm:node:10244197335 lat,lng=18.5347347,73.9492542}' at (73.949254, 18.534735) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 2 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.949254,18.534735],[73.948808,18.532677]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f20"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:13762980561 containing vertex '{osm:node:13762980561 lat,lng=18.6092793,73.8202345}' at (73.820235, 18.609279) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.820234,18.609279],[73.820473,18.609466]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f21"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:2211339813 containing vertex '{osm:node:2211339813 lat,lng=18.7121688,73.6500218}' at (73.650022, 18.712169) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 2 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.650022,18.712169],[73.648519,18.712837]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f22"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:7183440609 containing vertex '{osm:node:7183440609 lat,lng=18.6304726,73.6547508}' at (73.654751, 18.630473) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.654751,18.630473],[73.657401,18.630371]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f23"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:3987151770 containing vertex '{osm:node:3987151770 lat,lng=18.5499331,73.7816513}' at (73.781651, 18.549933) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 2 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.781651,18.549933],[73.782298,18.54977]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f24"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:7986554032 containing vertex '{osm:node:7986554032 lat,lng=18.5350288,73.9477521}' at (73.947752, 18.535029) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 2 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.947752,18.535029],[73.947589,18.534227]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f25"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:7986554030 containing vertex '{osm:node:7986554030 lat,lng=18.5350698,73.9473919}' at (73.947392, 18.535070) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 2 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.947392,18.53507],[73.947156,18.534173]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f26"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:9837851222 containing vertex '{osm:node:9837851222 lat,lng=18.5407214,73.6791953}' at (73.679195, 18.540721) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.679195,18.540721],[73.678019,18.5413]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f27"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:9837847725 containing vertex '{osm:node:9837847725 lat,lng=18.5411588,73.6779982}' at (73.677998, 18.541159) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 4 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.677998,18.541159],[73.678954,18.54252]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f28"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:2680535713 containing vertex '{osm:node:2680535713 lat,lng=18.6031735,73.8253911}' at (73.825391, 18.603174) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 1 to no traversal, 1 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.825391,18.603174],[73.825252,18.603496]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f29"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:9189822068 containing vertex '{osm:node:9189822068 lat,lng=18.4956683,73.8102544}' at (73.810254, 18.495668) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.810254,18.495668],[73.810329,18.495643]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f2a"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:12147837612 containing vertex '{osm:node:12147837612 lat,lng=18.6514014,73.7617426}' at (73.761743, 18.651401) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.761743,18.651401],[73.761646,18.651277]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f2b"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:13955583359 containing vertex '{osm:node:13955583359 lat,lng=18.5280977,73.8736587}' at (73.873659, 18.528098) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.873659,18.528098],[73.873553,18.527925]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f2c"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:10243824359 containing vertex '{osm:node:10243824359 lat,lng=18.6179698,73.8077196}' at (73.807720, 18.617970) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 2 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.80772,18.61797],[73.810531,18.616059]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f2d"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:2279233556 containing vertex '{osm:node:2279233556 lat,lng=18.5082157,73.8285031}' at (73.828503, 18.508216) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.828503,18.508216],[73.828491,18.508134]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f2e"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:4704871144 containing vertex '{osm:node:4704871144 lat,lng=18.5355878,73.8031262}' at (73.803126, 18.535588) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 2 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.803126,18.535588],[73.803612,18.535685]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f2f"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:2864314894 containing vertex '{osm:node:2864314894 lat,lng=18.5001571,73.8047761}' at (73.804776, 18.500157) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.804776,18.500157],[73.804775,18.500095]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f30"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:2864314892 containing vertex '{osm:node:2864314892 lat,lng=18.4964096,73.8018837}' at (73.801884, 18.496410) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.801884,18.49641],[73.80188,18.496362]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f31"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:2864314891 containing vertex '{osm:node:2864314891 lat,lng=18.4963833,73.8021396}' at (73.802140, 18.496383) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.80214,18.496383],[73.80214,18.496343]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f32"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:2864314900 containing vertex '{osm:node:2864314900 lat,lng=18.5070029,73.8238987}' at (73.823899, 18.507003) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.823899,18.507003],[73.823957,18.506941]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f33"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:11054734938 containing vertex '{osm:node:11054734938 lat,lng=18.3590768,73.7194096}' at (73.719410, 18.359077) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 2 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.71941,18.359077],[73.721641,18.360044]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f34"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:11760955712 containing vertex '{osm:node:11760955712 lat,lng=18.4569323,74.0026555}' at (74.002656, 18.456932) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[74.002656,18.456932],[74.002442,18.457324]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f35"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:13645185037 containing vertex '{osm:node:13645185037 lat,lng=18.5496549,73.8459036}' at (73.845904, 18.549655) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.845904,18.549655],[73.845588,18.550906]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f36"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:13645185035 containing vertex '{osm:node:13645185035 lat,lng=18.5496836,73.8460304}' at (73.846030, 18.549684) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.84603,18.549684],[73.845714,18.550935]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f37"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:4643486629 containing vertex '{osm:node:4643486629 lat,lng=18.508807,73.928229}' at (73.928229, 18.508807) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 4 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.928229,18.508807],[73.927826,18.508872]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f38"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:10246254342 containing vertex '{osm:node:10246254342 lat,lng=18.5248024,73.8747743}' at (73.874774, 18.524802) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.874774,18.524802],[73.874814,18.524807]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f39"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:10246254372 containing vertex '{osm:node:10246254372 lat,lng=18.5247943,73.8779864}' at (73.877986, 18.524794) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.877986,18.524794],[73.877935,18.524802]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f3a"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:7981120398 containing vertex '{osm:node:7981120398 lat,lng=18.5727083,73.9303573}' at (73.930357, 18.572708) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 2 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.930357,18.572708],[73.930972,18.572162]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f3b"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:8024779258 containing vertex '{osm:node:8024779258 lat,lng=18.4896435,74.1401978}' at (74.140198, 18.489644) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 2 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[74.140198,18.489643],[74.139679,18.489725]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f3c"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:10244113790 containing vertex '{osm:node:10244113790 lat,lng=18.5308,73.8063169}' at (73.806317, 18.530800) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 2 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.806317,18.5308],[73.806496,18.53078]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f3d"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:7146055762 containing vertex '{osm:node:7146055762 lat,lng=18.5693498,73.9664626}' at (73.966463, 18.569350) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 2 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.966463,18.56935],[73.966396,18.569431]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f3e"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:9975638166 containing vertex '{osm:node:9975638166 lat,lng=18.4441235,73.8008083}' at (73.800808, 18.444124) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.800808,18.444123],[73.799903,18.446261]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f3f"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:11035258205 containing vertex '{osm:node:11035258205 lat,lng=18.5071799,73.8040087}' at (73.804009, 18.507180) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.804009,18.50718],[73.803915,18.507174]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f40"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:5940735450 containing vertex '{osm:node:5940735450 lat,lng=18.4966028,73.8768781}' at (73.876878, 18.496603) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.876878,18.496603],[73.876712,18.496682]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f41"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:8024177937 containing vertex '{osm:node:8024177937 lat,lng=18.4860795,74.1406078}' at (74.140608, 18.486080) of 2 street vertices and 0 stops. Edge changes: 0 to nothru, 2 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[74.140608,18.486079],[74.138138,18.485838]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f42"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:2308949830 containing vertex '{osm:node:2308949830 lat,lng=18.7515188,73.8041889}' at (73.804189, 18.751519) of 3 street vertices and 0 stops. Edge changes: 0 to nothru, 8 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.804189,18.751519],[73.802578,18.75019],[73.802677,18.749802]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f43"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph split_1029 containing vertex '{split_1029 lat,lng=18.49940520681065,73.73821720947572}' at (73.738217, 18.499405) of 2 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.738217,18.499405],[73.738217,18.499405],[73.738197,18.499399]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f44"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph split_1245 containing vertex '{split_1245 lat,lng=18.572906420115363,73.76545021944176}' at (73.765450, 18.572906) of 2 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.76545,18.572906],[73.76545,18.572906],[73.765503,18.572901]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f45"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph split_2313 containing vertex '{split_2313 lat,lng=18.559249,73.809191}' at (73.809191, 18.559249) of 2 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.809191,18.559249],[73.809191,18.559249],[73.809196,18.559299]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f46"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph split_777 containing vertex '{split_777 lat,lng=18.456368735827613,73.83561723828824}' at (73.835617, 18.456369) of 2 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.835617,18.456369],[73.835617,18.456369],[73.835602,18.4564]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f47"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph split_913 containing vertex '{split_913 lat,lng=18.5277123155782,73.82963878013605}' at (73.829639, 18.527712) of 2 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.829639,18.527712],[73.829639,18.527712],[73.829697,18.5277]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f48"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph split_919 containing vertex '{split_919 lat,lng=18.50779886400922,73.79468133074285}' at (73.794681, 18.507799) of 2 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.794681,18.507799],[73.794681,18.507799],[73.794701,18.507799]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f49"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:8926367717 containing vertex '{osm:node:8926367717 lat,lng=18.6696215,73.803586}' at (73.803586, 18.669622) of 3 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 6 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.803586,18.669622],[73.803557,18.669581],[73.803457,18.669637]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f4a"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:10137975922 containing vertex '{osm:node:10137975922 lat,lng=18.5702893,73.8081381}' at (73.808138, 18.570289) of 3 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 4 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.808138,18.570289],[73.807394,18.567015],[73.808161,18.570619]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f4b"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:7171524890 containing vertex '{osm:node:7171524890 lat,lng=18.565868,73.7619055}' at (73.761906, 18.565868) of 3 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 4 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.761905,18.565868],[73.762813,18.565793],[73.762336,18.566002]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f4c"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph split_9159 containing vertex '{split_9159 lat,lng=18.489479852101955,73.79030495307674}' at (73.790305, 18.489480) of 2 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.790305,18.48948],[73.790305,18.48948],[73.790298,18.4895]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f4d"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph split_9973 containing vertex '{split_9973 lat,lng=18.661064971547443,73.88938891247587}' at (73.889389, 18.661065) of 2 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.889389,18.661065],[73.889389,18.661065],[73.889408,18.661062]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f4e"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph split_69 containing vertex '{split_69 lat,lng=18.472976134490917,73.9237501223069}' at (73.923750, 18.472976) of 2 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.92375,18.472976],[73.92375,18.472976],[73.923698,18.473]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f4f"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph split_7710 containing vertex '{split_7710 lat,lng=18.59050863888932,73.68245242769818}' at (73.682452, 18.590509) of 2 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.682452,18.590509],[73.682452,18.590509],[73.682404,18.5905]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f50"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:2864316748 containing vertex '{osm:node:2864316748 lat,lng=18.5143258,73.851641}' at (73.851641, 18.514326) of 2 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.851641,18.514326],[73.85159,18.514318],[73.8517,18.514299]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f51"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:2864316745 containing vertex '{osm:node:2864316745 lat,lng=18.5140004,73.8491087}' at (73.849109, 18.514000) of 2 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.849109,18.514],[73.849171,18.514007],[73.849197,18.514]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f52"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:2864316725 containing vertex '{osm:node:2864316725 lat,lng=18.510363,73.8194687}' at (73.819469, 18.510363) of 2 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.819469,18.510363],[73.819574,18.510358],[73.819603,18.510401]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f53"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph split_7556 containing vertex '{split_7556 lat,lng=18.526951,73.857558}' at (73.857558, 18.526951) of 2 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.857558,18.526951],[73.857558,18.526951],[73.857748,18.52672]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f54"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph split_7554 containing vertex '{split_7554 lat,lng=18.52703573663828,73.85697743273943}' at (73.856977, 18.527036) of 2 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.856977,18.527036],[73.856977,18.527036],[73.856899,18.526786]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f55"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph split_7510 containing vertex '{split_7510 lat,lng=18.66017702132612,73.7934365754183}' at (73.793437, 18.660177) of 2 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.793437,18.660177],[73.793437,18.660177],[73.793404,18.6602]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f56"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph split_8776 containing vertex '{split_8776 lat,lng=18.524263418094545,73.87642021257234}' at (73.876420, 18.524263) of 2 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.87642,18.524263],[73.87642,18.524263],[73.876434,18.524307]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f57"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph split_8823 containing vertex '{split_8823 lat,lng=18.595680347563295,73.82812830671205}' at (73.828128, 18.595680) of 2 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.828128,18.59568],[73.828128,18.59568],[73.828117,18.595701]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f58"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph split_5128 containing vertex '{split_5128 lat,lng=18.598163882755966,73.76360355842965}' at (73.763604, 18.598164) of 2 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.763604,18.598164],[73.763604,18.598164],[73.763603,18.5982]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f59"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:4636742133 containing vertex '{osm:node:4636742133 lat,lng=18.514004,73.925191}' at (73.925191, 18.514004) of 3 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 4 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.925191,18.514004],[73.925692,18.514285],[73.925528,18.51442]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f5a"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph split_5506 containing vertex '{split_5506 lat,lng=18.650424636968342,73.8398092972022}' at (73.839809, 18.650425) of 2 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.839809,18.650425],[73.839809,18.650425],[73.839798,18.6504]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f5b"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph split_5577 containing vertex '{split_5577 lat,lng=18.657493939313582,73.82926638284803}' at (73.829266, 18.657494) of 2 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.829266,18.657494],[73.829266,18.657494],[73.8293,18.657499]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f5c"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph split_5575 containing vertex '{split_5575 lat,lng=18.658683100423733,73.82792530933858}' at (73.827925, 18.658683) of 2 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.827925,18.658683],[73.827925,18.658683],[73.827904,18.658701]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f5d"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph split_5799 containing vertex '{split_5799 lat,lng=18.499791818512612,73.85723052822128}' at (73.857231, 18.499792) of 2 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.857231,18.499792],[73.857231,18.499792],[73.85746,18.499745]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f5e"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:3246571861 containing vertex '{osm:node:3246571861 lat,lng=18.676483,73.895967}' at (73.895967, 18.676483) of 3 street vertices and 0 stops. Edge changes: 0 to nothru, 4 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.895967,18.676483],[73.894671,18.676597],[73.895436,18.676253]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f5f"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:9837830923 containing vertex '{osm:node:9837830923 lat,lng=18.5409043,73.6767868}' at (73.676787, 18.540904) of 3 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 6 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.676787,18.540904],[73.675942,18.538742],[73.677493,18.540986]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f60"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph split_10654 containing vertex '{split_10654 lat,lng=18.55154643198027,73.95912202374356}' at (73.959122, 18.551546) of 2 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.959122,18.551546],[73.959122,18.551546],[73.959099,18.5516]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f61"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph split_10608 containing vertex '{split_10608 lat,lng=18.55344924193237,73.93759431715438}' at (73.937594, 18.553449) of 2 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.937594,18.553449],[73.937594,18.553449],[73.937599,18.553499]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f62"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph split_2780 containing vertex '{split_2780 lat,lng=18.675880853953707,73.90387295119727}' at (73.903873, 18.675881) of 2 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.903873,18.675881],[73.903873,18.675881],[73.903801,18.6759]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f63"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph split_10888 containing vertex '{split_10888 lat,lng=18.439042309400236,73.88741331223488}' at (73.887413, 18.439042) of 2 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.887413,18.439042],[73.887413,18.439042],[73.887398,18.4391]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f64"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph split_10851 containing vertex '{split_10851 lat,lng=18.473459830693724,73.89140494078096}' at (73.891405, 18.473460) of 2 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.891405,18.47346],[73.891405,18.47346],[73.891403,18.473499]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f65"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph split_10342 containing vertex '{split_10342 lat,lng=18.496868454449864,73.85728623160382}' at (73.857286, 18.496868) of 2 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.857286,18.496868],[73.857286,18.496868],[73.857239,18.496874]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f66"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph split_10006 containing vertex '{split_10006 lat,lng=18.619104713398574,73.91087715872423}' at (73.910877, 18.619105) of 2 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.910877,18.619105],[73.910877,18.619105],[73.910896,18.619101]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f67"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph split_3361 containing vertex '{split_3361 lat,lng=18.629036748787033,73.81264190865978}' at (73.812642, 18.629037) of 2 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.812642,18.629037],[73.812642,18.629037],[73.812665,18.629032]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f68"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph split_3031 containing vertex '{split_3031 lat,lng=18.556791501232563,73.76696754687869}' at (73.766968, 18.556792) of 2 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.766968,18.556792],[73.766968,18.556792],[73.766998,18.556801]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f69"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph split_3042 containing vertex '{split_3042 lat,lng=18.556401807814304,73.7671027958393}' at (73.767103, 18.556402) of 2 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.767103,18.556402],[73.767103,18.556402],[73.767097,18.5564]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f6a"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph split_3788 containing vertex '{split_3788 lat,lng=18.499731102461208,73.80200479443207}' at (73.802005, 18.499731) of 2 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.802005,18.499731],[73.802005,18.499731],[73.802002,18.499701]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f6b"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:13556716840 containing vertex '{osm:node:13556716840 lat,lng=18.4575342,73.8583121}' at (73.858312, 18.457534) of 3 street vertices and 0 stops. Edge changes: 0 to nothru, 2 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.858312,18.457534],[73.858526,18.456354],[73.858133,18.462584]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f6c"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph Vehicle parking OSM:OsmWay/438990090/centroid containing vertex '{Vehicle parking OSM:OsmWay/438990090/centroid lat,lng=18.5463988,73.9124018}' at (73.912402, 18.546399) of 3 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.912402,18.546399],[73.912361,18.546478],[73.912361,18.546478]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f6d"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph split_11118 containing vertex '{split_11118 lat,lng=18.453396411885816,73.91490239083501}' at (73.914902, 18.453396) of 2 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.914902,18.453396],[73.914902,18.453396],[73.914902,18.4534]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f6e"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph split_11056 containing vertex '{split_11056 lat,lng=18.52704714819912,73.87649966703366}' at (73.876500, 18.527047) of 2 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.8765,18.527047],[73.8765,18.527047],[73.876495,18.527079]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f6f"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph split_11000 containing vertex '{split_11000 lat,lng=18.525037142296036,73.90969849411842}' at (73.909698, 18.525037) of 2 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.909698,18.525037],[73.909698,18.525037],[73.909698,18.525]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f70"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph split_11027 containing vertex '{split_11027 lat,lng=18.472395933113958,73.89944091221543}' at (73.899441, 18.472396) of 2 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.899441,18.472396],[73.899441,18.472396],[73.899453,18.472372]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f71"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph split_11014 containing vertex '{split_11014 lat,lng=18.463093772541047,73.9105167546124}' at (73.910517, 18.463094) of 2 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.910517,18.463094],[73.910517,18.463094],[73.91049,18.463093]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f72"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph split_4864 containing vertex '{split_4864 lat,lng=18.609455485366734,73.80249927599309}' at (73.802499, 18.609455) of 2 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.802499,18.609455],[73.802499,18.609455],[73.802498,18.609501]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f73"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph split_4294 containing vertex '{split_4294 lat,lng=18.60434517256668,73.6968730241505}' at (73.696873, 18.604345) of 2 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.696873,18.604345],[73.696873,18.604345],[73.6968,18.604401]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f74"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph split_4296 containing vertex '{split_4296 lat,lng=18.603140923930944,73.6947202679439}' at (73.694720, 18.603141) of 2 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.69472,18.603141],[73.69472,18.603141],[73.694702,18.603201]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f75"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph split_4300 containing vertex '{split_4300 lat,lng=18.60910077778652,73.69629702235046}' at (73.696297, 18.609101) of 2 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.696297,18.609101],[73.696297,18.609101],[73.696297,18.608999]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f76"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph split_4310 containing vertex '{split_4310 lat,lng=18.617185215825884,73.70884271773106}' at (73.708843, 18.617185) of 2 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.708843,18.617185],[73.708843,18.617185],[73.7089,18.6171]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f77"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph split_4360 containing vertex '{split_4360 lat,lng=18.60910075668636,73.69640400016615}' at (73.696404, 18.609101) of 2 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.696404,18.609101],[73.696404,18.609101],[73.696404,18.6091]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f78"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph split_4324 containing vertex '{split_4324 lat,lng=18.610073411851516,73.71986220592575}' at (73.719862, 18.610073) of 2 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.719862,18.610073],[73.719862,18.610073],[73.719803,18.6101]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f79"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph split_4368 containing vertex '{split_4368 lat,lng=18.604393050098903,73.68878944634876}' at (73.688789, 18.604393) of 2 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.688789,18.604393],[73.688789,18.604393],[73.688797,18.604401]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f7a"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph split_4366 containing vertex '{split_4366 lat,lng=18.603089498115448,73.69129521895104}' at (73.691295, 18.603089) of 2 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.691295,18.603089],[73.691295,18.603089],[73.691299,18.6031]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f7b"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph split_4364 containing vertex '{split_4364 lat,lng=18.60278609309894,73.69300140809864}' at (73.693001, 18.602786) of 2 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.693001,18.602786],[73.693001,18.602786],[73.693001,18.6028]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f7c"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph split_4362 containing vertex '{split_4362 lat,lng=18.604299720113442,73.69689505099105}' at (73.696895, 18.604300) of 2 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.696895,18.6043],[73.696895,18.6043],[73.696899,18.6043]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f7d"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph split_4268 containing vertex '{split_4268 lat,lng=18.60447653598561,73.68894556813433}' at (73.688946, 18.604477) of 2 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.688946,18.604477],[73.688946,18.604477],[73.688904,18.6045]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f7e"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph split_4274 containing vertex '{split_4274 lat,lng=18.610097126851407,73.72010812265644}' at (73.720108, 18.610097) of 2 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.720108,18.610097],[73.720108,18.610097],[73.7201,18.6101]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f7f"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph split_4532 containing vertex '{split_4532 lat,lng=18.513824374988932,73.6950009216543}' at (73.695001, 18.513824) of 2 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.695001,18.513824],[73.695001,18.513824],[73.695,18.5138]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f80"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:6265123462 containing vertex '{osm:node:6265123462 lat,lng=18.5341721,73.9467223}' at (73.946722, 18.534172) of 4 street vertices and 0 stops. Edge changes: 0 to nothru, 6 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.946722,18.534172],[73.946887,18.535034],[73.946605,18.533646],[73.947157,18.533833]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f81"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:8002588096 containing vertex '{osm:node:8002588096 lat,lng=18.6870839,73.8331606}' at (73.833161, 18.687084) of 4 street vertices and 0 stops. Edge changes: 0 to nothru, 8 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.833161,18.687084],[73.833151,18.68714],[73.833443,18.687122],[73.83344,18.687182]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f82"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:10226994620 containing vertex '{osm:node:10226994620 lat,lng=18.4993938,73.8610345}' at (73.861035, 18.499394) of 3 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.861035,18.499394],[73.861133,18.500107],[73.861133,18.500107],[73.861198,18.500099]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f83"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:4704871124 containing vertex '{osm:node:4704871124 lat,lng=18.5364562,73.7963132}' at (73.796313, 18.536456) of 4 street vertices and 0 stops. Edge changes: 0 to nothru, 8 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.796313,18.536456],[73.796654,18.536053],[73.796327,18.536255],[73.796916,18.536061]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f84"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:14381102694 containing vertex '{osm:node:14381102694 lat,lng=18.5419717,73.9047161}' at (73.904716, 18.541972) of 4 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 6 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.904716,18.541972],[73.904871,18.542541],[73.904305,18.540671],[73.903887,18.539374]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f85"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:10214232475 containing vertex '{osm:node:10214232475 lat,lng=18.4543587,73.8539418}' at (73.853942, 18.454359) of 3 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.853942,18.454359],[73.853954,18.454493],[73.853954,18.454493],[73.853916,18.454496]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f86"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:8002073791 containing vertex '{osm:node:8002073791 lat,lng=18.5849415,74.0042776}' at (74.004278, 18.584942) of 3 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[74.004278,18.584941],[74.0043,18.583128],[74.0043,18.583128],[74.004295,18.583128]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f87"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:12299193593 containing vertex '{osm:node:12299193593 lat,lng=18.5455552,73.8872603}' at (73.887260, 18.545555) of 4 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 8 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.88726,18.545555],[73.885977,18.545223],[73.887276,18.545488],[73.885962,18.54529]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f88"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:6275856032 containing vertex '{osm:node:6275856032 lat,lng=18.469077,73.932994}' at (73.932994, 18.469077) of 3 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.932994,18.469077],[73.933096,18.469106],[73.933096,18.469106],[73.933098,18.469101]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f89"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:2539975593 containing vertex '{osm:node:2539975593 lat,lng=18.5130634,73.9702543}' at (73.970254, 18.513063) of 4 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 8 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.970254,18.513063],[73.972858,18.51196],[73.972849,18.511942],[73.970263,18.513082]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f8a"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:2539975544 containing vertex '{osm:node:2539975544 lat,lng=18.4920957,74.0184374}' at (74.018437, 18.492096) of 4 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 8 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[74.018437,18.492096],[74.020681,18.491192],[74.018473,18.492155],[74.020658,18.491137]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f8b"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:7171524914 containing vertex '{osm:node:7171524914 lat,lng=18.562783,73.7669416}' at (73.766942, 18.562783) of 4 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 6 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.766942,18.562783],[73.767737,18.56276],[73.766794,18.562717],[73.766719,18.562614]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f8c"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:8009529883 containing vertex '{osm:node:8009529883 lat,lng=18.602616,74.0141326}' at (74.014133, 18.602616) of 3 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[74.014133,18.602616],[74.013914,18.605214],[74.013914,18.605214],[74.013901,18.6052]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f8d"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:10241680907 containing vertex '{osm:node:10241680907 lat,lng=18.5856428,73.92454}' at (73.924540, 18.585643) of 4 street vertices and 0 stops. Edge changes: 0 to nothru, 6 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.92454,18.585643],[73.92474,18.585379],[73.924437,18.584857],[73.924459,18.585883]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f8e"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:12658140769 containing vertex '{osm:node:12658140769 lat,lng=18.7797637,73.8701821}' at (73.870182, 18.779764) of 4 street vertices and 0 stops. Edge changes: 0 to nothru, 8 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.870182,18.779764],[73.870826,18.782296],[73.87003,18.779786],[73.869906,18.779797]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f8f"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:8295022424 containing vertex '{osm:node:8295022424 lat,lng=18.5542922,73.8809167}' at (73.880917, 18.554292) of 4 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 6 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.880917,18.554292],[73.881524,18.553772],[73.880386,18.55358],[73.881019,18.554485]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f90"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:10978557659 containing vertex '{osm:node:10978557659 lat,lng=18.4992944,73.7743809}' at (73.774381, 18.499294) of 3 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.774381,18.499294],[73.774211,18.499949],[73.774211,18.499949],[73.7742,18.5]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f91"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:4333699161 containing vertex '{osm:node:4333699161 lat,lng=18.4428064,73.8197277}' at (73.819728, 18.442806) of 3 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.819728,18.442806],[73.821988,18.443246],[73.821988,18.443246],[73.821999,18.443199]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f92"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:10978160537 containing vertex '{osm:node:10978160537 lat,lng=18.5620902,73.9070703}' at (73.907070, 18.562090) of 3 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.90707,18.56209],[73.907094,18.5623],[73.907094,18.5623],[73.907097,18.5623]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f93"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:10732697525 containing vertex '{osm:node:10732697525 lat,lng=18.7842319,73.6336125}' at (73.633613, 18.784232) of 4 street vertices and 0 stops. Edge changes: 0 to nothru, 6 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.633612,18.784232],[73.654812,18.767398],[73.631894,18.785895],[73.628542,18.780072]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f94"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:1401203621 containing vertex '{osm:node:1401203621 lat,lng=18.623508,73.807735}' at (73.807735, 18.623508) of 4 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 6 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.807735,18.623508],[73.807678,18.623468],[73.808304,18.623899],[73.808376,18.623948]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f95"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:9837852473 containing vertex '{osm:node:9837852473 lat,lng=18.5436879,73.6780749}' at (73.678075, 18.543688) of 4 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 6 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.678075,18.543688],[73.67784,18.542627],[73.678003,18.544239],[73.678521,18.543629]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f96"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:4458770675 containing vertex '{osm:node:4458770675 lat,lng=18.5960248,73.7652515}' at (73.765252, 18.596025) of 3 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.765252,18.596025],[73.763801,18.596074],[73.763801,18.596074],[73.763802,18.5961]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f97"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:10246087030 containing vertex '{osm:node:10246087030 lat,lng=18.6625965,73.8074699}' at (73.807470, 18.662597) of 3 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.80747,18.662596],[73.807982,18.662511],[73.807982,18.662511],[73.807999,18.6626]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f98"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:10230937489 containing vertex '{osm:node:10230937489 lat,lng=18.6095156,73.7832064}' at (73.783206, 18.609516) of 3 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.783206,18.609516],[73.782479,18.60965],[73.782479,18.60965],[73.782501,18.609699]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f99"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:13749122146 containing vertex '{osm:node:13749122146 lat,lng=18.656823,73.8307458}' at (73.830746, 18.656823) of 3 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.830746,18.656823],[73.830492,18.656504],[73.830492,18.656504],[73.830498,18.6565]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f9a"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:10232596573 containing vertex '{osm:node:10232596573 lat,lng=18.6466605,73.7747246}' at (73.774725, 18.646661) of 4 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 10 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.774725,18.64666],[73.774825,18.64663],[73.774724,18.646832],[73.774666,18.647232]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f9b"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:10237852911 containing vertex '{osm:node:10237852911 lat,lng=18.7655788,73.5770193}' at (73.577019, 18.765579) of 4 street vertices and 0 stops. Edge changes: 0 to nothru, 6 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.577019,18.765579],[73.580096,18.764746],[73.579318,18.769431],[73.581402,18.764837]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f9c"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:4338058095 containing vertex '{osm:node:4338058095 lat,lng=18.4386645,73.7938424}' at (73.793842, 18.438665) of 3 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.793842,18.438665],[73.79332,18.438588],[73.79332,18.438588],[73.793297,18.4387]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f9d"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:8005580670 containing vertex '{osm:node:8005580670 lat,lng=18.5877197,73.9224083}' at (73.922408, 18.587720) of 4 street vertices and 0 stops. Edge changes: 0 to nothru, 8 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.922408,18.58772],[73.923918,18.586803],[73.922762,18.587542],[73.922965,18.587756]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f9e"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:13964163738 containing vertex '{osm:node:13964163738 lat,lng=18.5548619,73.9606982}' at (73.960698, 18.554862) of 3 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.960698,18.554862],[73.961516,18.554648],[73.961516,18.554648],[73.961502,18.5546]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7f9f"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:12299285910 containing vertex '{osm:node:12299285910 lat,lng=18.5290869,73.8750475}' at (73.875048, 18.529087) of 4 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 6 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.875047,18.529087],[73.875221,18.529394],[73.875262,18.52912],[73.875029,18.529375]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7fa0"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:10232614678 containing vertex '{osm:node:10232614678 lat,lng=18.457823,73.8914183}' at (73.891418, 18.457823) of 3 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.891418,18.457823],[73.8909,18.4578],[73.8909,18.4578],[73.8909,18.4578]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7fa1"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:7991623101 containing vertex '{osm:node:7991623101 lat,lng=18.5293166,73.9106278}' at (73.910628, 18.529317) of 3 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.910628,18.529317],[73.91056,18.530407],[73.91056,18.530407],[73.9105,18.530399]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7fa2"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:11001307772 containing vertex '{osm:node:11001307772 lat,lng=18.5287249,73.9054622}' at (73.905462, 18.528725) of 3 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.905462,18.528725],[73.90601,18.528829],[73.90601,18.528829],[73.905998,18.5289]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7fa3"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:10225654892 containing vertex '{osm:node:10225654892 lat,lng=18.5361069,73.8979855}' at (73.897986, 18.536107) of 3 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.897986,18.536107],[73.897202,18.536104],[73.897202,18.536104],[73.897202,18.5361]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7fa4"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:283166317 containing vertex '{osm:node:283166317 lat,lng=18.5395182,73.9048472}' at (73.904847, 18.539518) of 3 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.904847,18.539518],[73.904736,18.538895],[73.904736,18.538895],[73.904701,18.5389]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7fa5"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:10973232840 containing vertex '{osm:node:10973232840 lat,lng=18.5562715,73.7637857}' at (73.763786, 18.556272) of 3 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.763786,18.556272],[73.764191,18.555996],[73.764191,18.555996],[73.764297,18.556]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7fa6"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:13271104284 containing vertex '{osm:node:13271104284 lat,lng=18.5271142,73.8576874}' at (73.857687, 18.527114) of 3 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.857687,18.527114],[73.857715,18.527155],[73.857715,18.527155],[73.857803,18.5271]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7fa7"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:12043517500 containing vertex '{osm:node:12043517500 lat,lng=18.4574968,73.9420818}' at (73.942082, 18.457497) of 3 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.942082,18.457497],[73.942047,18.457293],[73.942047,18.457293],[73.942001,18.4573]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7fa8"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:3747253085 containing vertex '{osm:node:3747253085 lat,lng=18.4806409,73.9338514}' at (73.933851, 18.480641) of 3 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.933851,18.480641],[73.931297,18.480499],[73.931297,18.480499],[73.931297,18.480499]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7fa9"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:10241728397 containing vertex '{osm:node:10241728397 lat,lng=18.5340241,73.8485892}' at (73.848589, 18.534024) of 3 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.848589,18.534024],[73.84871,18.534779],[73.84871,18.534779],[73.848701,18.5348]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7faa"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:10214374436 containing vertex '{osm:node:10214374436 lat,lng=18.5296172,73.885591}' at (73.885591, 18.529617) of 4 street vertices and 0 stops. Edge changes: 0 to nothru, 6 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.885591,18.529617],[73.885727,18.530648],[73.885375,18.528609],[73.886685,18.529274]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7fab"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:8003982491 containing vertex '{osm:node:8003982491 lat,lng=18.6567449,73.8179852}' at (73.817985, 18.656745) of 5 street vertices and 0 stops. Edge changes: 0 to nothru, 8 to no traversal, 2 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.817985,18.656745],[73.815728,18.656649],[73.818104,18.656748],[73.823438,18.656877],[73.823579,18.656976]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7fac"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:13951243070 containing vertex '{osm:node:13951243070 lat,lng=18.4691137,73.859277}' at (73.859277, 18.469114) of 5 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 10 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.859277,18.469114],[73.859064,18.469031],[73.859025,18.46907],[73.8593,18.469009],[73.859079,18.468985]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7fad"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:13958011027 containing vertex '{osm:node:13958011027 lat,lng=18.5288235,73.8729836}' at (73.872984, 18.528824) of 5 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 8 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.872984,18.528824],[73.872982,18.528889],[73.872984,18.528793],[73.873062,18.528936],[73.872961,18.528794]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7fae"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:9572921060 containing vertex '{osm:node:9572921060 lat,lng=18.5990633,73.8275775}' at (73.827578, 18.599063) of 4 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 4 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.827578,18.599063],[73.827054,18.600217],[73.827315,18.599641],[73.827315,18.599641],[73.827264,18.59962]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7faf"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:7468767265 containing vertex '{osm:node:7468767265 lat,lng=18.3655112,74.0038623}' at (74.003862, 18.365511) of 5 street vertices and 0 stops. Edge changes: 0 to nothru, 8 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[74.003862,18.365511],[74.004786,18.365563],[74.002554,18.362401],[74.003027,18.362427],[73.999808,18.359932]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7fb0"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:11340649365 containing vertex '{osm:node:11340649365 lat,lng=18.5282032,73.8021716}' at (73.802172, 18.528203) of 5 street vertices and 0 stops. Edge changes: 0 to nothru, 8 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.802172,18.528203],[73.802798,18.527884],[73.803111,18.527941],[73.802185,18.528124],[73.803458,18.527812]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7fb1"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:5365980289 containing vertex '{osm:node:5365980289 lat,lng=18.4444231,73.8627727}' at (73.862773, 18.444423) of 5 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 8 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.862773,18.444423],[73.86268,18.444393],[73.863175,18.4444],[73.862919,18.4446],[73.863167,18.444185]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7fb2"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:2868690861 containing vertex '{osm:node:2868690861 lat,lng=18.5055917,73.8241551}' at (73.824155, 18.505592) of 4 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 4 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.824202,18.505604],[73.824202,18.505604],[73.824155,18.505592],[73.824232,18.505612],[73.824203,18.5056]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7fb3"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:10224875499 containing vertex '{osm:node:10224875499 lat,lng=18.5005679,73.7410065}' at (73.741007, 18.500568) of 4 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 4 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.741004,18.500567],[73.741004,18.500567],[73.741006,18.500568],[73.740898,18.500547],[73.740997,18.500601]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7fb4"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:9572650928 containing vertex '{osm:node:9572650928 lat,lng=18.5095562,73.8133938}' at (73.813394, 18.509556) of 4 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 4 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.814065,18.509633],[73.814065,18.509633],[73.813394,18.509556],[73.814719,18.509739],[73.814075,18.509572]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7fb5"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:2864316754 containing vertex '{osm:node:2864316754 lat,lng=18.5185059,73.8566325}' at (73.856633, 18.518506) of 4 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 4 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.856712,18.518505],[73.856712,18.518505],[73.856633,18.518506],[73.856714,18.518505],[73.856713,18.518519]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7fb6"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:2864316721 containing vertex '{osm:node:2864316721 lat,lng=18.5101263,73.8172311}' at (73.817231, 18.510126) of 4 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 4 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.817103,18.510093],[73.817103,18.510093],[73.817231,18.510126],[73.817097,18.510091],[73.817101,18.510099]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7fb7"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:10227733932 containing vertex '{osm:node:10227733932 lat,lng=18.4873084,73.9431301}' at (73.943130, 18.487308) of 4 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.94313,18.487308],[73.943096,18.487117],[73.943096,18.487117],[73.943243,18.488221],[73.943087,18.487118]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7fb8"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:10230226229 containing vertex '{osm:node:10230226229 lat,lng=18.5551014,73.9205746}' at (73.920575, 18.555101) of 4 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.920575,18.555101],[73.920777,18.555049],[73.920777,18.555049],[73.920688,18.555606],[73.920768,18.555019]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7fb9"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:14351960040 containing vertex '{osm:node:14351960040 lat,lng=18.5270824,73.926996}' at (73.926996, 18.527082) of 5 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 8 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.926996,18.527082],[73.926099,18.526939],[73.926963,18.526825],[73.926848,18.527121],[73.927393,18.527437]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7fba"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:4458797502 containing vertex '{osm:node:4458797502 lat,lng=18.5936463,73.7644717}' at (73.764472, 18.593646) of 4 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.764472,18.593646],[73.763299,18.593641],[73.763299,18.593641],[73.764493,18.593346],[73.763298,18.593599]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7fbb"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:9572650817 containing vertex '{osm:node:9572650817 lat,lng=18.5072154,73.805885}' at (73.805885, 18.507215) of 4 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 4 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.805885,18.507215],[73.804567,18.50708],[73.8052,18.507145],[73.8052,18.507145],[73.805195,18.507185]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7fbc"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:9572921070 containing vertex '{osm:node:9572921070 lat,lng=18.6150253,73.8153848}' at (73.815385, 18.615025) of 4 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 4 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.815385,18.615025],[73.816221,18.614051],[73.815787,18.614557],[73.815787,18.614557],[73.815746,18.614525]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7fbd"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:9983612130 containing vertex '{osm:node:9983612130 lat,lng=18.5946633,73.7694143}' at (73.769414, 18.594663) of 5 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 10 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.769414,18.594663],[73.769406,18.594663],[73.769548,18.594597],[73.769541,18.594676],[73.769552,18.594677]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7fbe"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:8906733917 containing vertex '{osm:node:8906733917 lat,lng=18.6695674,73.8035667}' at (73.803567, 18.669567) of 5 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 10 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.803567,18.669567],[73.803457,18.669692],[73.803429,18.669603],[73.803568,18.669567],[73.803596,18.669649]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7fbf"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:2864316781 containing vertex '{osm:node:2864316781 lat,lng=18.5244989,73.8720706}' at (73.872071, 18.524499) of 4 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 4 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.872071,18.524499],[73.872181,18.524513],[73.872101,18.524503],[73.872101,18.524503],[73.872101,18.5245]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7fc0"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:2302473863 containing vertex '{osm:node:2302473863 lat,lng=18.7796317,73.6936881}' at (73.693688, 18.779632) of 6 street vertices and 0 stops. Edge changes: 0 to nothru, 10 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.693688,18.779632],[73.693189,18.779708],[73.694012,18.781535],[73.694924,18.779477],[73.695268,18.779423],[73.695216,18.781347]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7fc1"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:14089316385 containing vertex '{osm:node:14089316385 lat,lng=18.5611202,73.7624374}' at (73.762437, 18.561120) of 6 street vertices and 0 stops. Edge changes: 0 to nothru, 10 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.762437,18.56112],[73.762097,18.561207],[73.762437,18.561391],[73.76248,18.561119],[73.76257,18.561203],[73.762838,18.560874]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7fc2"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:2552632624 containing vertex '{osm:node:2552632624 lat,lng=18.4938265,74.1373158}' at (74.137316, 18.493827) of 6 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 12 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[74.137316,18.493827],[74.136305,18.493775],[74.137316,18.49378],[74.1419,18.493847],[74.136305,18.493874],[74.1419,18.493899]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7fc3"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:10972436014 containing vertex '{osm:node:10972436014 lat,lng=18.4751581,73.8736573}' at (73.873657, 18.475158) of 5 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.873657,18.475158],[73.873911,18.476102],[73.873911,18.476102],[73.873157,18.475257],[73.873569,18.474982],[73.8739,18.4761]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7fc4"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:4642353121 containing vertex '{osm:node:4642353121 lat,lng=18.5131693,73.8995665}' at (73.899567, 18.513169) of 6 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 16 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.899567,18.513169],[73.899212,18.512069],[73.897635,18.511131],[73.899857,18.511871],[73.899199,18.512837],[73.895253,18.514607]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7fc5"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:2282918116 containing vertex '{osm:node:2282918116 lat,lng=18.4859306,73.7892099}' at (73.789210, 18.485931) of 5 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.78921,18.485931],[73.789188,18.486173],[73.789188,18.486173],[73.789434,18.484836],[73.789472,18.4851],[73.789227,18.486176]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7fc6"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:8020942495 containing vertex '{osm:node:8020942495 lat,lng=18.4730918,74.1397962}' at (74.139796, 18.473092) of 6 street vertices and 0 stops. Edge changes: 0 to nothru, 10 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[74.139796,18.473092],[74.141133,18.473157],[74.140849,18.473842],[74.138872,18.471596],[74.138864,18.469877],[74.138703,18.470078]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7fc7"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:14173853071 containing vertex '{osm:node:14173853071 lat,lng=18.516546,73.7993258}' at (73.799326, 18.516546) of 6 street vertices and 0 stops. Edge changes: 0 to nothru, 12 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.799326,18.516546],[73.799604,18.516593],[73.798215,18.516356],[73.799495,18.515712],[73.798062,18.517125],[73.799767,18.515756]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7fc8"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:2211339809 containing vertex '{osm:node:2211339809 lat,lng=18.7119019,73.6519198}' at (73.651920, 18.711902) of 6 street vertices and 0 stops. Edge changes: 0 to nothru, 10 to no traversal, 4 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.65192,18.711902],[73.652737,18.711556],[73.652346,18.711726],[73.652598,18.712157],[73.651858,18.711768],[73.652712,18.711333]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7fc9"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:8018040183 containing vertex '{osm:node:8018040183 lat,lng=18.4380818,73.8280422}' at (73.828042, 18.438082) of 5 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.828042,18.438082],[73.828104,18.438093],[73.828104,18.438093],[73.828255,18.437362],[73.827491,18.437976],[73.828102,18.438101]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7fca"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:14351960070 containing vertex '{osm:node:14351960070 lat,lng=18.5265763,73.9287371}' at (73.928737, 18.526576) of 6 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 12 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.928737,18.526576],[73.921967,18.527447],[73.923848,18.527168],[73.92906,18.526573],[73.92197,18.527469],[73.929063,18.526619]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7fcb"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:5365923828 containing vertex '{osm:node:5365923828 lat,lng=18.4600839,73.8885604}' at (73.888560, 18.460084) of 6 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 16 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.88856,18.460084],[73.888563,18.460063],[73.888553,18.460136],[73.8886,18.460085],[73.888603,18.460066],[73.88872,18.460111]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7fcc"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:10214377418 containing vertex '{osm:node:10214377418 lat,lng=18.516445,73.8715233}' at (73.871523, 18.516445) of 5 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.871523,18.516445],[73.871525,18.5164],[73.871525,18.5164],[73.87178,18.516464],[73.871488,18.51662],[73.871498,18.516399]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7fcd"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:10980457963 containing vertex '{osm:node:10980457963 lat,lng=18.4466709,73.8932378}' at (73.893238, 18.446671) of 5 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.893238,18.446671],[73.89311,18.446747],[73.89311,18.446747],[73.893125,18.446422],[73.894207,18.44632],[73.893097,18.446699]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7fce"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:9890466404 containing vertex '{osm:node:9890466404 lat,lng=18.4406653,73.8602004}' at (73.860200, 18.440665) of 5 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.8602,18.440665],[73.860084,18.440636],[73.860084,18.440636],[73.860668,18.440792],[73.860275,18.440393],[73.860085,18.440634]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7fcf"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:14308324041 containing vertex '{osm:node:14308324041 lat,lng=18.5190861,73.8149491}' at (73.814949, 18.519086) of 7 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 16 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.814949,18.519086],[73.814955,18.519799],[73.814923,18.519087],[73.814879,18.519087],[73.814948,18.51898],[73.814981,18.519799],[73.814879,18.51898]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7fd0"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:4704871097 containing vertex '{osm:node:4704871097 lat,lng=18.5353298,73.7987553}' at (73.798755, 18.535330) of 7 street vertices and 0 stops. Edge changes: 0 to nothru, 14 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.798755,18.53533],[73.800911,18.534626],[73.800329,18.53481],[73.801686,18.534456],[73.801337,18.535277],[73.801947,18.536239],[73.799252,18.53675]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7fd1"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:14381102456 containing vertex '{osm:node:14381102456 lat,lng=18.5424491,73.8850096}' at (73.885010, 18.542449) of 7 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 12 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.88501,18.542449],[73.885431,18.54253],[73.884495,18.542319],[73.884208,18.542253],[73.884072,18.542225],[73.883827,18.54222],[73.861418,18.531006]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7fd2"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:7986997606 containing vertex '{osm:node:7986997606 lat,lng=18.454631,73.8837354}' at (73.883735, 18.454631) of 6 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.883735,18.454631],[73.884309,18.454763],[73.884309,18.454763],[73.883266,18.454567],[73.882981,18.454715],[73.88309,18.454113],[73.8843,18.4548]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7fd3"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:6017523563 containing vertex '{osm:node:6017523563 lat,lng=18.5778823,73.7599721}' at (73.759972, 18.577882) of 7 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 14 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.759972,18.577882],[73.760224,18.577885],[73.760018,18.578008],[73.760023,18.577883],[73.759775,18.577881],[73.759515,18.577817],[73.759918,18.578008]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7fd4"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:2539975637 containing vertex '{osm:node:2539975637 lat,lng=18.5269298,73.9281956}' at (73.928196, 18.526930) of 7 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 18 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.928196,18.52693],[73.928265,18.526877],[73.928271,18.526921],[73.928198,18.526959],[73.927825,18.526967],[73.925958,18.527164],[73.926018,18.527195]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7fd5"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:10861648425 containing vertex '{osm:node:10861648425 lat,lng=18.5293983,73.7995848}' at (73.799585, 18.529398) of 7 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 12 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.799585,18.529398],[73.796498,18.531354],[73.798792,18.527609],[73.797617,18.529755],[73.799676,18.525822],[73.803328,18.524223],[73.798275,18.525534]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7fd6"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:12299193594 containing vertex '{osm:node:12299193594 lat,lng=18.5451267,73.8859935}' at (73.885994, 18.545127) of 6 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 14 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.885993,18.545127],[73.887307,18.545325],[73.887292,18.545392],[73.886654,18.545262],[73.886009,18.54506],[73.886654,18.545262],[73.886656,18.545257]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7fd7"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:2432308209 containing vertex '{osm:node:2432308209 lat,lng=18.6081036,73.8205626}' at (73.820563, 18.608104) of 7 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 14 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.820563,18.608104],[73.820179,18.608619],[73.820566,18.608158],[73.821739,18.606589],[73.820202,18.608638],[73.821784,18.606621],[73.820906,18.607768]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7fd8"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:13659225247 containing vertex '{osm:node:13659225247 lat,lng=18.4475599,73.8596591}' at (73.859659, 18.447560) of 6 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 14 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.859659,18.44756],[73.859559,18.447545],[73.859641,18.447515],[73.859644,18.447522],[73.859578,18.44759],[73.859644,18.447522],[73.859703,18.4475]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7fd9"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:2254875809 containing vertex '{osm:node:2254875809 lat,lng=18.5286672,73.8926857}' at (73.892686, 18.528667) of 7 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 16 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.892686,18.528667],[73.895291,18.527534],[73.893932,18.528148],[73.892717,18.528732],[73.894791,18.527726],[73.89499,18.527642],[73.895313,18.52758]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7fda"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:10246423158 containing vertex '{osm:node:10246423158 lat,lng=18.6342143,73.7328583}' at (73.732858, 18.634214) of 6 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.732858,18.634214],[73.73372,18.634046],[73.73372,18.634046],[73.732513,18.634514],[73.732359,18.634123],[73.732524,18.63428],[73.733723,18.634061]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7fdb"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:10174942971 containing vertex '{osm:node:10174942971 lat,lng=18.4361378,73.8451701}' at (73.845170, 18.436138) of 6 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.84517,18.436138],[73.845349,18.43587],[73.845349,18.43587],[73.845048,18.436454],[73.845054,18.436307],[73.845015,18.436228],[73.845398,18.4359]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7fdc"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:10266706068 containing vertex '{osm:node:10266706068 lat,lng=18.5964222,73.8023429}' at (73.802343, 18.596422) of 8 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 16 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.802343,18.596422],[73.802298,18.596448],[73.802517,18.596259],[73.80233,18.596271],[73.802556,18.596258],[73.80229,18.595829],[73.802552,18.596188],[73.802593,18.596255]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7fdd"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:7634537927 containing vertex '{osm:node:7634537927 lat,lng=18.5428426,73.8528146}' at (73.852815, 18.542843) of 8 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 16 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.852815,18.542843],[73.852723,18.542887],[73.852755,18.542854],[73.852817,18.54303],[73.851866,18.542957],[73.852773,18.543046],[73.851889,18.543102],[73.852726,18.543021]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7fde"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:12553282446 containing vertex '{osm:node:12553282446 lat,lng=18.7071568,73.6032412}' at (73.603241, 18.707157) of 8 street vertices and 0 stops. Edge changes: 0 to nothru, 13 to no traversal, 3 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.603241,18.707157],[73.602975,18.707321],[73.603627,18.706974],[73.603189,18.706604],[73.603575,18.706733],[73.60375,18.707522],[73.60285,18.706549],[73.603722,18.705785]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7fdf"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:12183537505 containing vertex '{osm:node:12183537505 lat,lng=18.6793231,73.7350632}' at (73.735063, 18.679323) of 8 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 16 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.735063,18.679323],[73.733565,18.681151],[73.734862,18.679545],[73.735307,18.679094],[73.733311,18.681493],[73.735332,18.679112],[73.732901,18.682058],[73.732915,18.682067]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7fe0"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:5435479326 containing vertex '{osm:node:5435479326 lat,lng=18.7770016,73.5949874}' at (73.594987, 18.777002) of 8 street vertices and 0 stops. Edge changes: 0 to nothru, 14 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.594987,18.777002],[73.596745,18.780245],[73.596263,18.777454],[73.596315,18.7777],[73.595645,18.775496],[73.596962,18.777915],[73.597222,18.780229],[73.5989,18.781681]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7fe1"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:2432308840 containing vertex '{osm:node:2432308840 lat,lng=18.6494373,73.7634301}' at (73.763430, 18.649437) of 8 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 16 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.76343,18.649437],[73.764456,18.648667],[73.763468,18.649479],[73.765604,18.647653],[73.764498,18.648713],[73.765642,18.647695],[73.764763,18.648496],[73.764721,18.648451]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7fe2"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:5170551069 containing vertex '{osm:node:5170551069 lat,lng=18.6551349,73.8094843}' at (73.809484, 18.655135) of 8 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 20 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.809484,18.655135],[73.809354,18.655419],[73.809019,18.654674],[73.809526,18.654426],[73.80897,18.654376],[73.808857,18.654362],[73.808743,18.654245],[73.808549,18.654208]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7fe3"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:12484151743 containing vertex '{osm:node:12484151743 lat,lng=18.5749957,73.911446}' at (73.911446, 18.574996) of 7 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.911446,18.574996],[73.911434,18.574896],[73.911434,18.574896],[73.91146,18.575078],[73.911561,18.575565],[73.910462,18.575663],[73.909852,18.575904],[73.9114,18.5749]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7fe4"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:2432308230 containing vertex '{osm:node:2432308230 lat,lng=18.608701,73.8202979}' at (73.820298, 18.608701) of 9 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 18 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.820298,18.608701],[73.820741,18.608208],[73.820687,18.608226],[73.82027,18.608682],[73.821023,18.607858],[73.820367,18.60857],[73.821885,18.606703],[73.82097,18.607817],[73.821845,18.606674]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7fe5"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:4642355894 containing vertex '{osm:node:4642355894 lat,lng=18.5127799,73.8966095}' at (73.896610, 18.512780) of 10 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 30 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.896609,18.51278],[73.897698,18.512892],[73.89602,18.513619],[73.896978,18.512341],[73.897825,18.512801],[73.898087,18.512411],[73.897292,18.511817],[73.899063,18.512237],[73.898456,18.511782],[73.898476,18.511411]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7fe6"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:6724866404 containing vertex '{osm:node:6724866404 lat,lng=18.5293786,73.8582547}' at (73.858255, 18.529379) of 9 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.858255,18.529379],[73.858561,18.529417],[73.858561,18.529417],[73.858582,18.529091],[73.858212,18.529133],[73.857531,18.529525],[73.857561,18.529145],[73.85706,18.52926],[73.857546,18.529081],[73.858562,18.52941]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7fe7"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:11308992464 containing vertex '{osm:node:11308992464 lat,lng=18.7699163,73.9989281}' at (73.998928, 18.769916) of 10 street vertices and 0 stops. Edge changes: 0 to nothru, 18 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.998928,18.769916],[73.999667,18.771362],[73.999152,18.771728],[73.999051,18.770815],[74.000049,18.769678],[74.000757,18.774142],[74.000539,18.771103],[74.001261,18.775026],[74.000384,18.780159],[74.002159,18.776101]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7fe8"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:5847009711 containing vertex '{osm:node:5847009711 lat,lng=18.5190881,73.8149482}' at (73.814948, 18.519088) of 10 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 24 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.814948,18.519088],[73.814954,18.519801],[73.814922,18.519089],[73.814948,18.519052],[73.814966,18.519088],[73.81498,18.519801],[73.814878,18.519089],[73.814947,18.518982],[73.814966,18.519052],[73.814878,18.518982]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7fe9"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:14381049536 containing vertex '{osm:node:14381049536 lat,lng=18.5328649,73.8567649}' at (73.856765, 18.532865) of 11 street vertices and 0 stops. Edge changes: 0 to nothru, 6 to no traversal, 16 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.856765,18.532865],[73.856538,18.533041],[73.856996,18.532704],[73.865446,18.538634],[73.867914,18.539819],[73.865233,18.538979],[73.883354,18.544191],[73.867238,18.540279],[73.868132,18.540608],[73.865629,18.53912],[73.867155,18.540305]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7fea"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:3605311384 containing vertex '{osm:node:3605311384 lat,lng=18.7280624,73.7305316}' at (73.730532, 18.728062) of 11 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 32 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.730532,18.728062],[73.730327,18.727851],[73.730313,18.728148],[73.730521,18.728007],[73.730708,18.727757],[73.730419,18.727874],[73.730463,18.727958],[73.730549,18.727913],[73.730606,18.727814],[73.730504,18.727901],[73.730483,18.727918]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7feb"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:12183537510 containing vertex '{osm:node:12183537510 lat,lng=18.6788439,73.735642}' at (73.735642, 18.678844) of 11 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 22 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.735642,18.678844],[73.73349,18.681534],[73.733468,18.681518],[73.735665,18.678861],[73.733672,18.681341],[73.735331,18.679368],[73.733878,18.681138],[73.735209,18.67954],[73.734044,18.68097],[73.735049,18.679747],[73.734216,18.680773]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7fec"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:10240005069 containing vertex '{osm:node:10240005069 lat,lng=18.562431,73.7965078}' at (73.796508, 18.562431) of 11 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 26 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.796508,18.562431],[73.796315,18.562225],[73.796268,18.562303],[73.796398,18.562229],[73.796278,18.562157],[73.796378,18.562236],[73.796422,18.562108],[73.796314,18.562096],[73.796137,18.562179],[73.796548,18.562017],[73.796293,18.562054]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7fed"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:14257798157 containing vertex '{osm:node:14257798157 lat,lng=18.493778,74.1378086}' at (74.137809, 18.493778) of 13 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 24 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[74.137809,18.493778],[74.137461,18.493823],[74.137807,18.493831],[74.137572,18.493774],[74.137281,18.493823],[74.137459,18.494073],[74.137309,18.494072],[74.138054,18.494073],[74.137459,18.494271],[74.137279,18.49427],[74.137733,18.494274],[74.137733,18.494313],[74.137275,18.494308]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7fee"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:2539975490 containing vertex '{osm:node:2539975490 lat,lng=18.4909343,74.0205133}' at (74.020513, 18.490934) of 13 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 36 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[74.020513,18.490934],[74.01913,18.491619],[74.020808,18.490847],[74.019113,18.491583],[74.020825,18.490802],[74.019787,18.491308],[74.020553,18.490987],[74.021836,18.490516],[74.021226,18.490731],[74.020857,18.490864],[74.021194,18.490663],[74.021824,18.490476],[74.021348,18.49061]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7fef"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:12192229470 containing vertex '{osm:node:12192229470 lat,lng=18.5821072,73.8324707}' at (73.832471, 18.582107) of 13 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 26 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.832471,18.582107],[73.831722,18.584209],[73.831664,18.584189],[73.832808,18.581236],[73.832529,18.582129],[73.832861,18.5811],[73.832867,18.581256],[73.832881,18.581049],[73.83292,18.581121],[73.833108,18.580461],[73.833168,18.580482],[73.833164,18.580319],[73.833222,18.580341]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7ff0"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:6782053988 containing vertex '{osm:node:6782053988 lat,lng=18.6029396,73.6925955}' at (73.692596, 18.602940) of 12 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.692595,18.60294],[73.691199,18.603198],[73.691199,18.603198],[73.695747,18.60346],[73.692599,18.602845],[73.693346,18.602851],[73.693351,18.602795],[73.69486,18.603074],[73.694873,18.603023],[73.695606,18.603298],[73.695625,18.603247],[73.694905,18.602795],[73.6912,18.603201]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7ff1"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:8295210015 containing vertex '{osm:node:8295210015 lat,lng=18.5544296,73.8873659}' at (73.887366, 18.554430) of 14 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 28 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.887366,18.55443],[73.888132,18.553907],[73.887955,18.556418],[73.887855,18.554904],[73.887093,18.554024],[73.88597,18.555307],[73.88935,18.557255],[73.888,18.5534],[73.886069,18.55458],[73.890151,18.557982],[73.888525,18.556934],[73.888487,18.553074],[73.881598,18.553816],[73.88561,18.553584]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7ff2"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:12183537470 containing vertex '{osm:node:12183537470 lat,lng=18.7003714,73.7103728}' at (73.710373, 18.700371) of 14 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 28 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.710373,18.700371],[73.710703,18.700177],[73.71073,18.70024],[73.709964,18.700503],[73.710269,18.700331],[73.70955,18.700619],[73.709826,18.700461],[73.709011,18.700745],[73.709283,18.700604],[73.708426,18.700851],[73.708668,18.70074],[73.707624,18.700989],[73.708175,18.700829],[73.707611,18.700927]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7ff3"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:2429759364 containing vertex '{osm:node:2429759364 lat,lng=18.42637,74.1169647}' at (74.116965, 18.426370) of 16 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 32 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[74.116965,18.42637],[74.117117,18.426235],[74.116938,18.426317],[74.117144,18.426287],[74.117421,18.426094],[74.117446,18.426148],[74.11776,18.425966],[74.117781,18.426021],[74.118083,18.425873],[74.118099,18.425929],[74.118346,18.425811],[74.118359,18.425868],[74.118766,18.425732],[74.118777,18.42579],[74.118976,18.425701],[74.118986,18.425758]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7ff4"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:12183537463 containing vertex '{osm:node:12183537463 lat,lng=18.7006559,73.7083639}' at (73.708364, 18.700656) of 16 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 32 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.708364,18.700656],[73.707585,18.700837],[73.707575,18.700798],[73.7088,18.700577],[73.707864,18.700789],[73.70927,18.700463],[73.708262,18.700723],[73.709679,18.700355],[73.708704,18.700643],[73.710157,18.700214],[73.709095,18.700558],[73.710652,18.70004],[73.70957,18.700445],[73.710676,18.700094],[73.709978,18.700335],[73.710339,18.70022]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7ff5"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:12192229460 containing vertex '{osm:node:12192229460 lat,lng=18.5820578,73.8323376}' at (73.832338, 18.582058) of 16 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 32 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.832338,18.582058],[73.831677,18.583947],[73.831604,18.583921],[73.832733,18.581055],[73.832399,18.58208],[73.832756,18.581064],[73.832788,18.581074],[73.832826,18.580885],[73.832807,18.581023],[73.832804,18.580878],[73.832922,18.580726],[73.832869,18.580708],[73.83309,18.580297],[73.832882,18.580675],[73.833039,18.580279],[73.832916,18.580587]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7ff6"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:7156078516 containing vertex '{osm:node:7156078516 lat,lng=18.5603264,73.7642012}' at (73.764201, 18.560326) of 16 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.764201,18.560326],[73.764606,18.56037],[73.764606,18.56037],[73.764211,18.560399],[73.763881,18.560357],[73.763925,18.56067],[73.763893,18.560441],[73.763826,18.560363],[73.763617,18.56071],[73.763585,18.560482],[73.763573,18.560396],[73.763814,18.560257],[73.763222,18.560497],[73.76345,18.560469],[73.763448,18.56041],[73.763079,18.560097],[73.764603,18.5604]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7ff7"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:12231680717 containing vertex '{osm:node:12231680717 lat,lng=18.7424943,73.6367449}' at (73.636745, 18.742494) of 18 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 36 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.636745,18.742494],[73.637583,18.742026],[73.637274,18.742197],[73.636636,18.742554],[73.638106,18.741759],[73.635709,18.743137],[73.638452,18.741602],[73.635679,18.743098],[73.638803,18.741452],[73.636611,18.742512],[73.639567,18.741154],[73.636718,18.742451],[73.639541,18.741097],[73.637247,18.742154],[73.638779,18.741398],[73.637557,18.741979],[73.638425,18.741547],[73.638079,18.741709]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7ff8"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:12183537411 containing vertex '{osm:node:12183537411 lat,lng=18.7420889,73.637624}' at (73.637624, 18.742089) of 18 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 36 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.637624,18.742089],[73.636791,18.742554],[73.63719,18.742331],[73.638138,18.741831],[73.636678,18.742617],[73.638479,18.741669],[73.63577,18.743201],[73.638831,18.741521],[73.635815,18.743261],[73.639594,18.741221],[73.636721,18.742683],[73.639642,18.741324],[73.636733,18.742699],[73.639428,18.741377],[73.637674,18.742176],[73.638865,18.741598],[73.638179,18.741909],[73.638517,18.741748]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7ff9"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:7169831500 containing vertex '{osm:node:7169831500 lat,lng=18.5757182,74.0128263}' at (74.012826, 18.575718) of 18 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[74.012826,18.575718],[74.01283,18.575001],[74.01283,18.575001],[74.012893,18.577028],[74.011964,18.576935],[74.013496,18.577029],[74.012918,18.577865],[74.01217,18.577895],[74.014299,18.577761],[74.012931,18.578406],[74.014126,18.577227],[74.014752,18.577435],[74.012945,18.57903],[74.013751,18.578372],[74.013013,18.580032],[74.014183,18.57851],[74.014576,18.579304],[74.012641,18.580189],[74.012802,18.575001]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7ffa"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:2270270797 containing vertex '{osm:node:2270270797 lat,lng=18.5326333,73.8515259}' at (73.851526, 18.532633) of 22 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 44 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.851526,18.532633],[73.851245,18.533275],[73.851358,18.532996],[73.85171,18.532287],[73.851064,18.533823],[73.85189,18.531977],[73.85096,18.534195],[73.852205,18.531514],[73.851007,18.534207],[73.852434,18.531216],[73.85111,18.533835],[73.852504,18.531141],[73.851287,18.53329],[73.852594,18.531188],[73.851342,18.533146],[73.852506,18.5313],[73.851408,18.533172],[73.852294,18.531574],[73.851461,18.533034],[73.851978,18.532025],[73.851625,18.532679],[73.851802,18.532331]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7ffb"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:12231667063 containing vertex '{osm:node:12231667063 lat,lng=18.7204441,73.6968311}' at (73.696831, 18.720444) of 22 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 44 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.696831,18.720444],[73.696438,18.721181],[73.696626,18.720854],[73.696939,18.72021],[73.696233,18.721508],[73.697036,18.719978],[73.696277,18.721534],[73.697126,18.719745],[73.696484,18.721204],[73.697213,18.719495],[73.696671,18.720876],[73.697277,18.719295],[73.696882,18.720465],[73.697349,18.719054],[73.696992,18.720229],[73.697425,18.718778],[73.697087,18.719994],[73.697471,18.718787],[73.697178,18.719761],[73.697395,18.719066],[73.697263,18.719512],[73.697326,18.71931]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7ffc"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:7999599347 containing vertex '{osm:node:7999599347 lat,lng=18.372588,73.8285218}' at (73.828522, 18.372588) of 23 street vertices and 0 stops. Edge changes: 0 to nothru, 44 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.828522,18.372588],[73.832971,18.365163],[73.832749,18.366336],[73.833125,18.364682],[73.832255,18.364692],[73.834463,18.364473],[73.83094,18.360501],[73.837044,18.369],[73.834509,18.364134],[73.826718,18.365683],[73.830828,18.357198],[73.837395,18.370227],[73.837878,18.368929],[73.834801,18.362781],[73.835402,18.365041],[73.826301,18.365634],[73.826468,18.36735],[73.838039,18.370288],[73.837701,18.369462],[73.835785,18.359968],[73.834259,18.361104],[73.836563,18.357304],[73.836906,18.360266]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7ffd"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:12183537428 containing vertex '{osm:node:12183537428 lat,lng=18.7208381,73.6965795}' at (73.696580, 18.720838) of 24 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 48 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.696579,18.720838],[73.696787,18.720427],[73.696688,18.720631],[73.696365,18.721201],[73.696879,18.720233],[73.696173,18.721491],[73.696963,18.720039],[73.696129,18.721463],[73.697062,18.71979],[73.696322,18.721175],[73.697134,18.71959],[73.69653,18.720814],[73.697215,18.719335],[73.696633,18.720607],[73.6973,18.719051],[73.696733,18.720405],[73.697387,18.718723],[73.696821,18.720212],[73.697323,18.718709],[73.696906,18.720017],[73.69724,18.719035],[73.697004,18.719773],[73.697157,18.719322],[73.697077,18.719573]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7ffe"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:10239740528 containing vertex '{osm:node:10239740528 lat,lng=18.4985749,73.8384365}' at (73.838437, 18.498575) of 24 street vertices and 1 stops. Edge changes: 0 to nothru, 0 to no traversal, 0 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.838437,18.498575],[73.838599,18.498568],[73.838599,18.498568],[73.838208,18.498584],[73.838205,18.498836],[73.83803,18.498583],[73.838226,18.498248],[73.838204,18.498939],[73.837848,18.498581],[73.838039,18.498238],[73.838202,18.499063],[73.837862,18.498942],[73.837662,18.49858],[73.837851,18.498252],[73.837666,18.498977],[73.837486,18.498578],[73.837669,18.498224],[73.83731,18.498577],[73.837488,18.499005],[73.83748,18.498224],[73.837126,18.498575],[73.837316,18.499005],[73.8373,18.498219],[73.837127,18.498221],[73.8386,18.4986]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7fff"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Pruned WALK subgraph osm:node:10696603232 containing vertex '{osm:node:10696603232 lat,lng=18.5201408,73.855426}' at (73.855426, 18.520141) of 37 street vertices and 0 stops. Edge changes: 0 to nothru, 0 to no traversal, 78 erased"
+    },
+    "geometry" : {"type":"MultiPoint","coordinates":[[73.855426,18.520141],[73.855397,18.520119],[73.855427,18.52012],[73.855423,18.520152],[73.855396,18.520149],[73.855398,18.520108],[73.855365,18.520118],[73.855417,18.520158],[73.855214,18.520105],[73.855297,18.52003],[73.855364,18.520134],[73.855411,18.520162],[73.855214,18.520115],[73.855356,18.520031],[73.855365,18.520145],[73.855403,18.520165],[73.855188,18.520115],[73.855213,18.520147],[73.85525,18.520116],[73.855397,18.520011],[73.855366,18.52015],[73.855396,18.520166],[73.855187,18.520131],[73.855249,18.520138],[73.855369,18.520156],[73.855386,18.520165],[73.855188,18.520142],[73.855246,18.520149],[73.855375,18.52016],[73.85519,18.520147],[73.85524,18.520155],[73.855193,18.520153],[73.855234,18.520159],[73.855198,18.520157],[73.855227,18.520162],[73.855209,18.520162],[73.855219,18.520163]]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-8000"
+  } ]
+}

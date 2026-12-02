@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import collections
+import contextlib
 import datetime as dt
 import hashlib
 import json
@@ -27,7 +28,8 @@ from contextlib import asynccontextmanager
 from typing import Any, Dict, List, Optional
 
 from fastapi import FastAPI, HTTPException, Query, Request
-from fastapi.responses import JSONResponse, RedirectResponse
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
@@ -40,11 +42,16 @@ ARCHIVE_DIR = os.path.join(ROOT, 'data', 'archive')
 REPORTS_DIR = os.path.join(ROOT, 'data', 'reports')
 DB_PATH = os.path.join(ROOT, 'data', 'pune_transit.db')
 
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, 'server'))
 import pune_fares  # noqa: E402
+import pune_metro_fares  # noqa: E402
 import pune_live_collector  # noqa: E402
 import pune_live_speeds  # noqa: E402
 import pune_places_router  # noqa: E402
+from backend.app.ai.gemini_client import GeminiClient  # noqa: E402
+from backend.app.ai.journey_assistant import PuneJourneyAssistant  # noqa: E402
 
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 REPORT_KINDS = {
@@ -76,11 +83,19 @@ class JourneyPlanReq(BaseModel):
     origin: CoordPt
     destination: CoordPt
     departure_time: Optional[str] = None
-    max_walk_distance: int = 1200
-    max_transfers: int = 1
+    arrive_by: bool = False
+    max_walk_distance: int = 1500
+    max_transfers: int = 2
+    modes: Optional[List[str]] = None
     sort_by: str = 'fastest'
     passenger_category: str = 'adult'
     as_of_date: Optional[str] = None
+
+
+class AiChatReq(BaseModel):
+    query: str
+    conversation_id: Optional[str] = None
+    user_location: Optional[CoordPt] = None
 
 
 def create_app(offline_mode: Optional[bool] = None, enable_bg_poll: bool = True) -> FastAPI:
@@ -93,6 +108,12 @@ def create_app(offline_mode: Optional[bool] = None, enable_bg_poll: bool = True)
     places = pune_places_router.PunePlacesRouter(
         db_path=DB_PATH,
         offline_external=offline_mode,
+    )
+    ai_assistant = PuneJourneyAssistant(
+        places_router=places,
+        collector=collector,
+        live_dir=LIVE_DIR,
+        gemini_client=GeminiClient(reports_dir=REPORTS_DIR),
     )
     watching: Dict[str, float] = {}
     salt_state = {'day': None, 'v': ''}
@@ -108,7 +129,9 @@ def create_app(offline_mode: Optional[bool] = None, enable_bg_poll: bool = True)
 
     def bg_loop() -> None:
         speed_tick = 0
-        while not stop_event.is_set():
+        # Populate initial live feed asynchronously so container health checks never block on cold start
+        collector.poll_once(force=True)
+        while not stop_event.wait(25.0):
             collector.poll_once(force=False)
             speed_tick += 1
             if speed_tick % 10 == 0:
@@ -117,14 +140,13 @@ def create_app(offline_mode: Optional[bool] = None, enable_bg_poll: bool = True)
                     os.path.join(DATA_DIR, 'route_stops.json'),
                     os.path.join(LIVE_DIR, 'speeds.json'),
                 )
-            stop_event.wait(25.0)
 
     @asynccontextmanager
     async def lifespan(_app: FastAPI):
-        # Immediate synchronous single poll only if offline or cached vehicles absent/stale
-        vp = os.path.join(LIVE_DIR, 'vehicles.json')
-        if not os.path.exists(vp) or (time.time() - os.path.getmtime(vp) > 120):
-            collector.poll_once(force=True)
+        if collector.offline_mode or not enable_bg_poll:
+            vp = os.path.join(LIVE_DIR, 'vehicles.json')
+            if not os.path.exists(vp) or collector.offline_mode:
+                collector.poll_once(force=True)
         th = None
         if enable_bg_poll and not collector.offline_mode:
             th = threading.Thread(target=bg_loop, daemon=True)
@@ -135,14 +157,63 @@ def create_app(offline_mode: Optional[bool] = None, enable_bg_poll: bool = True)
             th.join(timeout=2.0)
 
     app = FastAPI(title='PuneBus Adapted API', version='1.0.0', lifespan=lifespan)
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=['*'],
+        allow_methods=['GET', 'POST', 'HEAD', 'OPTIONS'],
+        allow_headers=['*'],
+    )
 
-    @app.get('/api/health')
-    def health():
-        return {'ok': True, 'live': collector.last_status}
+    @app.middleware('http')
+    async def security_headers_middleware(request: Request, call_next):
+        resp = await call_next(request)
+        resp.headers.setdefault('X-Content-Type-Options', 'nosniff')
+        resp.headers.setdefault('Referrer-Policy', 'strict-origin-when-cross-origin')
+        resp.headers.setdefault('X-Frame-Options', 'SAMEORIGIN')
+        return resp
+
+    @app.api_route('/ping', methods=['GET', 'HEAD'])
+    def ping(request: Request):
+        headers = {'cache-control': 'no-store'}
+        if request.method == 'HEAD':
+            return Response(status_code=200, headers=headers)
+        return JSONResponse({'ok': True, 'service': 'punebus'}, headers=headers)
+
+    @app.api_route('/api/health', methods=['GET', 'HEAD'])
+    def health(request: Request):
+        headers = {'cache-control': 'no-store'}
+        if request.method == 'HEAD':
+            return Response(status_code=200, headers=headers)
+        return JSONResponse({'ok': True, 'live': collector.last_status}, headers=headers)
 
     @app.get('/api/live/status')
     def live_status():
-        return collector.last_status
+        return JSONResponse(collector.last_status, headers={'cache-control': 'no-store'})
+
+    @app.get('/api/live/vehicles')
+    def live_vehicles(include_stale: bool = Query(False)):
+        snap = collector.get_vehicles_payload(include_stale=include_stale)
+        payload = {
+            **snap,
+            'status': collector.last_status.get('status', 'offline'),
+            'health': collector.last_status,
+        }
+        return JSONResponse(payload, headers={'cache-control': 'no-store'})
+
+    @app.get('/api/live/trip-updates')
+    def live_trip_updates():
+        tu = collector.last_trip_updates or {}
+        items = tu.get('trip_updates') or []
+        return JSONResponse({
+            'provider': tu.get('provider') or collector.last_status.get('provider'),
+            'status': collector.last_status.get('status', 'offline'),
+            't': tu.get('t') or collector.last_status.get('feed_timestamp') or 0,
+            'count': len(items),
+            'trip_updates': items,
+            'error': tu.get('error') or (
+                None if items else 'No GTFS-Realtime TripUpdates feed active; bus-embedded ETA offsets (if any) are included in /api/live/vehicles.'
+            ),
+        }, headers={'cache-control': 'no-store'})
 
     @app.post('/api/live/refresh')
     def live_refresh():
@@ -254,7 +325,7 @@ def create_app(offline_mode: Optional[bool] = None, enable_bg_poll: bool = True)
     def fares_for_route(route_id: str, passenger_category: str = 'adult', as_of_date: Optional[str] = None):
         if not os.path.exists(DB_PATH):
             raise HTTPException(status_code=503, detail='Transit database missing')
-        with sqlite3.connect(DB_PATH) as conn:
+        with contextlib.closing(sqlite3.connect(DB_PATH)) as conn:
             conn.row_factory = sqlite3.Row
             row = conn.execute('SELECT route_id, short_name, category, km FROM routes WHERE route_id = ?', (route_id,)).fetchone()
         if not row:
@@ -273,7 +344,7 @@ def create_app(offline_mode: Optional[bool] = None, enable_bg_poll: bool = True)
     def fares_calculate(req: FareCalcReq):
         if not os.path.exists(DB_PATH):
             raise HTTPException(status_code=503, detail='Transit database missing')
-        with sqlite3.connect(DB_PATH) as conn:
+        with contextlib.closing(sqlite3.connect(DB_PATH)) as conn:
             conn.row_factory = sqlite3.Row
             r = conn.execute('SELECT short_name, category FROM routes WHERE route_id = ?', (req.route_id,)).fetchone()
             if not r:
@@ -315,12 +386,166 @@ def create_app(offline_mode: Optional[bool] = None, enable_bg_poll: bool = True)
             orig_lat=req.origin.lat, orig_lon=req.origin.lon,
             dest_lat=req.destination.lat, dest_lon=req.destination.lon,
             departure_time=req.departure_time,
-            max_walk_m=max(200, min(3000, req.max_walk_distance)),
-            max_transfers=max(0, min(1, req.max_transfers)),
+            arrive_by=req.arrive_by,
+            max_walk_distance=max(200, min(4000, req.max_walk_distance)),
+            max_transfers=max(0, min(3, req.max_transfers)),
+            modes=req.modes,
             passenger_category=req.passenger_category,
             sort_by=req.sort_by,
             as_of_date=req.as_of_date,
         )
+
+    @app.get('/api/metro/stations')
+    def metro_stations():
+        return {
+            'operator': 'Pune Metro (Maha Metro)',
+            'source_url': 'https://www.punemetrorail.org/time-table',
+            'schedule': {
+                'service_hours': '06:00 - 23:00 daily',
+                'peak_hours': ['08:00 - 11:00', '16:00 - 20:00'],
+                'peak_frequency_min': 6,
+                'off_peak_frequency_min': 10,
+                'effective_date': '2025-08-15',
+            },
+            'interchanges': [{'code': 'CVC', 'name': 'District Court (Civil Court)', 'lines': ['Purple Line', 'Aqua Line']}],
+            'stations': places._metro_stations,
+        }
+
+    @app.get('/api/metro/fares')
+    def metro_fares(
+        from_station: str = Query(..., min_length=1),
+        to_station: str = Query(..., min_length=1),
+        ticket_type: str = Query('token'),
+    ):
+        return pune_metro_fares.calculate_metro_fare(from_station, to_station, ticket_type=ticket_type)
+
+    # ── PuneBus AI Journey Assistant (Gemini + Backend Verified Grounding) ──
+    @app.get('/api/ai/health')
+    def ai_health():
+        return {
+            'ok': True,
+            'service': 'PuneBus AI',
+            'tools_registered': sorted(ai_assistant.ALLOWED_TOOLS),
+            'gemini': ai_assistant.gemini.health_summary(),
+        }
+
+    @app.get('/api/ai/tools')
+    def ai_tools():
+        return {'tools': sorted(ai_assistant.ALLOWED_TOOLS)}
+
+    @app.post('/api/ai/chat')
+    def ai_chat(req: AiChatReq, request: Request):
+        ip = request.client.host if request.client else '127.0.0.1'
+        uloc = {'lat': req.user_location.lat, 'lon': req.user_location.lon} if req.user_location else None
+        try:
+            res = ai_assistant.handle_chat(
+                query=req.query,
+                conversation_id=req.conversation_id,
+                user_location=uloc,
+                client_ip=ip,
+            )
+            return JSONResponse(res, headers={'cache-control': 'no-store'})
+        except ValueError as ve:
+            raise HTTPException(status_code=400, detail=str(ve))
+        except PermissionError as pe:
+            raise HTTPException(status_code=429, detail=str(pe))
+
+    @app.get('/api/walk/route')
+    def walk_route(from_lat: float, from_lon: float, to_lat: float, to_lon: float):
+        return places.walk_info(from_lat, from_lon, to_lat, to_lon)
+
+    # ── Backend-Safe Map Style, Satellite & Traffic Provider Configuration ──
+    def _traffic_summary() -> Dict[str, Any]:
+        tomtom_key = (os.getenv('TOMTOM_API_KEY') or '').strip()
+        here_key = (os.getenv('HERE_API_KEY') or '').strip()
+        custom_tf = (os.getenv('TRAFFIC_FLOW_TILE_URL') or '').strip()
+        ext_ok = bool(tomtom_key or here_key or custom_tf)
+        ext_name = 'TomTom Traffic Flow' if tomtom_key else ('HERE Traffic Flow' if here_key else ('Custom Traffic Flow' if custom_tf else None))
+
+        speeds_path = os.path.join(LIVE_DIR, 'speeds.json')
+        speeds_meta: Dict[str, Any] = {'available': False, 'source': None, 'age_seconds': None, 'live_segments': 0, 'historical_segments': 0, 'city_median_kmh': None}
+        if os.path.exists(speeds_path):
+            try:
+                sp = json.load(open(speeds_path, encoding='utf-8'))
+                st = int(sp.get('t') or 0)
+                age_s = max(0, int(time.time() - st)) if st else None
+                segs = (sp.get('s') or {}).values()
+                live_n = sum(1 for row in segs if isinstance(row, list) and len(row) > 0 and isinstance(row[0], (int, float)) and row[0] >= 0)
+                hist_n = sum(1 for row in (sp.get('s') or {}).values() if isinstance(row, list) and len(row) > 2 and any(isinstance(x, (int, float)) and x >= 0 for x in row[2:]))
+                speeds_meta = {
+                    'available': True,
+                    'source': sp.get('source') or 'pune_local_archive',
+                    'timestamp': st,
+                    'age_seconds': age_s,
+                    'is_recent_window': bool(age_s is not None and age_s <= 3600 and live_n > 0),
+                    'live_segments': live_n,
+                    'historical_segments': hist_n,
+                    'total_segments': len(sp.get('s') or {}),
+                    'days_history': sp.get('days'),
+                    'city_median_kmh': (sp.get('city') or {}).get('now'),
+                }
+            except Exception:
+                pass
+        return {
+            'external_live_provider_configured': ext_ok,
+            'external_provider_name': ext_name,
+            'external_status': 'ONLINE' if ext_ok else 'UNAVAILABLE',
+            'external_status_reason': None if ext_ok else 'No external road-traffic provider API key configured; never fabricating road car traffic.',
+            'external_tile_url': '/api/tiles/traffic/{z}/{x}/{y}' if ext_ok else None,
+            'pmpml_observed_speeds': speeds_meta,
+        }
+
+    @app.get('/api/map/config')
+    def map_config():
+        mt_key = (os.getenv('MAPTILER_API_KEY') or '').strip()
+        sat_env = (os.getenv('SATELLITE_TILE_URL') or '').strip()
+        proxied = bool(mt_key or sat_env)
+        sat_cfg = {
+            'provider': 'maptiler_satellite' if mt_key else ('custom_env_satellite' if sat_env else 'esri_world_imagery'),
+            'tile_url': '/api/tiles/satellite/{z}/{x}/{y}' if proxied else 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+            'labels_tile_url': 'https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',
+            'attribution': 'MapTiler Satellite' if mt_key else 'Imagery © Esri, Maxar, Earthstar Geographics, and the GIS User Community',
+            'maxzoom': 19,
+            'uses_backend_proxy': proxied,
+        }
+        return JSONResponse({'satellite': sat_cfg, 'traffic': _traffic_summary()}, headers={'cache-control': 'no-store'})
+
+    @app.get('/api/map/traffic-status')
+    def map_traffic_status():
+        return JSONResponse(_traffic_summary(), headers={'cache-control': 'no-store'})
+
+    def _proxy_tile(url_template: str, z: int, x: int, y: int) -> Response:
+        import urllib.request
+        if z < 0 or z > 20 or x < 0 or y < 0:
+            raise HTTPException(status_code=400, detail='Invalid tile coordinates')
+        target = url_template.format(z=z, x=x, y=y)
+        try:
+            req = urllib.request.Request(target, headers={'User-Agent': 'PuneBus/1.0'})
+            with urllib.request.urlopen(req, timeout=8) as r:
+                ctype = r.headers.get('content-type') or 'image/jpeg'
+                return Response(content=r.read(), media_type=ctype, headers={'cache-control': 'public, max-age=3600'})
+        except Exception:
+            raise HTTPException(status_code=502, detail='Upstream tile fetch failed')
+
+    @app.get('/api/tiles/satellite/{z}/{x}/{y}')
+    def proxy_satellite_tile(z: int, x: int, y: int):
+        mt_key = (os.getenv('MAPTILER_API_KEY') or '').strip()
+        sat_env = (os.getenv('SATELLITE_TILE_URL') or '').strip()
+        if mt_key:
+            return _proxy_tile(f'https://api.maptiler.com/tiles/satellite-v2/{{z}}/{{x}}/{{y}}.jpg?key={mt_key}', z, x, y)
+        if sat_env:
+            return _proxy_tile(sat_env, z, x, y)
+        raise HTTPException(status_code=404, detail='No custom backend satellite key configured')
+
+    @app.get('/api/tiles/traffic/{z}/{x}/{y}')
+    def proxy_traffic_tile(z: int, x: int, y: int):
+        tomtom_key = (os.getenv('TOMTOM_API_KEY') or '').strip()
+        custom_tf = (os.getenv('TRAFFIC_FLOW_TILE_URL') or '').strip()
+        if tomtom_key:
+            return _proxy_tile(f'https://api.tomtom.com/traffic/map/4/tile/flow/relative0/{{z}}/{{x}}/{{y}}.png?key={tomtom_key}', z, x, y)
+        if custom_tf:
+            return _proxy_tile(custom_tf, z, x, y)
+        raise HTTPException(status_code=404, detail='No live road traffic provider configured')
 
     # ── Share / Deep-link helpers ──
     @app.get('/r/{sn}')
@@ -341,6 +566,9 @@ def create_app(offline_mode: Optional[bool] = None, enable_bg_poll: bool = True)
     app.mount('/web', StaticFiles(directory=WEB_DIR, html=True), name='web')
     app.mount('/', StaticFiles(directory=WEB_DIR, html=True), name='root')
 
+    app.state.places = places
+    app.state.collector = collector
+    app.state.ai_assistant = ai_assistant
     return app
 
 
@@ -355,7 +583,7 @@ def main() -> int:
     ap.add_argument('--port', type=int, default=8010)
     ap.add_argument('--offline', action='store_true')
     args = ap.parse_args()
-    application = create_app(offline_mode=args.offline)
+    application = app if bool(args.offline) == bool(app.state.collector.offline_mode) else create_app(offline_mode=args.offline)
     uvicorn.run(application, host=args.host, port=args.port, log_level='warning')
     return 0
 

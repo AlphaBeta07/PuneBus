@@ -1,0 +1,10 @@
+{
+  "routingDefaults": {
+    "walk": {
+      "speed": 1.35,
+      "reluctance": 2.0
+    },
+    "transferSlack": "PT2M",
+    "numItineraries": 6
+  }
+}

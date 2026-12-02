@@ -1,0 +1,480 @@
+{
+  "type" : "FeatureCollection",
+  "features" : [ {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Node 13415598469 is the intersection of a linear barrier and a linear highway but it doesn't have barrier tags on it. According to the OpenStreetMap Wiki, such mapping is ambiguous. Please check if traversal is possible across the barrier and add the appropriate tags on the node."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.729876,18.562526]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e4c"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Node 12593111766 is the intersection of a linear barrier and a linear highway but it doesn't have barrier tags on it. According to the OpenStreetMap Wiki, such mapping is ambiguous. Please check if traversal is possible across the barrier and add the appropriate tags on the node."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.768487,18.613284]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e4d"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Node 12593104707 is the intersection of a linear barrier and a linear highway but it doesn't have barrier tags on it. According to the OpenStreetMap Wiki, such mapping is ambiguous. Please check if traversal is possible across the barrier and add the appropriate tags on the node."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.768412,18.613289]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e4e"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Node 5281322324 is the intersection of a linear barrier and a linear highway but it doesn't have barrier tags on it. According to the OpenStreetMap Wiki, such mapping is ambiguous. Please check if traversal is possible across the barrier and add the appropriate tags on the node."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.7734,18.646815]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e4f"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Node 11127158495 is the intersection of a linear barrier and a linear highway but it doesn't have barrier tags on it. According to the OpenStreetMap Wiki, such mapping is ambiguous. Please check if traversal is possible across the barrier and add the appropriate tags on the node."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.884288,18.580114]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e50"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Node 11019019372 is the intersection of a linear barrier and a linear highway but it doesn't have barrier tags on it. According to the OpenStreetMap Wiki, such mapping is ambiguous. Please check if traversal is possible across the barrier and add the appropriate tags on the node."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.778834,18.614365]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e51"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Node 10982011289 is the intersection of a linear barrier and a linear highway but it doesn't have barrier tags on it. According to the OpenStreetMap Wiki, such mapping is ambiguous. Please check if traversal is possible across the barrier and add the appropriate tags on the node."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.715656,18.598696]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e52"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Node 10245115750 is the intersection of a linear barrier and a linear highway but it doesn't have barrier tags on it. According to the OpenStreetMap Wiki, such mapping is ambiguous. Please check if traversal is possible across the barrier and add the appropriate tags on the node."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.769356,18.597278]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e53"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Node 9969644663 is the intersection of a linear barrier and a linear highway but it doesn't have barrier tags on it. According to the OpenStreetMap Wiki, such mapping is ambiguous. Please check if traversal is possible across the barrier and add the appropriate tags on the node."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.769246,18.596822]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e54"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Node 9960902363 is the intersection of a linear barrier and a linear highway but it doesn't have barrier tags on it. According to the OpenStreetMap Wiki, such mapping is ambiguous. Please check if traversal is possible across the barrier and add the appropriate tags on the node."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.769232,18.596688]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e55"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Node 10245115743 is the intersection of a linear barrier and a linear highway but it doesn't have barrier tags on it. According to the OpenStreetMap Wiki, such mapping is ambiguous. Please check if traversal is possible across the barrier and add the appropriate tags on the node."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.769415,18.597545]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e56"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Node 9960968784 is the intersection of a linear barrier and a linear highway but it doesn't have barrier tags on it. According to the OpenStreetMap Wiki, such mapping is ambiguous. Please check if traversal is possible across the barrier and add the appropriate tags on the node."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.76945,18.596782]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e57"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Node 10975987326 is the intersection of a linear barrier and a linear highway but it doesn't have barrier tags on it. According to the OpenStreetMap Wiki, such mapping is ambiguous. Please check if traversal is possible across the barrier and add the appropriate tags on the node."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.776717,18.600093]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e58"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Node 10898562334 is the intersection of a linear barrier and a linear highway but it doesn't have barrier tags on it. According to the OpenStreetMap Wiki, such mapping is ambiguous. Please check if traversal is possible across the barrier and add the appropriate tags on the node."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.768016,18.512293]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e59"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Node 7209724527 is the intersection of a linear barrier and a linear highway but it doesn't have barrier tags on it. According to the OpenStreetMap Wiki, such mapping is ambiguous. Please check if traversal is possible across the barrier and add the appropriate tags on the node."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.925238,18.412513]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e5a"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Node 10980008860 is the intersection of a linear barrier and a linear highway but it doesn't have barrier tags on it. According to the OpenStreetMap Wiki, such mapping is ambiguous. Please check if traversal is possible across the barrier and add the appropriate tags on the node."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.769388,18.597405]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e5b"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Node 9880547822 is the intersection of a linear barrier and a linear highway but it doesn't have barrier tags on it. According to the OpenStreetMap Wiki, such mapping is ambiguous. Please check if traversal is possible across the barrier and add the appropriate tags on the node."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.768515,18.594383]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e5c"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Node 9968232122 is the intersection of a linear barrier and a linear highway but it doesn't have barrier tags on it. According to the OpenStreetMap Wiki, such mapping is ambiguous. Please check if traversal is possible across the barrier and add the appropriate tags on the node."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.768512,18.594456]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e5d"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Node 9968232123 is the intersection of a linear barrier and a linear highway but it doesn't have barrier tags on it. According to the OpenStreetMap Wiki, such mapping is ambiguous. Please check if traversal is possible across the barrier and add the appropriate tags on the node."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.768497,18.594703]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e5e"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Node 9880547835 is the intersection of a linear barrier and a linear highway but it doesn't have barrier tags on it. According to the OpenStreetMap Wiki, such mapping is ambiguous. Please check if traversal is possible across the barrier and add the appropriate tags on the node."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.768492,18.594803]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e5f"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Node 10537520429 is the intersection of a linear barrier and a linear highway but it doesn't have barrier tags on it. According to the OpenStreetMap Wiki, such mapping is ambiguous. Please check if traversal is possible across the barrier and add the appropriate tags on the node."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.769205,18.595311]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e60"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Node 9937240739 is the intersection of a linear barrier and a linear highway but it doesn't have barrier tags on it. According to the OpenStreetMap Wiki, such mapping is ambiguous. Please check if traversal is possible across the barrier and add the appropriate tags on the node."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.769669,18.595396]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e61"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Node 9937240731 is the intersection of a linear barrier and a linear highway but it doesn't have barrier tags on it. According to the OpenStreetMap Wiki, such mapping is ambiguous. Please check if traversal is possible across the barrier and add the appropriate tags on the node."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.771099,18.595663]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e62"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Node 10246099216 is the intersection of a linear barrier and a linear highway but it doesn't have barrier tags on it. According to the OpenStreetMap Wiki, such mapping is ambiguous. Please check if traversal is possible across the barrier and add the appropriate tags on the node."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.771453,18.595746]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e63"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Node 10246099218 is the intersection of a linear barrier and a linear highway but it doesn't have barrier tags on it. According to the OpenStreetMap Wiki, such mapping is ambiguous. Please check if traversal is possible across the barrier and add the appropriate tags on the node."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.77181,18.595816]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e64"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Node 10246082789 is the intersection of a linear barrier and a linear highway but it doesn't have barrier tags on it. According to the OpenStreetMap Wiki, such mapping is ambiguous. Please check if traversal is possible across the barrier and add the appropriate tags on the node."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.772121,18.595882]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e65"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Node 10258398526 is the intersection of a linear barrier and a linear highway but it doesn't have barrier tags on it. According to the OpenStreetMap Wiki, such mapping is ambiguous. Please check if traversal is possible across the barrier and add the appropriate tags on the node."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.772229,18.595906]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e66"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Node 10246521744 is the intersection of a linear barrier and a linear highway but it doesn't have barrier tags on it. According to the OpenStreetMap Wiki, such mapping is ambiguous. Please check if traversal is possible across the barrier and add the appropriate tags on the node."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.703469,18.668254]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e67"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Node 10246036668 is the intersection of a linear barrier and a linear highway but it doesn't have barrier tags on it. According to the OpenStreetMap Wiki, such mapping is ambiguous. Please check if traversal is possible across the barrier and add the appropriate tags on the node."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.913429,18.620241]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e68"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Node 10241923705 is the intersection of a linear barrier and a linear highway but it doesn't have barrier tags on it. According to the OpenStreetMap Wiki, such mapping is ambiguous. Please check if traversal is possible across the barrier and add the appropriate tags on the node."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.915267,18.589486]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e69"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Node 10013235734 is the intersection of a linear barrier and a linear highway but it doesn't have barrier tags on it. According to the OpenStreetMap Wiki, such mapping is ambiguous. Please check if traversal is possible across the barrier and add the appropriate tags on the node."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.781551,18.58814]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e6a"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Node 13955694070 is the intersection of a linear barrier and a linear highway but it doesn't have barrier tags on it. According to the OpenStreetMap Wiki, such mapping is ambiguous. Please check if traversal is possible across the barrier and add the appropriate tags on the node."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.879604,18.514436]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e6b"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Node 9566291633 is the intersection of a linear barrier and a linear highway but it doesn't have barrier tags on it. According to the OpenStreetMap Wiki, such mapping is ambiguous. Please check if traversal is possible across the barrier and add the appropriate tags on the node."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.808223,18.501368]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e6c"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Node 8013087319 is the intersection of a linear barrier and a linear highway but it doesn't have barrier tags on it. According to the OpenStreetMap Wiki, such mapping is ambiguous. Please check if traversal is possible across the barrier and add the appropriate tags on the node."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.815446,18.575532]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e6d"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Node 7999476760 is the intersection of a linear barrier and a linear highway but it doesn't have barrier tags on it. According to the OpenStreetMap Wiki, such mapping is ambiguous. Please check if traversal is possible across the barrier and add the appropriate tags on the node."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.912983,18.622129]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e6e"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Node 7999476713 is the intersection of a linear barrier and a linear highway but it doesn't have barrier tags on it. According to the OpenStreetMap Wiki, such mapping is ambiguous. Please check if traversal is possible across the barrier and add the appropriate tags on the node."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.913486,18.619997]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e6f"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Node 4697466385 is the intersection of a linear barrier and a linear highway but it doesn't have barrier tags on it. According to the OpenStreetMap Wiki, such mapping is ambiguous. Please check if traversal is possible across the barrier and add the appropriate tags on the node."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.912477,18.624975]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e70"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Node 12945839358 is the intersection of a linear barrier and a linear highway but it doesn't have barrier tags on it. According to the OpenStreetMap Wiki, such mapping is ambiguous. Please check if traversal is possible across the barrier and add the appropriate tags on the node."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.967073,18.482022]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e71"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Node 2445818570 is the intersection of a linear barrier and a linear highway but it doesn't have barrier tags on it. According to the OpenStreetMap Wiki, such mapping is ambiguous. Please check if traversal is possible across the barrier and add the appropriate tags on the node."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.77097,18.651156]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e72"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Node 14162440018 is the intersection of a linear barrier and a linear highway but it doesn't have barrier tags on it. According to the OpenStreetMap Wiki, such mapping is ambiguous. Please check if traversal is possible across the barrier and add the appropriate tags on the node."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.935483,18.473692]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e73"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Node 6270715617 is the intersection of a linear barrier and a linear highway but it doesn't have barrier tags on it. According to the OpenStreetMap Wiki, such mapping is ambiguous. Please check if traversal is possible across the barrier and add the appropriate tags on the node."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.817171,18.575738]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e74"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Node 5849361326 is the intersection of a linear barrier and a linear highway but it doesn't have barrier tags on it. According to the OpenStreetMap Wiki, such mapping is ambiguous. Please check if traversal is possible across the barrier and add the appropriate tags on the node."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.774466,18.763831]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e75"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Node 676043296 is the intersection of a linear barrier and a linear highway but it doesn't have barrier tags on it. According to the OpenStreetMap Wiki, such mapping is ambiguous. Please check if traversal is possible across the barrier and add the appropriate tags on the node."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.91403,18.589358]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e76"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Node 10994023203 is the intersection of a linear barrier and a linear highway but it doesn't have barrier tags on it. According to the OpenStreetMap Wiki, such mapping is ambiguous. Please check if traversal is possible across the barrier and add the appropriate tags on the node."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.833829,18.474738]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e77"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Node 10994023202 is the intersection of a linear barrier and a linear highway but it doesn't have barrier tags on it. According to the OpenStreetMap Wiki, such mapping is ambiguous. Please check if traversal is possible across the barrier and add the appropriate tags on the node."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.833723,18.474759]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e78"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Node 6270715614 is the intersection of a linear barrier and a linear highway but it doesn't have barrier tags on it. According to the OpenStreetMap Wiki, such mapping is ambiguous. Please check if traversal is possible across the barrier and add the appropriate tags on the node."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.818554,18.576027]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e79"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Node 6270715612 is the intersection of a linear barrier and a linear highway but it doesn't have barrier tags on it. According to the OpenStreetMap Wiki, such mapping is ambiguous. Please check if traversal is possible across the barrier and add the appropriate tags on the node."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.819338,18.5762]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e7a"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Node 2265513060 is the intersection of a linear barrier and a linear highway but it doesn't have barrier tags on it. According to the OpenStreetMap Wiki, such mapping is ambiguous. Please check if traversal is possible across the barrier and add the appropriate tags on the node."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.806731,18.501924]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e7b"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Node 2265513022 is the intersection of a linear barrier and a linear highway but it doesn't have barrier tags on it. According to the OpenStreetMap Wiki, such mapping is ambiguous. Please check if traversal is possible across the barrier and add the appropriate tags on the node."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.808809,18.49612]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e7c"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Node 13076935800 is the intersection of a linear barrier and a linear highway but it doesn't have barrier tags on it. According to the OpenStreetMap Wiki, such mapping is ambiguous. Please check if traversal is possible across the barrier and add the appropriate tags on the node."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.813391,18.494616]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e7d"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Node 10097053809 is the intersection of a linear barrier and a linear highway but it doesn't have barrier tags on it. According to the OpenStreetMap Wiki, such mapping is ambiguous. Please check if traversal is possible across the barrier and add the appropriate tags on the node."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.815207,18.494311]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e7e"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Node 13975098829 is the intersection of a linear barrier and a linear highway but it doesn't have barrier tags on it. According to the OpenStreetMap Wiki, such mapping is ambiguous. Please check if traversal is possible across the barrier and add the appropriate tags on the node."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.795111,18.638664]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e7f"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Node 2848514304 is the intersection of a linear barrier and a linear highway but it doesn't have barrier tags on it. According to the OpenStreetMap Wiki, such mapping is ambiguous. Please check if traversal is possible across the barrier and add the appropriate tags on the node."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.927803,18.509271]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e80"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Node 1240745837 is the intersection of a linear barrier and a linear highway but it doesn't have barrier tags on it. According to the OpenStreetMap Wiki, such mapping is ambiguous. Please check if traversal is possible across the barrier and add the appropriate tags on the node."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.923526,18.586031]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e81"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Node 11290635629 is the intersection of a linear barrier and a linear highway but it doesn't have barrier tags on it. According to the OpenStreetMap Wiki, such mapping is ambiguous. Please check if traversal is possible across the barrier and add the appropriate tags on the node."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.915429,18.589296]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e82"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Node 5296014638 is the intersection of a linear barrier and a linear highway but it doesn't have barrier tags on it. According to the OpenStreetMap Wiki, such mapping is ambiguous. Please check if traversal is possible across the barrier and add the appropriate tags on the node."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.775376,18.642467]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e83"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Node 2506853072 is the intersection of a linear barrier and a linear highway but it doesn't have barrier tags on it. According to the OpenStreetMap Wiki, such mapping is ambiguous. Please check if traversal is possible across the barrier and add the appropriate tags on the node."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.775321,18.642369]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e84"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Node 2506853077 is the intersection of a linear barrier and a linear highway but it doesn't have barrier tags on it. According to the OpenStreetMap Wiki, such mapping is ambiguous. Please check if traversal is possible across the barrier and add the appropriate tags on the node."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.77492,18.64249]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e85"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Node 10232611968 is the intersection of a linear barrier and a linear highway but it doesn't have barrier tags on it. According to the OpenStreetMap Wiki, such mapping is ambiguous. Please check if traversal is possible across the barrier and add the appropriate tags on the node."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.774901,18.642437]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e86"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Node 5296014636 is the intersection of a linear barrier and a linear highway but it doesn't have barrier tags on it. According to the OpenStreetMap Wiki, such mapping is ambiguous. Please check if traversal is possible across the barrier and add the appropriate tags on the node."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.774866,18.642333]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e87"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Node 10232611970 is the intersection of a linear barrier and a linear highway but it doesn't have barrier tags on it. According to the OpenStreetMap Wiki, such mapping is ambiguous. Please check if traversal is possible across the barrier and add the appropriate tags on the node."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.774847,18.642247]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e88"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Node 5296014643 is the intersection of a linear barrier and a linear highway but it doesn't have barrier tags on it. According to the OpenStreetMap Wiki, such mapping is ambiguous. Please check if traversal is possible across the barrier and add the appropriate tags on the node."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.774843,18.642227]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e89"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Node 5281313775 is the intersection of a linear barrier and a linear highway but it doesn't have barrier tags on it. According to the OpenStreetMap Wiki, such mapping is ambiguous. Please check if traversal is possible across the barrier and add the appropriate tags on the node."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.774751,18.647447]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e8a"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Node 5313890366 is the intersection of a linear barrier and a linear highway but it doesn't have barrier tags on it. According to the OpenStreetMap Wiki, such mapping is ambiguous. Please check if traversal is possible across the barrier and add the appropriate tags on the node."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.763619,18.657109]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e8b"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Node 5303399587 is the intersection of a linear barrier and a linear highway but it doesn't have barrier tags on it. According to the OpenStreetMap Wiki, such mapping is ambiguous. Please check if traversal is possible across the barrier and add the appropriate tags on the node."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.763175,18.654745]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e8c"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Node 10246044329 is the intersection of a linear barrier and a linear highway but it doesn't have barrier tags on it. According to the OpenStreetMap Wiki, such mapping is ambiguous. Please check if traversal is possible across the barrier and add the appropriate tags on the node."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.763115,18.654732]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e8d"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Node 5303399586 is the intersection of a linear barrier and a linear highway but it doesn't have barrier tags on it. According to the OpenStreetMap Wiki, such mapping is ambiguous. Please check if traversal is possible across the barrier and add the appropriate tags on the node."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.762904,18.654685]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e8e"
+  }, {
+    "type" : "Feature",
+    "properties" : {
+      "description" : "Node 2445818628 is the intersection of a linear barrier and a linear highway but it doesn't have barrier tags on it. According to the OpenStreetMap Wiki, such mapping is ambiguous. Please check if traversal is possible across the barrier and add the appropriate tags on the node."
+    },
+    "geometry" : {"type":"Point","coordinates":[73.771042,18.652061]},
+    "id" : "fid--3ac29426_1a22cc6f76f_-7e8f"
+  } ]
+}

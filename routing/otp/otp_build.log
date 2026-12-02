@@ -1,0 +1,345 @@
+14:05:32.625 INFO [main]  (OtpStartupInfo.java:41) OTP STARTING UP - Build Street & Transit Graph - Version: 2.11.0-SNAPSHOT, ser.ver.id: 293, commit: 492f1588e680dfa17fa55361fbb487a1d8f0a16f, branch: dev-2.x - Java 25.0.5.1
+14:05:32.635 INFO [main]  (ApplicationShutdownSupport.java:28) Adding shutdown hook 'server-shutdown-info'.
+14:05:32.644 INFO [main]  (OtpStartupInfo.java:55) 
+  ___                 _____     _       ____  _                             
+ / _ \ _ __   ___ _ _|_   _| __(_)_ __ |  _ \| | __ _ _ __  _ __   ___ _ __ 
+| | | | '_ \ / _ \ '_ \| || '__| | '_ \| |_) | |/ _` | '_ \| '_ \ / _ \ '__|
+| |_| | |_) |  __/ | | | || |  | | |_) |  __/| | (_| | | | | | | |  __/ |   
+ \___/| .__/ \___|_| |_|_||_|  |_| .__/|_|   |_|\__,_|_| |_|_| |_|\___|_| 
+      |_|                        |_| 
+Version:     2.11.0-SNAPSHOT
+Ser.ver.id:  293
+Commit:      492f1588e680dfa17fa55361fbb487a1d8f0a16f
+Branch:      dev-2.x
+Build:       2026-11-30T11:34:16Z
+
+14:05:32.645 INFO [main]  (OTPMain.java:110) Searching for configuration and input files in /var/opentripplanner
+14:05:33.309 INFO [main]  (ConfigFileLoader.java:102) Load JSON configuration file '/var/opentripplanner/otp-config.json'
+14:05:33.352 INFO [main]  (ConfigFileLoader.java:103) Summarizing 'otp-config.json': {
+  "otpFeatures" : {
+    "SandboxAPIGeocoder" : true
+  }
+}
+14:05:33.382 INFO [main]  (ConfigFileLoader.java:102) Load JSON configuration file '/var/opentripplanner/build-config.json'
+14:05:33.384 INFO [main]  (ConfigFileLoader.java:103) Summarizing 'build-config.json': {
+  "areaVisibility" : true,
+  "subwayAccessTime" : 2.0,
+  "osmDefaults" : {
+    "timeZone" : "Asia/Kolkata"
+  },
+  "dataImportReport" : true
+}
+14:05:33.535 INFO [main]  (ConfigFileLoader.java:102) Load JSON configuration file '/var/opentripplanner/router-config.json'
+14:05:33.536 INFO [main]  (ConfigFileLoader.java:103) Summarizing 'router-config.json': {
+  "routingDefaults" : {
+    "walkSpeed" : 1.35,
+    "walkReluctance" : 2.0,
+    "transferPenalty" : 180,
+    "minTransferTime" : "PT2M",
+    "maxDirectStreetDuration" : "PT45M"
+  }
+}
+14:05:33.622 WARN [main]  (NodeAdapter.java:168) Unexpected config parameter: 'routingDefaults.minTransferTime:"PT2M"' in 'router-config.json'
+14:05:33.622 WARN [main]  (NodeAdapter.java:168) Unexpected config parameter: 'routingDefaults.walkReluctance:2.0' in 'router-config.json'
+14:05:33.622 WARN [main]  (NodeAdapter.java:168) Unexpected config parameter: 'routingDefaults.walkSpeed:1.35' in 'router-config.json'
+14:05:33.624 INFO [main]  (ConfigFileLoader.java:106) File '/var/opentripplanner/debug-ui-config.json' is not present. Using default configuration.
+14:05:33.630 INFO [main]  (OTPFeature.java:193) Features turned on: 
+	APIServerInfo
+	APIUpdaterStatus
+	ConsiderPatternsForDirectTransfers
+	CostlyAssertions
+	DebugUi
+	FloatingBike
+	GtfsGraphQlApi
+	OptimizeTransfers
+	TransferConstraints
+	TransmodelGraphQlApi
+	WaitForGraphUpdateInPollingUpdaters
+	SandboxAPIGeocoder
+14:05:33.630 INFO [main]  (OTPFeature.java:194) Features turned off: 
+	AlertMetrics
+	ExtraTransferLegOnSameStop
+	IncludeStopsUsedRealTimeInTransfers
+	MinimumTransferTimeIsDefinitive
+	ParallelRouting
+	ActuatorAPI
+	HttpResponseTimeMetrics
+	AsyncGraphQLFetchers
+	CarPooling
+	Emission
+	TaxiRouting
+	EmpiricalDelay
+	DataOverlay
+	DebugRasterTiles
+	FaresV2
+	FlexRouting
+	GoogleCloudStorage
+	MultiCriteriaGroupMaxFilter
+	OjpApi
+	RealtimeResolver
+	ReportApi
+	SandboxAPIMapboxVectorTilesApi
+	SandboxAPIParkAndRideApi
+	Sorlandsbanen
+	TransferAnalyzer
+	TriasApi
+14:05:33.633 WARN [main]  (OTPFeature.java:197) FEATURES THAT SHOULD BE TURNED OFF IN PRODUCTION: 
+	CostlyAssertions
+14:05:33.766 INFO [main]  (GraphBuilderDataSources.java:343) Data source location(s): HTTPS, /var/opentripplanner
+14:05:33.766 INFO [main]  (GraphBuilderDataSources.java:346) Existing files expected to be read or written:
+14:05:33.781 INFO [main]  (GraphBuilderDataSources.java:349) - ⚙️ build-config.json  /var/opentripplanner  2026-11-30 14:05:20  139 bytes
+14:05:33.790 INFO [main]  (GraphBuilderDataSources.java:349) - ⚙️ otp-config.json  /var/opentripplanner  2026-11-30 14:05:26  58 bytes
+14:05:33.799 INFO [main]  (GraphBuilderDataSources.java:349) - ⚙️ router-config.json  /var/opentripplanner  2026-11-30 14:05:23  179 bytes
+14:05:33.806 INFO [main]  (GraphBuilderDataSources.java:349) - 🌍 pune.osm.pbf  /var/opentripplanner  2026-11-30 13:55:47  19.5 MB
+14:05:33.811 INFO [main]  (GraphBuilderDataSources.java:349) - 🚌 pmpml_gtfs_compat.zip  /var/opentripplanner  2026-11-30 13:48:37  4.8 MB
+14:05:33.817 INFO [main]  (GraphBuilderDataSources.java:349) - 🚌 pune_metro_gtfs.zip  /var/opentripplanner  2026-11-30 14:04:47  57 kB
+14:05:33.889 INFO [main]  (ScheduledTimetableIndex.java:51) Index scheduled timetable data...
+14:05:33.891 INFO [main]  (ScheduledTimetableIndex.java:98) Index scheduled timetable data complete.
+14:05:33.891 WARN [main]  (ConstructApplication.java:134) Cannot create Raptor data, that requires the graph to have transit data and be indexed.
+14:05:33.891 INFO [main]  (ConstructApplication.java:138) Creating transit layer for Raptor routing.
+14:05:33.902 INFO [main]  (RaptorTransitDataMapper.java:78) Mapping raptorTransitData from TransitRepository...
+14:05:33.912 INFO [main]  (RaptorTransitDataMapper.java:93) Mapping complete.
+14:05:33.936 INFO [main]  (ConstructApplication.java:189) Wiring up and configuring graph builder task.
+14:05:33.941 WARN [main]  (TransitRepository.java:211) graph contains no agencies (yet); API request times will be interpreted as GMT.
+14:05:34.144 INFO [main]  (OsmModule.java:146) Gathering OSM from provider: DefaultOsmProvider{source: OSM /var/opentripplanner/pune.osm.pbf, cacheDataInMem: false}
+14:05:34.145 INFO [main]  (OsmModule.java:147) Using OSM way configuration from OsmTagMapper.
+14:05:34.172 INFO [main]  (DefaultOsmProvider.java:101) Parse OSM Relations progress tracking started.
+14:05:35.687 INFO [main]  (DefaultOsmProvider.java:101) Parse OSM Relations progress tracking complete. 19.5 MB done in 1s514ms (12.9 MB per second). 
+14:05:35.696 INFO [main]  (DefaultOsmProvider.java:101) Parse OSM Ways progress tracking started.
+14:05:36.623 INFO [main]  (DefaultOsmProvider.java:101) Parse OSM Ways progress tracking complete. 7.1 MB done in 926ms (7.7 MB per second). 
+14:05:36.784 INFO [main]  (DefaultOsmProvider.java:101) Parse OSM Nodes progress tracking started.
+14:05:38.074 INFO [main]  (DefaultOsmProvider.java:101) Parse OSM Nodes progress tracking complete. 12.3 MB done in 1s289ms (9.5 MB per second). 
+14:05:38.234 INFO [main]  (OsmModule.java:155) Building street graph from OSM
+14:05:38.244 INFO [main]  (ParkingProcessor.java:75) Processing car P+R nodes.
+14:05:38.244 INFO [main]  (ParkingProcessor.java:114) Created 0 car P+R nodes.
+14:05:38.543 INFO [main]  (BidirectionalWayPropertiesIndex.java:55) Compute way properties progress tracking started.
+14:05:39.986 INFO [main]  (BidirectionalWayPropertiesIndex.java:75) Compute way properties progress tracking complete. 112,852 done in 1s442ms (78,207 per second). 
+14:05:39.988 INFO [main]  (CarSpeedIndex.java:38) Compute car speeds progress tracking started.
+14:05:40.163 INFO [main]  (CarSpeedIndex.java:66) Compute car speeds progress tracking complete. 112,852 done in 173ms (648,575 per second). 
+14:05:40.163 INFO [main]  (OsmModule.java:346) Build street graph progress tracking started.
+14:05:43.718 INFO [main]  (OsmModule.java:559) Build street graph progress tracking complete. 112,269 done in 3s554ms (31,581 per second). 
+14:05:43.718 INFO [main]  (OsmModule.java:274) Building visibility graphs for walkable areas.
+14:05:44.886 INFO [main]  (OsmModule.java:316) Build visibility graph for areas progress tracking complete. 84 done in 853ms (98 per second). 
+14:05:44.886 INFO [main]  (OsmModule.java:326) Done building visibility graphs for walkable areas.
+14:05:44.887 INFO [main]  (OsmModule.java:564) Building edges to pass through linear barriers
+14:05:44.892 INFO [main]  (OsmModule.java:582) Build edges through barriers progress tracking complete. 123 done in 4ms (24,600 per second). 
+14:05:44.892 INFO [main]  (OsmModule.java:583) Complete building edges through linear barriers
+14:05:44.968 INFO [main]  (OsmModule.java:228) Created 1 car P+R areas.
+14:05:45.395 INFO [main]  (GtfsBundle.java:114) reading GTFS bundle at /var/opentripplanner/pmpml_gtfs_compat.zip (1)
+14:05:45.420 INFO [main]  (GtfsBundle.java:128) Reading entity: org.onebusaway.gtfs.model.Agency
+14:05:45.549 INFO [main]  (GtfsBundle.java:128) Reading entity: org.onebusaway.gtfs.model.Block
+14:05:45.552 INFO [main]  (GtfsBundle.java:128) Reading entity: org.onebusaway.gtfs.model.ShapePoint
+14:05:46.932 INFO [main]  (GtfsBundle.java:128) Reading entity: org.onebusaway.gtfs.model.Icon
+14:05:46.936 INFO [main]  (GtfsBundle.java:125) Skipping entity: org.onebusaway.gtfs.model.Area
+14:05:46.937 INFO [main]  (GtfsBundle.java:128) Reading entity: org.onebusaway.gtfs.model.BookingRule
+14:05:46.942 INFO [main]  (GtfsBundle.java:128) Reading entity: org.onebusaway.gtfs.model.Route
+14:05:46.963 INFO [main]  (GtfsBundle.java:125) Skipping entity: org.onebusaway.gtfs.model.RouteNetworkAssignment
+14:05:46.963 INFO [main]  (GtfsBundle.java:128) Reading entity: org.onebusaway.gtfs.model.Level
+14:05:46.964 INFO [main]  (GtfsBundle.java:128) Reading entity: org.onebusaway.gtfs.model.Stop
+14:05:47.026 INFO [main]  (GtfsBundle.java:128) Reading entity: org.onebusaway.gtfs.model.Location
+14:05:47.028 INFO [main]  (GtfsBundle.java:128) Reading entity: org.onebusaway.gtfs.model.LocationGroup
+14:05:47.032 INFO [main]  (GtfsBundle.java:128) Reading entity: org.onebusaway.gtfs.model.LocationGroupElement
+14:05:47.035 INFO [main]  (GtfsBundle.java:128) Reading entity: org.onebusaway.gtfs.model.Trip
+14:05:47.089 INFO [main]  (GtfsBundle.java:125) Skipping entity: org.onebusaway.gtfs.model.StopAreaElement
+14:05:47.089 INFO [main]  (GtfsBundle.java:128) Reading entity: org.onebusaway.gtfs.model.StopTime
+14:05:49.526 INFO [main]  (GtfsBundle.java:128) Reading entity: org.onebusaway.gtfs.model.ServiceCalendar
+14:05:49.534 INFO [main]  (GtfsBundle.java:128) Reading entity: org.onebusaway.gtfs.model.ServiceCalendarDate
+14:05:49.535 INFO [main]  (GtfsBundle.java:125) Skipping entity: org.onebusaway.gtfs.model.RiderCategory
+14:05:49.536 INFO [main]  (GtfsBundle.java:125) Skipping entity: org.onebusaway.gtfs.model.FareMedium
+14:05:49.536 INFO [main]  (GtfsBundle.java:125) Skipping entity: org.onebusaway.gtfs.model.FareProduct
+14:05:49.536 INFO [main]  (GtfsBundle.java:125) Skipping entity: org.onebusaway.gtfs.model.FareLegRule
+14:05:49.536 INFO [main]  (GtfsBundle.java:128) Reading entity: org.onebusaway.gtfs.model.FareAttribute
+14:05:49.537 INFO [main]  (GtfsBundle.java:128) Reading entity: org.onebusaway.gtfs.model.FareRule
+14:05:49.546 INFO [main]  (GtfsBundle.java:125) Skipping entity: org.onebusaway.gtfs.model.FareTransferRule
+14:05:49.547 INFO [main]  (GtfsBundle.java:128) Reading entity: org.onebusaway.gtfs.model.Frequency
+14:05:49.549 INFO [main]  (GtfsBundle.java:128) Reading entity: org.onebusaway.gtfs.model.Pathway
+14:05:49.558 INFO [main]  (GtfsBundle.java:128) Reading entity: org.onebusaway.gtfs.model.Transfer
+14:05:49.560 INFO [main]  (GtfsBundle.java:128) Reading entity: org.onebusaway.gtfs.model.FeedInfo
+14:05:49.577 INFO [main]  (GtfsBundle.java:128) Reading entity: org.onebusaway.gtfs.model.Ridership
+14:05:49.580 INFO [main]  (GtfsBundle.java:128) Reading entity: org.onebusaway.gtfs.model.Translation
+14:05:49.582 INFO [main]  (GtfsBundle.java:128) Reading entity: org.onebusaway.gtfs.model.Vehicle
+14:05:49.584 INFO [main]  (GtfsBundle.java:128) Reading entity: org.onebusaway.gtfs.model.Facility
+14:05:49.596 INFO [main]  (GtfsBundle.java:128) Reading entity: org.onebusaway.gtfs.model.FacilityPropertyDefinition
+14:05:49.597 INFO [main]  (GtfsBundle.java:128) Reading entity: org.onebusaway.gtfs.model.FacilityProperty
+14:05:49.598 INFO [main]  (GtfsBundle.java:128) Reading entity: org.onebusaway.gtfs.model.DirectionEntry
+14:05:49.600 INFO [main]  (GtfsBundle.java:128) Reading entity: org.onebusaway.gtfs.model.Network
+14:05:49.601 INFO [main]  (GtfsBundle.java:128) Reading entity: org.onebusaway.gtfs.model.Notice
+14:05:49.612 INFO [main]  (GtfsBundle.java:128) Reading entity: org.onebusaway.gtfs.model.NoticeAssignment
+14:05:49.616 INFO [main]  (GtfsBundle.java:128) Reading entity: org.onebusaway.gtfs.model.TripSegment
+14:05:49.618 INFO [main]  (GtfsBundle.java:128) Reading entity: org.onebusaway.gtfs.model.Timeframe
+14:05:50.451 WARN [main]  (TransitDataImportBuilder.java:290) Limiting transit service days to time period: [2025-11-30, 2029-12-01)
+14:05:50.466 INFO [main]  (TransitDataImportBuilder.java:311) Limiting transit service days to time period complete.
+14:05:50.473 INFO [main]  (ValidateAndInterpolateStopTimesForEachTrip.java:55) Validate StopTimes progress tracking started.
+14:05:50.624 INFO [main]  (ValidateAndInterpolateStopTimesForEachTrip.java:81) Validate StopTimes progress tracking complete. 9,738 done in 151ms (64,066 per second). 
+14:05:50.662 INFO [main]  (GenerateTripPatternsOperation.java:79) build trip patterns progress tracking started.
+14:05:56.223 INFO [main]  (GenerateTripPatternsOperation.java:100) build trip patterns progress tracking complete. 9,738 done in 5s561ms (1,751 per second). 
+14:05:56.224 INFO [main]  (GenerateTripPatternsOperation.java:101) Added 0 frequency-based and 9738 single-trip timetable entries.
+14:05:56.226 INFO [main]  (SiteRepository.java:290) Index site repository...
+14:05:56.236 INFO [main]  (SiteRepository.java:292) Index site repository complete.
+14:05:56.256 INFO [main]  (SiteRepository.java:290) Index site repository...
+14:05:56.262 INFO [main]  (SiteRepository.java:292) Index site repository complete.
+14:05:56.346 INFO [main]  (InterlineProcessor.java:130) Finding interlining trips based on block IDs.
+14:05:56.396 INFO [main]  (GtfsBundle.java:114) reading GTFS bundle at /var/opentripplanner/pune_metro_gtfs.zip (2)
+14:05:56.396 INFO [main]  (GtfsBundle.java:128) Reading entity: org.onebusaway.gtfs.model.Agency
+14:05:56.398 INFO [main]  (GtfsBundle.java:128) Reading entity: org.onebusaway.gtfs.model.Block
+14:05:56.399 INFO [main]  (GtfsBundle.java:128) Reading entity: org.onebusaway.gtfs.model.ShapePoint
+14:05:56.408 INFO [main]  (GtfsBundle.java:128) Reading entity: org.onebusaway.gtfs.model.Icon
+14:05:56.410 INFO [main]  (GtfsBundle.java:125) Skipping entity: org.onebusaway.gtfs.model.Area
+14:05:56.411 INFO [main]  (GtfsBundle.java:128) Reading entity: org.onebusaway.gtfs.model.BookingRule
+14:05:56.416 INFO [main]  (GtfsBundle.java:128) Reading entity: org.onebusaway.gtfs.model.Route
+14:05:56.425 INFO [main]  (GtfsBundle.java:125) Skipping entity: org.onebusaway.gtfs.model.RouteNetworkAssignment
+14:05:56.426 INFO [main]  (GtfsBundle.java:128) Reading entity: org.onebusaway.gtfs.model.Level
+14:05:56.429 INFO [main]  (GtfsBundle.java:128) Reading entity: org.onebusaway.gtfs.model.Stop
+14:05:56.442 INFO [main]  (GtfsBundle.java:128) Reading entity: org.onebusaway.gtfs.model.Location
+14:05:56.443 INFO [main]  (GtfsBundle.java:128) Reading entity: org.onebusaway.gtfs.model.LocationGroup
+14:05:56.445 INFO [main]  (GtfsBundle.java:128) Reading entity: org.onebusaway.gtfs.model.LocationGroupElement
+14:05:56.445 INFO [main]  (GtfsBundle.java:128) Reading entity: org.onebusaway.gtfs.model.Trip
+14:05:56.456 INFO [main]  (GtfsBundle.java:125) Skipping entity: org.onebusaway.gtfs.model.StopAreaElement
+14:05:56.457 INFO [main]  (GtfsBundle.java:128) Reading entity: org.onebusaway.gtfs.model.StopTime
+14:05:56.509 INFO [main]  (GtfsBundle.java:128) Reading entity: org.onebusaway.gtfs.model.ServiceCalendar
+14:05:56.517 INFO [main]  (GtfsBundle.java:128) Reading entity: org.onebusaway.gtfs.model.ServiceCalendarDate
+14:05:56.518 INFO [main]  (GtfsBundle.java:125) Skipping entity: org.onebusaway.gtfs.model.RiderCategory
+14:05:56.519 INFO [main]  (GtfsBundle.java:125) Skipping entity: org.onebusaway.gtfs.model.FareMedium
+14:05:56.521 INFO [main]  (GtfsBundle.java:125) Skipping entity: org.onebusaway.gtfs.model.FareProduct
+14:05:56.521 INFO [main]  (GtfsBundle.java:125) Skipping entity: org.onebusaway.gtfs.model.FareLegRule
+14:05:56.521 INFO [main]  (GtfsBundle.java:128) Reading entity: org.onebusaway.gtfs.model.FareAttribute
+14:05:56.525 INFO [main]  (GtfsBundle.java:128) Reading entity: org.onebusaway.gtfs.model.FareRule
+14:05:56.526 INFO [main]  (GtfsBundle.java:125) Skipping entity: org.onebusaway.gtfs.model.FareTransferRule
+14:05:56.531 INFO [main]  (GtfsBundle.java:128) Reading entity: org.onebusaway.gtfs.model.Frequency
+14:05:56.533 INFO [main]  (GtfsBundle.java:128) Reading entity: org.onebusaway.gtfs.model.Pathway
+14:05:56.537 INFO [main]  (GtfsBundle.java:128) Reading entity: org.onebusaway.gtfs.model.Transfer
+14:05:56.557 INFO [main]  (GtfsBundle.java:128) Reading entity: org.onebusaway.gtfs.model.FeedInfo
+14:05:56.566 INFO [main]  (GtfsBundle.java:128) Reading entity: org.onebusaway.gtfs.model.Ridership
+14:05:56.570 INFO [main]  (GtfsBundle.java:128) Reading entity: org.onebusaway.gtfs.model.Translation
+14:05:56.571 INFO [main]  (GtfsBundle.java:128) Reading entity: org.onebusaway.gtfs.model.Vehicle
+14:05:56.571 INFO [main]  (GtfsBundle.java:128) Reading entity: org.onebusaway.gtfs.model.Facility
+14:05:56.572 INFO [main]  (GtfsBundle.java:128) Reading entity: org.onebusaway.gtfs.model.FacilityPropertyDefinition
+14:05:56.572 INFO [main]  (GtfsBundle.java:128) Reading entity: org.onebusaway.gtfs.model.FacilityProperty
+14:05:56.573 INFO [main]  (GtfsBundle.java:128) Reading entity: org.onebusaway.gtfs.model.DirectionEntry
+14:05:56.574 INFO [main]  (GtfsBundle.java:128) Reading entity: org.onebusaway.gtfs.model.Network
+14:05:56.575 INFO [main]  (GtfsBundle.java:128) Reading entity: org.onebusaway.gtfs.model.Notice
+14:05:56.577 INFO [main]  (GtfsBundle.java:128) Reading entity: org.onebusaway.gtfs.model.NoticeAssignment
+14:05:56.578 INFO [main]  (GtfsBundle.java:128) Reading entity: org.onebusaway.gtfs.model.TripSegment
+14:05:56.589 INFO [main]  (GtfsBundle.java:128) Reading entity: org.onebusaway.gtfs.model.Timeframe
+14:05:56.629 WARN [main]  (TransitDataImportBuilder.java:290) Limiting transit service days to time period: [2025-11-30, 2029-12-01)
+14:05:56.630 INFO [main]  (TransitDataImportBuilder.java:311) Limiting transit service days to time period complete.
+14:05:56.631 INFO [main]  (ValidateAndInterpolateStopTimesForEachTrip.java:55) Validate StopTimes progress tracking started.
+14:05:56.637 INFO [main]  (ValidateAndInterpolateStopTimesForEachTrip.java:81) Validate StopTimes progress tracking complete. 524 done in 5ms (87,333 per second). 
+14:05:56.644 INFO [main]  (GenerateTripPatternsOperation.java:79) build trip patterns progress tracking started.
+14:05:56.675 INFO [main]  (GenerateTripPatternsOperation.java:100) build trip patterns progress tracking complete. 524 done in 30ms (16,903 per second). 
+14:05:56.676 INFO [main]  (GenerateTripPatternsOperation.java:101) Added 0 frequency-based and 524 single-trip timetable entries.
+14:05:56.677 INFO [main]  (SiteRepository.java:290) Index site repository...
+14:05:56.695 WARN [main]  (StopModelIndex.java:113) The stop index contains holes in it. 7011 of 7040 is null.
+14:05:56.695 INFO [main]  (SiteRepository.java:292) Index site repository complete.
+14:05:56.708 INFO [main]  (SiteRepository.java:290) Index site repository...
+14:05:56.735 INFO [main]  (SiteRepository.java:292) Index site repository complete.
+14:05:56.747 INFO [main]  (InterlineProcessor.java:130) Finding interlining trips based on block IDs.
+14:05:56.766 INFO [main]  (TripPatternNamer.java:70) Generating unique names for stop patterns on each route.
+14:05:56.812 INFO [main]  (OsmBoardingLocationsModule.java:117) Improving boarding locations by checking OSM entities...
+14:05:56.813 INFO [main]  (Graph.java:300) Index street model...
+14:05:56.900 INFO [main]  (StreetIndex.java:145) Index street vertex progress tracking started.
+14:05:57.556 INFO [main]  (StreetIndex.java:162) Index street vertex progress tracking complete. 195,655 done in 655ms (298,255 per second). 
+14:05:57.557 INFO [main]  (Graph.java:302) Index street model complete.
+14:05:59.072 INFO [main]  (OsmBoardingLocationsModule.java:138) Found 0 OSM references which match a stop's id or code
+14:05:59.073 INFO [main]  (TransitRepository.java:121) Index timetable repository...
+14:05:59.074 INFO [main]  (TransitRepositoryIndex.java:25) Timetable repository index init...
+14:05:59.074 INFO [main]  (TransitRepositoryIndex.java:35) Timetable repository index init complete.
+14:05:59.074 INFO [main]  (TransitRepository.java:123) Index timetable repository complete.
+14:05:59.074 INFO [main]  (StreetLinkerModule.java:100) Linking transit stops to graph progress tracking started.
+14:05:59.570 INFO [main]  (StreetLinkerModule.java:138) Linking transit stops to graph progress tracking complete. 7,040 done in 495ms (14,194 per second). 
+14:05:59.570 INFO [main]  (StreetLinkerModule.java:255) Linking transit entrances to graph...
+14:05:59.628 INFO [main]  (StreetLinkerModule.java:303) Linking vehicle parks to graph...
+14:05:59.825 INFO [main]  (TurnRestrictionModule.java:220) Applying turn restrictions to graph progress tracking started.
+14:05:59.845 INFO [main]  (TurnRestrictionModule.java:230) Applying turn restrictions to graph progress tracking complete. 115 done in 18ms (6,053 per second).  Added 106 vertices and 297 edges.
+14:05:59.846 INFO [main]  (IslandPruningModule.java:74) Threshold with stops 2, without stops 10, adaptive coeff 50.0 and distance 250
+14:06:00.240 INFO [main]  (IslandPruningModule.java:150) Islands when BICYCLE noThruTraffic is considered: 841
+14:06:00.316 INFO [main]  (IslandPruningModule.java:155) Islands when BICYCLE noThruTraffic is ignored: 279
+14:06:00.359 INFO [main]  (IslandPruningModule.java:244) Detected 1809 isolated edges
+14:06:00.448 INFO [main]  (IslandPruningModule.java:171) BICYCLE noThruTraffic island count: 22
+14:06:00.448 INFO [main]  (IslandPruningModule.java:173) Total 863 sub graphs found
+14:06:00.554 INFO [main]  (IslandPruningModule.java:246) Number of islands with stops: 109
+14:06:00.554 INFO [main]  (IslandPruningModule.java:247) Modified connectivity of 109 islands with stops
+14:06:00.555 INFO [main]  (IslandPruningModule.java:248) Removed 0 edges
+14:06:00.555 INFO [main]  (IslandPruningModule.java:249) Removed traversal mode from 502 edges
+14:06:00.555 INFO [main]  (IslandPruningModule.java:250) Converted 2958 edges to noThruTraffic
+14:06:00.557 INFO [main]  (IslandPruningModule.java:176) Modified 859 islands
+14:06:00.757 INFO [main]  (IslandPruningModule.java:150) Islands when WALK noThruTraffic is considered: 831
+14:06:00.781 INFO [main]  (IslandPruningModule.java:155) Islands when WALK noThruTraffic is ignored: 277
+14:06:00.803 INFO [main]  (IslandPruningModule.java:244) Detected 1802 isolated edges
+14:06:00.826 INFO [main]  (IslandPruningModule.java:171) WALK noThruTraffic island count: 19
+14:06:00.826 INFO [main]  (IslandPruningModule.java:173) Total 850 sub graphs found
+14:06:00.915 INFO [main]  (IslandPruningModule.java:246) Number of islands with stops: 107
+14:06:00.915 INFO [main]  (IslandPruningModule.java:247) Modified connectivity of 107 islands with stops
+14:06:00.915 INFO [main]  (IslandPruningModule.java:248) Removed 1448 edges
+14:06:00.915 INFO [main]  (IslandPruningModule.java:249) Removed traversal mode from 344 edges
+14:06:00.915 INFO [main]  (IslandPruningModule.java:250) Converted 2947 edges to noThruTraffic
+14:06:00.915 INFO [main]  (IslandPruningModule.java:176) Modified 846 islands
+14:06:01.221 INFO [main]  (IslandPruningModule.java:150) Islands when CAR noThruTraffic is considered: 542
+14:06:01.242 INFO [main]  (IslandPruningModule.java:155) Islands when CAR noThruTraffic is ignored: 181
+14:06:01.255 INFO [main]  (IslandPruningModule.java:244) Detected 1034 isolated edges
+14:06:01.278 INFO [main]  (IslandPruningModule.java:171) CAR noThruTraffic island count: 13
+14:06:01.278 INFO [main]  (IslandPruningModule.java:173) Total 555 sub graphs found
+14:06:01.317 INFO [main]  (IslandPruningModule.java:246) Number of islands with stops: 40
+14:06:01.317 INFO [main]  (IslandPruningModule.java:247) Modified connectivity of 39 islands with stops
+14:06:01.317 INFO [main]  (IslandPruningModule.java:248) Removed 312 edges
+14:06:01.317 INFO [main]  (IslandPruningModule.java:249) Removed traversal mode from 478 edges
+14:06:01.318 INFO [main]  (IslandPruningModule.java:250) Converted 1563 edges to noThruTraffic
+14:06:01.318 INFO [main]  (IslandPruningModule.java:176) Modified 551 islands
+14:06:01.318 INFO [main]  (IslandPruningModule.java:90) Reconnecting stops
+14:06:01.319 INFO [main]  (StreetLinkerModule.java:100) Linking transit stops to graph progress tracking started.
+14:06:01.364 INFO [main]  (StreetLinkerModule.java:138) Linking transit stops to graph progress tracking complete. 1,258 done in 44ms (27,956 per second). 
+14:06:01.551 INFO [main]  (IslandPruningModule.java:111) Removed 1056 edgeless street vertices
+14:06:01.551 INFO [main]  (IslandPruningModule.java:113) Island pruning completed in 1s705ms
+14:06:04.381 INFO [main]  (DefaultRegularTransferGenerator.java:83) Generate regular transfers progress tracking complete. 7,040 done in 2s794ms (2,519 per second). 
+14:06:04.413 INFO [main]  (RegularTransitTransferGenerator.java:87) Profile 'walk'. Street paths: 53 455 - No transfers: 18% stops, 0 (0%) patterns - WalkPreferences{}.
+14:06:04.414 INFO [main]  (RegularTransitTransferGenerator.java:87) Regular transfers generated in 2s797ms. 53 455 unique street paths in 1 profiles - No transfers: 18% stops, 0 (0%) patterns.
+14:06:04.414 INFO [main]  (GraphCoherencyCheckerModule.java:32) checking graph coherency...
+14:06:04.524 INFO [main]  (GraphCoherencyCheckerModule.java:51) edge lists and from/to members are coherent.
+14:06:04.524 INFO [main]  (StopConnectivityModule.java:55) Stop connectivity analysis progress tracking started.
+14:06:06.033 INFO [main]  (StopConnectivityModule.java:71) Stop connectivity analysis progress tracking complete. 7,040 done in 1s508ms (4,665 per second). 
+14:06:06.048 INFO [main]  (DataImportIssueReporter.java:155) Issue type VertexWithoutEdges has 1155 issues, only the 1000 with the highest priority are written to the report.
+14:06:06.051 INFO [main]  (DataImportIssueReporter.java:155) Issue type IsolatedStop has 1151 issues, only the 1000 with the highest priority are written to the report.
+14:06:06.052 INFO [main]  (DataImportIssueReporter.java:71) Creating data import issue report progress tracking started.
+14:06:12.310 INFO [main]  (DataImportIssueReporter.java:85) Creating data import issue report progress tracking complete. 22 done in 6s257ms (4 per second). 
+14:06:12.310 INFO [main]  (DataImportIssueReporter.java:86) Data import issue report is in /var/opentripplanner/report
+14:06:12.392 INFO [main]  (CalculateWorldEnvelopeModule.java:79) CalculateWorldEnvelope progress tracking complete. 213,463 done in 81ms (2,603,207 per second). 
+14:06:12.400 INFO [main]  (DataImportIssueSummary.java:65) Issue summary (number of each type):
+14:06:12.402 INFO [main]  (DataImportIssueSummary.java:71)   - AllWaysOfElevatorNodeOnSameLevel            1
+14:06:12.403 INFO [main]  (DataImportIssueSummary.java:71)   - AreaTooComplicated                          1
+14:06:12.404 INFO [main]  (DataImportIssueSummary.java:71)   - BarrierIntersectingHighway                 68
+14:06:12.404 INFO [main]  (DataImportIssueSummary.java:71)   - FloorNumberUnknownAssumedGroundLevel        5
+14:06:12.404 INFO [main]  (DataImportIssueSummary.java:71)   - GraphConnectivity                           3
+14:06:12.404 INFO [main]  (DataImportIssueSummary.java:71)   - GraphIslandBICYCLE                        372
+14:06:12.405 INFO [main]  (DataImportIssueSummary.java:71)   - GraphIslandBICYCLENoThroughTraffic        487
+14:06:12.405 INFO [main]  (DataImportIssueSummary.java:71)   - GraphIslandCAR                            180
+14:06:12.405 INFO [main]  (DataImportIssueSummary.java:71)   - GraphIslandCARNoThroughTraffic            371
+14:06:12.405 INFO [main]  (DataImportIssueSummary.java:71)   - GraphIslandWALK                           369
+14:06:12.405 INFO [main]  (DataImportIssueSummary.java:71)   - GraphIslandWALKNoThroughTraffic           477
+14:06:12.405 INFO [main]  (DataImportIssueSummary.java:71)   - HopSpeedFast                               10
+14:06:12.405 INFO [main]  (DataImportIssueSummary.java:71)   - HopSpeedSlow                              633
+14:06:12.405 INFO [main]  (DataImportIssueSummary.java:71)   - HopZeroDistance                           171
+14:06:12.405 INFO [main]  (DataImportIssueSummary.java:71)   - IsolatedParkAndRide                         1
+14:06:12.406 INFO [main]  (DataImportIssueSummary.java:71)   - IsolatedStop                            1,151
+14:06:12.406 INFO [main]  (DataImportIssueSummary.java:71)   - OnlyOneConnectionToElevatorNode             8
+14:06:12.406 INFO [main]  (DataImportIssueSummary.java:71)   - PrunedStopIsland                          107
+14:06:12.406 INFO [main]  (DataImportIssueSummary.java:71)   - ShapeGeometryTooFar                         1
+14:06:12.406 INFO [main]  (DataImportIssueSummary.java:71)   - TurnRestrictionBad                         77
+14:06:12.406 INFO [main]  (DataImportIssueSummary.java:71)   - UnconnectedArea                            33
+14:06:12.406 INFO [main]  (DataImportIssueSummary.java:71)   - VertexWithoutEdges                      1,155
+14:06:12.465 INFO [main]  (GraphBuilder.java:334) Graph building took 38s278ms.
+14:06:12.465 INFO [main]  (GraphBuilder.java:335) Graph built.   |V|=206,423 |E|=490,868
+14:06:12.465 INFO [main]  (GraphBuilder.java:336) Transit built. |Stops|=7,040 |Patterns|=693 |ConstrainedTransfers|=2
+14:06:12.470 INFO [main]  (GraphBuilder.java:343) Memory optimized Deduplicator{BitSet: 3(10262), int[]: 10882(30786), List<BookingInfo>: 96(20524)}
+14:06:12.590 INFO [main]  (SerializedGraphObject.java:290) Writing graph graph.obj  ...
+14:06:12.591 INFO [main]  (SerializedGraphObject.java:267) Save graph.obj progress tracking started.
+14:06:17.597 INFO [main]  (SerializedGraphObject.java:267) Save graph.obj progress: 36.5 MB done
+14:06:18.481 INFO [main]  (SerializedGraphObject.java:267) Save graph.obj progress tracking complete. 43.5 MB done in 5s890ms (7.4 MB per second). 
+14:06:18.485 INFO [main]  (SerializedGraphObject.java:297) Graph written: graph.obj
+14:06:18.486 INFO [main]  (OTPMain.java:179) Done building graph. Exiting.
+14:06:18.487 INFO [server-shutdown-info]  (OtpStartupInfo.java:48) OTP SHUTTING DOWN 45s866ms - Build Street & Transit Graph - Version: 2.11.0-SNAPSHOT, ser.ver.id: 293, commit: 492f1588e680dfa17fa55361fbb487a1d8f0a16f, branch: dev-2.x
+
+Picked up JAVA_TOOL_OPTIONS: -Xmx3G
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by com.esotericsoftware.kryo.serializers.UnsafeField (file:/app/libs/kryo-5.7.1.jar)
+WARNING: Please consider reporting this to the maintainers of class com.esotericsoftware.kryo.serializers.UnsafeField
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release

@@ -1,4 +1,6 @@
-﻿__pycache__/
+.env
+*.local
+__pycache__/
 *.pyc
 .pytest_cache/
 data/*.db
@@ -7,3 +9,4 @@ data/reports/*
 web/live/*
 web/bus3d/
 server/chalo_routes.json
+routing/osm/western-zone-latest.osm.pbf

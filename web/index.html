@@ -4,132 +4,231 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no, interactive-widget=resizes-content">
-  <title>PuneBus — PMPML Live Bus Explorer</title>
+  <title>PuneBus — Pune Multimodal Transit (PMPML + Metro + Walk)</title>
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="PuneBus">
-  <meta property="og:title" content="PuneBus — every PMPML bus route, every live bus">
-  <meta property="og:description" content="Every Pune PMPML bus route and stop, every live bus moving on the map, official stage fares, place search and journey planner.">
-  <meta name="description" content="A vector-map explorer for every Pune PMPML bus route and stop — live GPS tracking, official PMPML stage fares, intelligent place search and journey planning.">
+  <meta property="og:title" content="PuneBus — Multimodal Transit Journey Planner (PMPML, Pune Metro & Walk)">
+  <meta property="og:description" content="Plan multimodal PMPML bus, Pune Metro, and walking journeys across Pune and PCMC with live GPS tracking and verified official fares.">
+  <meta name="description" content="Intelligent multimodal public transit journey planner for Pune and PCMC — combining PMPML buses, Pune Metro, OSM walking directions, live GPS tracking, and official fares.">
   <link rel="icon" href="pwa/icon.svg" type="image/svg+xml">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="pwa/apple-touch-icon.png">
-  <meta name="theme-color" content="#f01b48">
+  <meta name="theme-color" content="#E91E4D">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="PuneBus">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css">
   <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-  <!-- one look for every bus network (Delhi is the reference): ../assets/busmap/ -->
-  <link rel="stylesheet" href="../assets/busmap/busmap.css?v=12">
-  <style>:root { --c-route:#2563eb; }  /* MTC's route tags stay blue */
-    /* the bus in 3D on its card (live.js hero3D) */
-    .lv-hero { position: relative; min-height: 150px; }
-    /* "Hide buses not on a trip": filled grey with white text while it is in force, as Accessible only is blue */
+  <link rel="stylesheet" href="../assets/busmap/busmap.css?v=16">
+  <link rel="stylesheet" href="punebus_ui.css?v=7">
+  <style>
+    /* Keep critical WebGL sprite overlay styling crisp alongside punebus_ui.css */
+    .lv-hero { position: relative; min-height: 146px; }
     .lv-f.ng { border: 1px solid #e2ddd2; }
-    .lv-f.ng.on, #lv-strip .lv-drop .lv-f.ng.on { background: #6f6b63; color: #fff; border-color: #6f6b63; }
+    .lv-f.ng.on, #lv-strip .lv-drop .lv-f.ng.on { background: #64748B; color: #fff; border-color: #64748B; }
     .lv-f.ng.on i { background: rgba(255,255,255,.3) !important; color: #fff; }
     .lv-f.ng.on .lv-n, .lv-f.ng.on span { color: #fff !important; }
-    .lv-f.ng.on:hover { background: #5d5a53; }
-    /* folded bus card: the next stop on its last line (live.js miniNext) */
     .lv-mnext { display: none; }
-    #card.min.lv-hasnext .lv-mnext { display: flex; align-items: center; gap: 7px; margin-top: 5px; font-size: 13px; font-weight: 600; color: #1c1c1e; min-width: 0; }
-    #card.min.lv-hasnext { max-height: 110px; }
-    @media (min-width:700px){ #card.min.lv-hasnext { max-height: 102px; } }
-    .lv-mnext > i { flex: none; width: 9px; height: 9px; border-radius: 50%; background: #9a958a; }
+    #card.min.lv-hasnext .lv-mnext { display: flex; align-items: center; gap: 7px; margin-top: 5px; font-size: 13px; font-weight: 600; color: var(--pb-text); min-width: 0; }
+    #card.min.lv-hasnext { max-height: 108px; }
+    .lv-mnext > i { flex: none; width: 9px; height: 9px; border-radius: 50%; background: #94a3b8; }
     .lv-mtrack { overflow: hidden; white-space: nowrap; min-width: 0; flex: 1; mask-image: linear-gradient(90deg, #000 92%, transparent); -webkit-mask-image: linear-gradient(90deg, #000 92%, transparent); }
     .lv-mtxt { display: inline-block; }
     .lv-mtxt.scroll { animation: lv-mscroll var(--dur, 8s) ease-in-out infinite; }
     @keyframes lv-mscroll { 0%, 18% { transform: translateX(0); } 70%, 88% { transform: translateX(var(--dx)); } 100% { transform: translateX(0); } }
     .lv-mnext.appr > i { background: #f0a000; animation: lv-blink 1.4s ease-in-out infinite; }
-    .lv-mnext.appr .lv-mtrack b { animation: lv-blink 1.4s ease-in-out infinite; }
-    .lv-mnext.near > i { background: #f01b48; animation: lv-blink .5s steps(2, jump-none) infinite; }
-    .lv-mnext.near .lv-mtrack b { color: #d3123b; animation: lv-blink .5s steps(2, jump-none) infinite; }
+    .lv-mnext.near > i { background: #E91E4D; animation: lv-blink .5s steps(2, jump-none) infinite; }
+    .lv-mnext.near .lv-mtrack b { color: #E91E4D; animation: lv-blink .5s steps(2, jump-none) infinite; }
     .lv-mnext.at > i { background: #16a34a; box-shadow: 0 0 0 3px rgba(22,163,74,.2); }
-    .lv-mnext.at .lv-mtrack b { color: #15803d; }
+    .lv-mnext.at .lv-mtrack b { color: #16a34a; }
     @keyframes lv-blink { 50% { opacity: .25; } }
-    @media (prefers-reduced-motion: reduce) { .lv-mnext .lv-mtrack b, .lv-mnext > i { animation: none !important; } .lv-mtxt.scroll { animation-duration: 20s; } }
-    body.bm-dark #card.min.lv-hasnext .lv-mnext { color: #f2f2f2; }
-    .lv-shade { display: flex; gap: 8px; align-items: flex-start; margin: 8px 0 2px; padding: 8px 10px; border-radius: 10px; background: #fff6dc; color: #5a4300; font-size: 13px; line-height: 1.35; }
+    .lv-shade { display: flex; gap: 8px; align-items: flex-start; margin: 8px 0 2px; padding: 8px 10px; border-radius: 10px; background: #fff6dc; color: #5a4300; font-size: 12.5px; line-height: 1.35; }
     .lv-shade svg { flex: none; margin-top: 1px; color: #e09a00; }
-    .lv-shade.even { background: #f3f1ea; color: #555; }
+    .lv-shade.even { background: var(--pb-surface-2); color: var(--pb-text-2); }
     body.bm-dark .lv-shade { background: #3a3220; color: #f3e3b5; }
-    body.bm-dark .lv-shade.even { background: #2c2c2e; color: #ccc; }
-    .lv-mv { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .35s; background: transparent; --poster-color: transparent; --progress-bar-color: transparent; }
-    .lv-mv.in { position: relative; opacity: 1; height: 180px; cursor: grab; }
-    .lv-mv.in:active { cursor: grabbing; }
   </style>
 </head>
 
 <body>
-  <div id="map"></div>
-  <div id="loading"><svg id="pxbus" viewBox="0 0 60 40" aria-hidden="true"><g class="road"><rect x="-12" y="36" width="7" height="1.5" fill="#dcd6c8"/><rect x="0" y="36" width="7" height="1.5" fill="#dcd6c8"/><rect x="12" y="36" width="7" height="1.5" fill="#dcd6c8"/><rect x="24" y="36" width="7" height="1.5" fill="#dcd6c8"/><rect x="36" y="36" width="7" height="1.5" fill="#dcd6c8"/><rect x="48" y="36" width="7" height="1.5" fill="#dcd6c8"/><rect x="60" y="36" width="7" height="1.5" fill="#dcd6c8"/></g><g class="body"><rect x="7" y="3" width="44" height="2" fill="#b3143a"/><rect x="5" y="5" width="48" height="12" fill="#f01b48"/><rect x="8" y="9" width="5" height="5" fill="#cfe8f5"/><rect x="15" y="9" width="5" height="5" fill="#cfe8f5"/><rect x="22" y="9" width="5" height="5" fill="#cfe8f5"/><rect x="29" y="9" width="5" height="5" fill="#cfe8f5"/><rect x="36" y="9" width="5" height="5" fill="#cfe8f5"/><rect x="44" y="9" width="7" height="5" fill="#cfe8f5"/><rect x="8" y="6" width="17" height="2" fill="#ffe9a8"/><rect x="5" y="17" width="48" height="2" fill="#b3143a"/><rect x="5" y="19" width="48" height="10" fill="#f01b48"/><rect x="8" y="21" width="5" height="5" fill="#cfe8f5"/><rect x="15" y="21" width="5" height="5" fill="#cfe8f5"/><rect x="22" y="21" width="5" height="5" fill="#cfe8f5"/><rect x="30" y="20" width="6" height="9" fill="#3d4a55"/><rect x="40" y="21" width="11" height="5" fill="#cfe8f5"/><rect x="51" y="26" width="2" height="2" fill="#ffd76a"/><rect x="5" y="29" width="48" height="2" fill="#8e0f2b"/></g><g class="whl"><rect x="12" y="29.5" width="8" height="4" fill="#2b2b30"/><rect x="14" y="27.5" width="4" height="8" fill="#2b2b30"/><rect x="13" y="28.5" width="6" height="6" fill="#2b2b30"/><rect x="13" y="31.0" width="6" height="1" fill="#7a7570"/><rect x="15.5" y="28.5" width="1" height="6" fill="#7a7570"/><rect x="15" y="30.5" width="2" height="2" fill="#e7e2d6"/></g><g class="whl"><rect x="40" y="29.5" width="8" height="4" fill="#2b2b30"/><rect x="42" y="27.5" width="4" height="8" fill="#2b2b30"/><rect x="41" y="28.5" width="6" height="6" fill="#2b2b30"/><rect x="41" y="31.0" width="6" height="1" fill="#7a7570"/><rect x="43.5" y="28.5" width="1" height="6" fill="#7a7570"/><rect x="43" y="30.5" width="2" height="2" fill="#e7e2d6"/></g></svg><span>Loading Pune PMPML bus network…</span></div>
+  <div id="map" role="region" aria-label="Interactive Pune Transit Map"></div>
+  <div id="loading">
+    <svg id="pxbus" viewBox="0 0 60 40" aria-hidden="true">
+      <g class="road"><rect x="-12" y="36" width="7" height="1.5" fill="#dcd6c8"/><rect x="0" y="36" width="7" height="1.5" fill="#dcd6c8"/><rect x="12" y="36" width="7" height="1.5" fill="#dcd6c8"/><rect x="24" y="36" width="7" height="1.5" fill="#dcd6c8"/><rect x="36" y="36" width="7" height="1.5" fill="#dcd6c8"/><rect x="48" y="36" width="7" height="1.5" fill="#dcd6c8"/><rect x="60" y="36" width="7" height="1.5" fill="#dcd6c8"/></g>
+      <g class="body"><rect x="7" y="3" width="44" height="2" fill="#b3143a"/><rect x="5" y="5" width="48" height="12" fill="#E91E4D"/><rect x="8" y="9" width="5" height="5" fill="#cfe8f5"/><rect x="15" y="9" width="5" height="5" fill="#cfe8f5"/><rect x="22" y="9" width="5" height="5" fill="#cfe8f5"/><rect x="29" y="9" width="5" height="5" fill="#cfe8f5"/><rect x="36" y="9" width="5" height="5" fill="#cfe8f5"/><rect x="44" y="9" width="7" height="5" fill="#cfe8f5"/><rect x="8" y="6" width="17" height="2" fill="#ffe9a8"/><rect x="5" y="17" width="48" height="2" fill="#b3143a"/><rect x="5" y="19" width="48" height="10" fill="#E91E4D"/><rect x="8" y="21" width="5" height="5" fill="#cfe8f5"/><rect x="15" y="21" width="5" height="5" fill="#cfe8f5"/><rect x="22" y="21" width="5" height="5" fill="#cfe8f5"/><rect x="30" y="20" width="6" height="9" fill="#3d4a55"/><rect x="40" y="21" width="11" height="5" fill="#cfe8f5"/><rect x="51" y="26" width="2" height="2" fill="#ffd76a"/><rect x="5" y="29" width="48" height="2" fill="#8e0f2b"/></g>
+      <g class="whl"><rect x="12" y="29.5" width="8" height="4" fill="#2b2b30"/><rect x="14" y="27.5" width="4" height="8" fill="#2b2b30"/><rect x="13" y="28.5" width="6" height="6" fill="#2b2b30"/><rect x="13" y="31.0" width="6" height="1" fill="#7a7570"/><rect x="15.5" y="28.5" width="1" height="6" fill="#7a7570"/><rect x="15" y="30.5" width="2" height="2" fill="#e7e2d6"/></g>
+      <g class="whl"><rect x="40" y="29.5" width="8" height="4" fill="#2b2b30"/><rect x="42" y="27.5" width="4" height="8" fill="#2b2b30"/><rect x="41" y="28.5" width="6" height="6" fill="#2b2b30"/><rect x="41" y="31.0" width="6" height="1" fill="#7a7570"/><rect x="43.5" y="28.5" width="1" height="6" fill="#7a7570"/><rect x="43" y="30.5" width="2" height="2" fill="#e7e2d6"/></g>
+    </svg>
+    <span>Loading Pune multimodal transit network…</span>
+  </div>
 
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
     <g id="g-bus"><path fill="currentColor" d="M17.5 8.52c-.15-.66-.6-.92-1.29-1.19-.66-.26-2.27-.57-3.46-.58-1.19 0-2.8.32-3.47.58-.68.26-1.13.53-1.27 1.19l-.51 3.67v5.05h.88v.79c0 .96 1.51.96 1.51 0v-.8h5.72v.8c0 .96 1.51.96 1.51 0v-.8H18v-5.05l-.51-3.66zm-6.91-.33h4.32c.43 0 .43.6 0 .6H10.6a.3.3 0 0 1 0-.59zm-1.46 7.47c-.4 0-.72-.3-.72-.69 0-.37.32-.67.71-.67.4 0 .73.3.73.67 0 .38-.33.68-.73.68h.01zm3.57-2.69H9.12c-.38 0-.46-.25-.42-.5l.4-2.66c.05-.33.17-.54.62-.54h6.04c.46 0 .57.21.63.54l.4 2.66c.04.25-.04.5-.41.5H12.7zm3.67 2.68c-.4 0-.73-.3-.73-.68 0-.37.33-.67.73-.67.4 0 .72.3.74.67 0 .38-.33.68-.73.68h-.01z"/></g>
   </defs></svg>
 
-  <div id="fabs">
-    <button id="search-fab" title="Search routes, stops & places" aria-label="Search" aria-expanded="false">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
-    </button>
-    <button id="plan-fab" title="Journey Planner & Fares" aria-label="Journey Planner">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="2.5"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><polyline points="12 2 15 5 12 8"/></svg>
-    </button>
+  <!-- Modern Consumer AppHeader -->
+  <header id="pb-header" role="banner"></header>
+
+  <!-- Hidden legacy FAB triggers retained safely for busmap.js event compatibility -->
+  <div id="fabs" aria-hidden="true">
+    <button id="search-fab" tabindex="-1" aria-expanded="false">Search</button>
+    <button id="plan-fab" tabindex="-1">Plan</button>
   </div>
 
-  <div class="mapbtns">
-    <button class="mapbtn" id="layers-btn" title="Layers" aria-label="Layers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></button>
-    <button class="mapbtn" id="loc-btn" title="My location" aria-label="My location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><circle cx="12" cy="12" r="2.6" fill="currentColor" stroke="none"/></svg></button>
-  </div>
-  <div id="layer-menu">
-    <button class="lyr on" data-lyr="routes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="5" r="2.6"/><path d="M8.6 19h8.9a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7h8.9"/></svg><span>Bus routes</span></button>
-    <button class="lyr on" data-lyr="labels"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/></svg><span>Route numbers</span></button>
-    <button class="lyr on" data-lyr="stops"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></svg><span>Bus stops</span></button>
-    <button class="lyr on" data-lyr="metro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="13" rx="4"/><path d="M8 3.2V6a4 4 0 0 0 8 0V3.2"/><path d="M9 12h.01M15 12h.01M7.5 16 5.5 21M16.5 16l2 5"/></svg><span>Pune Metro</span></button>
-    <button class="lyr on" data-lyr="termini"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1.2-1 4-1 5 2 8 2 4-1 4-1V3s-1.2 1-4 1-5-2-8-2-4 1-4 1Z"/><path d="M4 22v-7"/></svg><span>Termini</span></button>
+  <button type="button" id="pb-reopen-pill" aria-label="Open transit panel">
+    <span>Open Panel</span>
+  </button>
+
+  <!-- Map Controls Cluster (Layers, Collapsible Info Legend, My Location) -->
+  <div class="mapbtns" role="group" aria-label="Map controls">
+    <button class="mapbtn" id="layers-btn" title="Map layers &amp; display" aria-label="Map layers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></button>
+    <button class="mapbtn" id="pb-info-btn" title="Map legend &amp; zoom guide" aria-label="Map legend &amp; info" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></button>
+    <button class="mapbtn" id="loc-btn" title="Center map on my location" aria-label="My location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><circle cx="12" cy="12" r="2.6" fill="currentColor" stroke="none"/></svg></button>
   </div>
 
-  <div id="panel">
+  <div id="pb-layer-backdrop" aria-hidden="true"></div>
+  <div id="layer-menu" role="dialog" aria-label="Map type and layers">
+    <div class="pb-lyr-hdr">
+      <strong>Map type</strong>
+      <button type="button" id="pb-lyr-close" class="pb-clr" aria-label="Close map layers">✕</button>
+    </div>
+    <div class="pb-style-grid" role="radiogroup" aria-label="Map style">
+      <button type="button" class="pb-style-card on" data-map-style="default" role="radio" aria-checked="true" aria-label="Default map style">
+        <div class="pb-style-thumb pb-thumb-default">
+          <svg viewBox="0 0 80 56" width="100%" height="100%" aria-hidden="true">
+            <rect width="80" height="56" fill="#f9f5ed"/>
+            <path d="M-4 42 Q26 26 48 34 T86 22" fill="none" stroke="#bfe3f2" stroke-width="9"/>
+            <rect x="8" y="8" width="22" height="14" rx="3" fill="#dfebd1"/>
+            <path d="M0 16 L80 28 M28 0 L42 56 M58 0 L52 56" stroke="#ffffff" stroke-width="3.2"/>
+            <path d="M0 16 L80 28 M28 0 L42 56" stroke="#e2d9c8" stroke-width="1.2"/>
+            <circle cx="44" cy="24" r="5" fill="#E91E4D" stroke="#fff" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <span>Default</span>
+      </button>
+      <button type="button" class="pb-style-card" data-map-style="satellite" role="radio" aria-checked="false" aria-label="Satellite imagery map style">
+        <div class="pb-style-thumb pb-thumb-sat">
+          <svg viewBox="0 0 80 56" width="100%" height="100%" aria-hidden="true">
+            <defs>
+              <linearGradient id="satg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#27402c"/><stop offset="55%" stop-color="#3a523b"/><stop offset="100%" stop-color="#22302b"/></linearGradient>
+            </defs>
+            <rect width="80" height="56" fill="url(#satg)"/>
+            <rect x="6" y="6" width="24" height="16" rx="2" fill="#465e41" opacity=".8"/>
+            <rect x="38" y="12" width="18" height="12" rx="1.5" fill="#68736a" opacity=".75"/>
+            <rect x="46" y="30" width="26" height="18" rx="2" fill="#324d36" opacity=".85"/>
+            <path d="M0 44 Q32 32 52 38 T82 26" fill="none" stroke="#1f3a48" stroke-width="7"/>
+            <path d="M0 20 L80 30 M32 0 L44 56" stroke="rgba(255,255,255,.45)" stroke-width="1.8"/>
+          </svg>
+        </div>
+        <span>Satellite</span>
+      </button>
+      <button type="button" class="pb-style-card" data-map-style="transit" role="radio" aria-checked="false" aria-label="Transit network map style">
+        <div class="pb-style-thumb pb-thumb-transit">
+          <svg viewBox="0 0 80 56" width="100%" height="100%" aria-hidden="true">
+            <rect width="80" height="56" fill="#f1f5f9"/>
+            <path d="M0 16 L80 28 M28 0 L42 56" stroke="#ffffff" stroke-width="2.6"/>
+            <path d="M8 46 Q32 28 72 12" fill="none" stroke="#7C3AED" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M12 14 Q40 32 70 40" fill="none" stroke="#16A34A" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M38 4 L46 52" fill="none" stroke="#0284C7" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="42" cy="26" r="4" fill="#fff" stroke="#7C3AED" stroke-width="2"/>
+            <circle cx="24" cy="21" r="2.8" fill="#16A34A" stroke="#fff" stroke-width="1"/>
+          </svg>
+        </div>
+        <span>Transit</span>
+      </button>
+      <button type="button" class="pb-style-card" data-map-style="traffic" role="radio" aria-checked="false" aria-label="Traffic speeds map style">
+        <div class="pb-style-thumb pb-thumb-traffic">
+          <svg viewBox="0 0 80 56" width="100%" height="100%" aria-hidden="true">
+            <rect width="80" height="56" fill="#f8fafc"/>
+            <path d="M0 24 L32 26" stroke="#16A34A" stroke-width="4" stroke-linecap="round"/>
+            <path d="M32 26 L56 30" stroke="#EA580C" stroke-width="4" stroke-linecap="round"/>
+            <path d="M56 30 L80 28" stroke="#DC2626" stroke-width="4" stroke-linecap="round"/>
+            <path d="M34 4 L40 28" stroke="#F59E0B" stroke-width="3" stroke-linecap="round"/>
+            <path d="M40 28 L46 54" stroke="#16A34A" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <span>Traffic</span>
+      </button>
+    </div>
+    <div class="pb-lyr-subhdr">Map details</div>
+    <div id="pb-layer-overlays" class="pb-lyr-overlays">
+      <button class="lyr on" data-lyr="routes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="5" r="2.6"/><path d="M8.6 19h8.9a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7h8.9"/></svg><span>Bus routes</span></button>
+      <button class="lyr on" data-lyr="labels"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/></svg><span>Route numbers</span></button>
+      <button class="lyr on" data-lyr="stops"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></svg><span>Bus stops</span></button>
+      <button class="lyr on" data-lyr="metro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="13" rx="4"/><path d="M8 3.2V6a4 4 0 0 0 8 0V3.2"/><path d="M9 12h.01M15 12h.01M7.5 16 5.5 21M16.5 16l2 5"/></svg><span>Pune Metro</span></button>
+      <button class="lyr on" data-lyr="termini"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1.2-1 4-1 5 2 8 2 4-1 4-1V3s-1.2 1-4 1-5-2-8-2-4 1-4 1Z"/><path d="M4 22v-7"/></svg><span>Termini</span></button>
+    </div>
+  </div>
+
+  <div id="pb-map-info" role="region" aria-label="Map legend and guide">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
+      <strong style="font-size:12.5px">Transit Map Guide</strong>
+      <button type="button" id="pb-info-close" class="pb-clr" aria-label="Close legend">✕</button>
+    </div>
+    <div class="pb-leg-row"><span class="pb-leg-sw" style="background:#16A34A"></span><span>PMPML Non-AC / Route Path</span></div>
+    <div class="pb-leg-row"><span class="pb-leg-sw" style="background:#2563EB"></span><span>PMPML AC / Planned Bus Leg</span></div>
+    <div class="pb-leg-row"><span class="pb-leg-sw" style="background:#7C3AED"></span><span>Pune Metro Purple Line</span></div>
+    <div class="pb-leg-row"><span class="pb-leg-sw" style="background:#0284C7"></span><span>Pune Metro Aqua Line</span></div>
+    <div class="pb-leg-row"><span class="pb-leg-sw" style="border-top:3px dashed #0D9488;height:0"></span><span>OSM Pedestrian Walk</span></div>
+    <div style="font-size:11px;color:var(--pb-text-2);margin-top:6px;line-height:1.4">Zoom in past street level (z13+) for detailed bus stop icons and live moving 3D coaches. Tap any bus, stop, or Metro station to inspect details.</div>
+  </div>
+
+  <!-- Primary Contextual Panel (Desktop Left Dock / Mobile BottomSheet) -->
+  <aside id="panel" role="complementary" aria-label="Transit Workspace">
+    <div class="pb-sheet-handle" id="pb-sheet-handle" role="button" tabindex="0" aria-label="Toggle bottom sheet height"><span></span></div>
     <div class="ptop">
-      <h1>Pune PMPML Buses</h1>
-      <div class="pb-tabs" role="tablist">
-        <button class="pb-tab on" data-tab="explore" role="tab">Search</button>
-        <button class="pb-tab" data-tab="plan" role="tab">Journey</button>
-        <button class="pb-tab" data-tab="fares" role="tab">Fares</button>
+      <div class="pb-panel-hdr">
+        <div class="pb-panel-title-wrap">
+          <span class="pb-panel-kicker" id="pb-panel-kicker">Journey Planner</span>
+          <h1 id="pb-panel-heading">Plan your trip</h1>
+        </div>
+        <div class="pb-panel-acts">
+          <button type="button" id="pb-sheet-size-btn" class="pb-icon-btn" title="Peek / Expand map view" aria-label="Toggle map view size">Map</button>
+          <button type="button" id="pb-panel-close" class="pb-icon-btn" title="Collapse panel" aria-label="Collapse panel">✕</button>
+        </div>
       </div>
-      <div id="pb-search-hdr">
+      <!-- Explore-only search header -->
+      <div id="pb-search-hdr" style="display:none;margin-top:9px">
         <div id="searchbox">
-          <input id="q" type="search" placeholder="Route, stop, place (Infosys…) or bus no…" autocomplete="off">
+          <input id="q" type="search" placeholder="Route (100), stop, Metro, landmark or MH12…" autocomplete="off" aria-label="Search routes, stops, Metro stations, places or buses">
           <svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
         </div>
       </div>
     </div>
-    <div id="results" class="pb-pane on"></div>
-    <div id="pb-plan-pane" class="pb-pane" style="padding:10px 14px 14px"></div>
-    <div id="pb-fares-pane" class="pb-pane" style="padding:10px 14px 14px"></div>
-  </div>
 
-  <div id="card">
+    <div id="pb-plan-pane" class="pb-pane on"></div>
+    <div id="results" class="pb-pane"></div>
+    <div id="pb-live-pane" class="pb-pane"></div>
+    <div id="pb-saved-pane" class="pb-pane"></div>
+    <div id="pb-ai-pane" class="pb-pane"></div>
+  </aside>
+
+  <!-- Right-side Floating Panel (Desktop) / Bottom Sheet (Mobile) for Selected Bus, Stop, Route, Place -->
+  <section id="card" aria-label="Selected transit details">
     <div class="chead">
       <button class="cclose" id="card-close" aria-label="Close">✕</button>
       <h2 id="card-title"></h2>
       <div class="csub" id="card-sub"></div>
     </div>
     <div class="cscroll" id="card-body"></div>
-  </div>
+  </section>
 
-  <script src="../assets/busmap/busmap.js?v=5"></script>
+  <!-- Mobile & Tablet Floating Bottom Navigation (5 sections) -->
+  <nav id="pb-bnav" aria-label="Primary mobile navigation"></nav>
+
+  <script src="../assets/busmap/busmap.js?v=8"></script>
   <script src="../assets/busmap/cables.js?v=4b"></script>
-  <script src="app.js?v=202611162111"></script>
+  <script src="app.js?v=20261203"></script>
   <script src="buses.js?v=4"></script>
   <script src="iso.js?v=3"></script>
   <script src="../assets/busmap/delta.js?v=1b"></script>
   <script src="../assets/busmap/selfx.js?v=1"></script>
-  <script src="live.js?v=57"></script>
-  <script src="traffic.js?v=3"></script>
-  <script src="pune_features.js?v=1"></script>
-<script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
+  <script src="live.js?v=65"></script>
+  <script src="traffic.js?v=7"></script>
+  <script src="ui_components.js?v=3"></script>
+  <script src="pune_features.js?v=9"></script>
+  <script src="pune_ai.js?v=2"></script>
+  <script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
 </body>
 
 </html>
