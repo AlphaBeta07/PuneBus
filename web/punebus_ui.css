@@ -838,6 +838,25 @@ body.search-open #panel {
   color: var(--pb-text);
   border-color: var(--pb-border-strong);
 }
+#pb-panel-close {
+  background: transparent;
+  border: 0;
+  color: var(--pb-text);
+  font-weight: 900;
+  font-size: 16px;
+  padding: 0;
+}
+#pb-panel-close svg {
+  display: block;
+}
+@media (hover: hover) and (pointer: fine) {
+  #pb-panel-close:hover {
+    background: transparent;
+    border: 0;
+    color: var(--pb-primary);
+    transform: scale(1.08);
+  }
+}
 
 /* Reopen floating pill on desktop when panel is collapsed */
 #pb-reopen-pill {
