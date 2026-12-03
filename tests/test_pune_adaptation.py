@@ -715,3 +715,190 @@ def test_journey_plan_preserves_gtfs_road_and_metro_geometry_and_transfers():
     assert any(len(l['coords']) > 5 for l in metro_legs), 'Metro leg should use curved track polyline, not straight 2-point line'
     if first_metro.get('transfers', 0) >= 1:
         assert len(first_metro.get('transfer_points') or []) >= 1
+
+
+def _build_offline_client():
+    from fastapi.testclient import TestClient
+    import serve_pune
+
+    app = serve_pune.create_app(offline_mode=True, enable_bg_poll=False)
+    return TestClient(app)
+
+
+def test_swargate_to_sunbeam_hinjawadi_and_pune_suffix_geocoding():
+    """Verify ', Pune' suffix geocoding and Swargate -> Sunbeam Infotech Hinjawadi multimodal routing."""
+    client = _build_offline_client()
+
+    for query in (
+        'Swargate Bus Stand, Pune',
+        'Sunbeam Infotech Hinjawadi, Pune',
+        'Viman Nagar, Pune',
+        'Deccan Gymkhana, Pune',
+    ):
+        gr = client.get('/api/geocoding/search', params={'q': query, 'limit': 5})
+        assert gr.status_code == 200
+        results = gr.json().get('results') or []
+        assert results, f'Expected geocoding match for {query}'
+
+    o = client.get('/api/geocoding/search', params={'q': 'Swargate Bus Stand, Pune'}).json()['results'][0]
+    d = client.get('/api/geocoding/search', params={'q': 'Sunbeam Infotech Hinjawadi, Pune'}).json()['results'][0]
+
+    r = client.post('/api/journey/plan', json={
+        'origin': {'lat': o['lat'], 'lon': o['lon'], 'name': o['name']},
+        'destination': {'lat': d['lat'], 'lon': d['lon'], 'name': d['name']},
+        'departure_time': '09:00',
+        'max_walk_distance': 1500,
+        'max_transfers': 2,
+        'modes': ['BUS', 'METRO', 'WALK'],
+        'sort_by': 'fastest',
+    })
+    assert r.status_code == 200
+    body = r.json()
+    assert body.get('constraint_relaxed') is False
+    js = body.get('journeys') or []
+    assert len(js) >= 5, f'Expected multiple Swargate -> Sunbeam journeys, got {len(js)}'
+    for j in js:
+        assert j['walk_meters'] <= 1500
+        assert j['transfers'] <= 2
+        assert j['fare_status'] == 'VERIFIED'
+    assert any('METRO' in (j.get('modes_used') or []) and 'BUS' in (j.get('modes_used') or []) for j in js), (
+        'Expected at least one Bus + Metro multimodal itinerary on Swargate -> Sunbeam Hinjawadi'
+    )
+
+
+def test_multimodal_corridors_and_deccan_viman_trunk_access():
+    """Verify major Pune Bus, Metro, and Bus+Metro corridors return connected GTFS journeys."""
+    client = _build_offline_client()
+    corridors = [
+        ('Swargate -> Infosys Phase 2', (18.5018, 73.8636), (18.5934, 73.7080), True),
+        ('Pune Railway Stn -> Sunbeam Hinjawadi', (18.5289, 73.8744), (18.5924, 73.7368), True),
+        ('Deccan Gymkhana -> Ramwadi', (18.5158, 73.8414), (18.5570, 73.9086), False),
+        ('Swargate -> Viman Nagar', (18.5018, 73.8636), (18.5679, 73.9143), False),
+        ('Deccan Gymkhana -> Viman Nagar', (18.5158, 73.8414), (18.5679, 73.9143), True),
+        ('Shivajinagar -> Sunbeam Hinjawadi', (18.5308, 73.8475), (18.5924, 73.7368), False),
+        ('Pune Railway Stn -> Swargate', (18.5289, 73.8744), (18.5018, 73.8636), False),
+    ]
+    for label, orig, dest, expect_metro_mix in corridors:
+        r = client.post('/api/journey/plan', json={
+            'origin': {'lat': orig[0], 'lon': orig[1], 'name': label.split(' -> ')[0]},
+            'destination': {'lat': dest[0], 'lon': dest[1], 'name': label.split(' -> ')[1]},
+            'departure_time': '09:00',
+            'max_walk_distance': 1500,
+            'max_transfers': 2,
+            'modes': ['BUS', 'METRO', 'WALK'],
+        })
+        assert r.status_code == 200
+        js = r.json().get('journeys') or []
+        assert js, f'Corridor {label} returned no journeys: {r.json().get("message")}'
+        if expect_metro_mix:
+            assert any('METRO' in (j.get('modes_used') or []) for j in js), f'Expected Metro option on {label}'
+
+
+def test_mode_filtering_exclusion_and_honest_diagnostics():
+    """Ensure mode selections strictly exclude deselected modes and emit actionable errors when unconnected."""
+    client = _build_offline_client()
+
+    # Bus + Walk only must exclude Metro legs
+    r_bus = client.post('/api/journey/plan', json={
+        'origin': {'lat': 18.5018, 'lon': 73.8636, 'name': 'Swargate'},
+        'destination': {'lat': 18.5924, 'lon': 73.7368, 'name': 'Sunbeam Hinjawadi'},
+        'departure_time': '09:00',
+        'max_walk_distance': 1500,
+        'max_transfers': 2,
+        'modes': ['BUS', 'WALK'],
+    })
+    assert r_bus.status_code == 200
+    b_js = r_bus.json().get('journeys') or []
+    assert b_js
+    for j in b_js:
+        assert all(l['mode'] != 'METRO' for l in j['legs'])
+
+    # Metro + Walk only to Hinjawadi must NOT fabricate bus legs or Metro teleportation
+    r_metro = client.post('/api/journey/plan', json={
+        'origin': {'lat': 18.5018, 'lon': 73.8636, 'name': 'Swargate'},
+        'destination': {'lat': 18.5924, 'lon': 73.7368, 'name': 'Sunbeam Hinjawadi'},
+        'departure_time': '09:00',
+        'max_walk_distance': 1500,
+        'max_transfers': 2,
+        'modes': ['METRO', 'WALK'],
+    })
+    assert r_metro.status_code == 200
+    m_body = r_metro.json()
+    assert m_body['journeys'] == []
+    assert m_body.get('failure_code') == 'NO_CONNECTED_ROUTE_FOR_MODES'
+    assert m_body.get('suggested_actions')
+
+    # Walk-only returns a pedestrian itinerary
+    r_walk = client.post('/api/journey/plan', json={
+        'origin': {'lat': 18.5158, 'lon': 73.8414, 'name': 'Deccan'},
+        'destination': {'lat': 18.5268, 'lon': 73.8573, 'name': 'Civil Court'},
+        'modes': ['WALK'],
+    })
+    assert r_walk.status_code == 200
+    w_js = r_walk.json().get('journeys') or []
+    assert len(w_js) == 1
+    assert w_js[0]['modes_used'] == ['WALK']
+
+
+def test_constraint_relaxation_labels_late_night_and_arrive_by():
+    """Verify explicit walk/transfer relaxation flags, late-night coverage check, and arrive_by planning."""
+    client = _build_offline_client()
+
+    # Tight walking limit (150 m) triggers explicit WALK_LIMIT_TOO_RESTRICTIVE relaxation
+    r_tight_walk = client.post('/api/journey/plan', json={
+        'origin': {'lat': 18.5018, 'lon': 73.8636, 'name': 'Swargate'},
+        'destination': {'lat': 18.5924, 'lon': 73.7368, 'name': 'Sunbeam Hinjawadi'},
+        'departure_time': '09:00',
+        'max_walk_distance': 150,
+        'max_transfers': 2,
+        'modes': ['BUS', 'METRO', 'WALK'],
+    })
+    assert r_tight_walk.status_code == 200
+    tw = r_tight_walk.json()
+    assert tw.get('constraint_relaxed') is True
+    assert tw.get('failure_code') == 'WALK_LIMIT_TOO_RESTRICTIVE'
+    assert tw.get('journeys') and all(j.get('exceeds_max_walk') for j in tw['journeys'])
+
+    # Direct-only (max_transfers=0) inside 1.5km walk relaxes transfers before expanding walk radius
+    r_direct = client.post('/api/journey/plan', json={
+        'origin': {'lat': 18.5018, 'lon': 73.8636, 'name': 'Swargate'},
+        'destination': {'lat': 18.5924, 'lon': 73.7368, 'name': 'Sunbeam Hinjawadi'},
+        'departure_time': '09:00',
+        'max_walk_distance': 1500,
+        'max_transfers': 0,
+        'modes': ['BUS', 'METRO', 'WALK'],
+    })
+    assert r_direct.status_code == 200
+    dr = r_direct.json()
+    assert dr.get('constraint_relaxed') is True
+    assert dr.get('failure_code') == 'MAX_TRANSFERS_EXCEEDED'
+    assert dr.get('journeys') and all(j.get('exceeds_max_transfers') for j in dr['journeys'])
+
+    # Late-night Metro request (02:00 AM) reports NO_SCHEDULED_SERVICES instead of generic error
+    r_night = client.post('/api/journey/plan', json={
+        'origin': {'lat': 18.5158, 'lon': 73.8414, 'name': 'Deccan'},
+        'destination': {'lat': 18.5570, 'lon': 73.9086, 'name': 'Ramwadi'},
+        'departure_time': '02:00',
+        'max_walk_distance': 1500,
+        'max_transfers': 2,
+        'modes': ['METRO', 'WALK'],
+    })
+    assert r_night.status_code == 200
+    ng = r_night.json()
+    assert ng['journeys'] == []
+    assert ng.get('failure_code') == 'NO_SCHEDULED_SERVICES'
+    assert any(a.get('departure_time') == '09:00' for a in (ng.get('suggested_actions') or []))
+
+    # Arrive-by 09:30 finds earlier departures reaching destination on time
+    r_arr = client.post('/api/journey/plan', json={
+        'origin': {'lat': 18.5018, 'lon': 73.8636, 'name': 'Swargate'},
+        'destination': {'lat': 18.5924, 'lon': 73.7368, 'name': 'Sunbeam Hinjawadi'},
+        'departure_time': '09:30',
+        'arrive_by': True,
+        'max_walk_distance': 1500,
+        'max_transfers': 2,
+        'modes': ['BUS', 'METRO', 'WALK'],
+    })
+    assert r_arr.status_code == 200
+    assert r_arr.json().get('journeys')
+

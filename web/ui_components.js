@@ -308,6 +308,9 @@ window.PBUIComponents = (() => {
 
     const timeRange = (j.start_hhmm && j.end_hhmm) ? `${esc(j.start_hhmm)} – ${esc(j.end_hhmm)}` : 'Scheduled';
     const xferTxt = j.transfers === 0 ? 'Direct' : `${j.transfers} transfer${j.transfers > 1 ? 's' : ''}`;
+    const xferWarn = j.exceeds_max_transfers && j.constraint_note
+      ? `<div class="pb-xfer-banner" style="margin:6px 0 2px">${iconSvg('alert', 13)}<span>${esc(j.constraint_note)}</span></div>`
+      : '';
     const walkWarn = j.exceeds_max_walk && j.walk_note
       ? `<div class="pb-xfer-banner" style="margin:6px 0 2px">${iconSvg('alert', 13)}<span>${esc(j.walk_note)}</span></div>`
       : '';
@@ -325,6 +328,7 @@ window.PBUIComponents = (() => {
       `<div class="pb-jchain">${modePills}</div>` +
       `<div class="pb-jmetrics"><span>${xferTxt}</span><span>·</span><span>${j.walk_meters || 0} m walk</span></div>` +
       stopPairHtml +
+      xferWarn +
       walkWarn +
       renderJourneyTimeline(j) +
       `<div class="pb-jfoot">` +

@@ -13,6 +13,7 @@ from __future__ import annotations
 import datetime as dt
 import os
 import re
+import time
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 import httpx
@@ -24,6 +25,8 @@ IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 OTP_URL = os.environ.get("PUNEBUS_OTP_URL", "http://127.0.0.1:18080/otp/gtfs/v1")
 VALHALLA_URL = os.environ.get("PUNEBUS_VALHALLA_URL", "http://127.0.0.1:18002")
 _VALHALLA_CLI: Optional[httpx.Client] = None
+_OTP_DEAD_UNTIL: float = 0.0
+_VALHALLA_DEAD_UNTIL: float = 0.0
 
 
 def _get_valhalla_client(timeout: float = 1.5) -> httpx.Client:
@@ -159,14 +162,19 @@ def valhalla_walk(
     """Query local Valhalla container for genuine OSM pedestrian geometry, distance, and duration."""
     if os.environ.get("PUNEBUS_DISABLE_VALHALLA", "0") == "1":
         return None
+    global _VALHALLA_DEAD_UNTIL
+    is_local_val = VALHALLA_URL.startswith(("http://127.0.0.1:", "http://localhost:"))
+    if is_local_val and time.time() < _VALHALLA_DEAD_UNTIL:
+        return None
     try:
         payload = {
             "locations": [{"lat": la1, "lon": lo1}, {"lat": la2, "lon": lo2}],
             "costing": "pedestrian",
             "directions_options": {"units": "kilometers"},
         }
+        req_timeout = httpx.Timeout(timeout, connect=0.25) if is_local_val else timeout
         cli = _get_valhalla_client(timeout=timeout)
-        r = cli.post(f"{VALHALLA_URL.rstrip('/')}/route", json=payload, timeout=timeout)
+        r = cli.post(f"{VALHALLA_URL.rstrip('/')}/route", json=payload, timeout=req_timeout)
         if r.status_code != 200:
             return None
         trip = (r.json() or {}).get("trip") or {}
@@ -193,6 +201,10 @@ def valhalla_walk(
             "coords": coords or [[round(lo1, 6), round(la1, 6)], [round(lo2, 6), round(la2, 6)]],
             "steps": steps,
         }
+    except httpx.ConnectError:
+        if is_local_val:
+            _VALHALLA_DEAD_UNTIL = time.time() + 15.0
+        return None
     except Exception:
         return None
 
@@ -621,6 +633,10 @@ def plan_with_otp(
     """Plan multimodal Pune journeys via OpenTripPlanner 2.11. Returns None if OTP is unreachable."""
     if os.environ.get("PUNEBUS_DISABLE_OTP", "0") == "1":
         return None
+    global _OTP_DEAD_UNTIL
+    is_local_default = OTP_URL.startswith(("http://127.0.0.1:", "http://localhost:"))
+    if is_local_default and time.time() < _OTP_DEAD_UNTIL:
+        return None
 
     date_str = as_of_date or dt.datetime.now(IST).strftime("%Y-%m-%d")
     if departure_time and re.match(r"^\d{1,2}:\d{2}$", departure_time.strip()):
@@ -644,7 +660,8 @@ def plan_with_otp(
     want_walk_only = req_modes == ["WALK"] or (orig_lat == dest_lat and orig_lon == dest_lon)
 
     try:
-        with httpx.Client(timeout=timeout) as cli:
+        cli_timeout = httpx.Timeout(timeout, connect=0.35) if is_local_default else timeout
+        with httpx.Client(timeout=cli_timeout) as cli:
             raw_nodes: List[Dict[str, Any]] = []
             if want_walk_only:
                 nodes, _ = _query_otp(cli, orig_lat, orig_lon, dest_lat, dest_lon, iso_dt, arrive_by, [], 0, direct_only=True, first=2)
@@ -687,6 +704,10 @@ def plan_with_otp(
                                     stitched = _stitch_nodes(leg_a[0], leg_b[0])
                                     if stitched:
                                         raw_nodes.append(stitched)
+    except httpx.ConnectError:
+        if is_local_default:
+            _OTP_DEAD_UNTIL = time.time() + 15.0
+        return None
     except Exception:
         return None
 

@@ -58,6 +58,7 @@
   let prefsOpen = false;
   let lastJourneys = [];
   let lastEngine = '';
+  let lastRelaxation = null;
   let lastOriginMeta = null;
   let lastDestMeta = null;
   let selectedJourneyIdx = 0;
@@ -1508,6 +1509,79 @@
     el.textContent = `${arriveBy ? 'Arrive' : 'Leave'} ${(tEl && tEl.value) || '09:00'} · Walk ≤ ${wTxt} · ${xTxt} · ${pTxt}`;
   }
 
+  function syncModeButtons() {
+    const mount = $('pb-modes-mount');
+    if (!mount) return;
+    mount.innerHTML = UI.renderModeSelector(selectedModes);
+    mount.querySelectorAll('.pb-mchip').forEach(btn => btn.addEventListener('click', () => {
+      const md = btn.dataset.mode;
+      if (selectedModes.has(md)) {
+        if (selectedModes.size === 1) {
+          UI.showToast('Keep at least one transport mode selected');
+          return;
+        }
+        selectedModes.delete(md);
+      } else {
+        selectedModes.add(md);
+      }
+      syncModeButtons();
+      const box = $('jp-results');
+      const hasResultsOrErr = lastJourneys.length > 0 || (box && box.querySelector('.pb-state-box'));
+      const hasInputs = ($('jp-orig')?.value?.trim() || jpOrig) && ($('jp-dest')?.value?.trim() || jpDest);
+      if (hasResultsOrErr && hasInputs) runPlan();
+    }));
+  }
+
+  function applyPlannerAction(act) {
+    if (!act) return;
+    if (Array.isArray(act.modes) && act.modes.length) {
+      selectedModes = new Set(act.modes.map(m => String(m).toUpperCase()));
+      syncModeButtons();
+    }
+    if (act.max_walk_distance != null && $('jp-walk')) {
+      const val = String(act.max_walk_distance);
+      const sel = $('jp-walk');
+      if (!Array.from(sel.options).some(o => o.value === val)) {
+        const opt = document.createElement('option');
+        opt.value = val;
+        opt.textContent = act.max_walk_distance >= 1000 ? `Walk ≤ ${(act.max_walk_distance / 1000).toFixed(1)}km` : `Walk ≤ ${act.max_walk_distance}m`;
+        sel.appendChild(opt);
+      }
+      sel.value = val;
+    }
+    if (act.max_transfers != null && $('jp-xfers')) {
+      const val = String(act.max_transfers);
+      const sel = $('jp-xfers');
+      if (!Array.from(sel.options).some(o => o.value === val)) {
+        const opt = document.createElement('option');
+        opt.value = val;
+        opt.textContent = val === '0' ? 'Direct' : `≤ ${val} xfers`;
+        sel.appendChild(opt);
+      }
+      sel.value = val;
+    }
+    if (act.departure_time && $('jp-time')) {
+      $('jp-time').value = act.departure_time;
+    }
+    updatePrefSummary();
+    runPlan();
+  }
+
+  function renderSuggestedActions(actions) {
+    if (!Array.isArray(actions) || !actions.length) return '';
+    return `<div class="pb-suggest-actions" style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:8px">` +
+      actions.map((a, idx) => `<button type="button" class="pb-exp-btn" data-pb-act="${idx}">${esc(a.label || 'Adjust & Retry')}</button>`).join('') +
+      `</div>`;
+  }
+
+  function wireSuggestedActions(container, actions) {
+    if (!container || !Array.isArray(actions) || !actions.length) return;
+    container.querySelectorAll('[data-pb-act]').forEach(btn => btn.addEventListener('click', () => {
+      const act = actions[+btn.dataset.pbAct];
+      applyPlannerAction(act);
+    }));
+  }
+
   function renderPlanIntro() {
     const recents = UI.storage.getRecentPlaces();
     const recentHtml = recents.length
@@ -1607,18 +1681,7 @@
       }, { enableHighAccuracy: true, timeout: 6000 });
     });
 
-    const wireModeButtons = () => {
-      const mount = $('pb-modes-mount');
-      if (!mount) return;
-      mount.querySelectorAll('.pb-mchip').forEach(btn => btn.addEventListener('click', () => {
-        const md = btn.dataset.mode;
-        if (selectedModes.has(md) && selectedModes.size > 1) selectedModes.delete(md);
-        else selectedModes.add(md);
-        mount.innerHTML = UI.renderModeSelector(selectedModes);
-        wireModeButtons();
-      }));
-    };
-    wireModeButtons();
+    syncModeButtons();
 
     $('jp-dep-btn').addEventListener('click', () => {
       arriveBy = false;
@@ -1814,6 +1877,10 @@
     const isSaved = UI.storage.isJourneySaved(lastOriginMeta, lastDestMeta);
 
     let html = `<div class="pb-meta"><span>${lastJourneys.length} verified option${lastJourneys.length > 1 ? 's' : ''} · ${esc(engLbl)}</span><button type="button" id="jp-clear-map" class="pb-clr">Clear Map</button></div>`;
+    if (lastRelaxation && lastRelaxation.note) {
+      html += `<div class="pb-xfer-banner" style="margin:6px 0 8px;flex-wrap:wrap">${UI.iconSvg('alert', 14)}<span>${esc(lastRelaxation.note)}</span></div>`;
+      html += renderSuggestedActions(lastRelaxation.actions);
+    }
     html += lastJourneys.map((j, idx) =>
       UI.renderJourneyCard(j, idx, {
         badges: badgeMap[idx] || [],
@@ -1823,6 +1890,7 @@
       })
     ).join('');
     box.innerHTML = html;
+    if (lastRelaxation && lastRelaxation.actions) wireSuggestedActions(box, lastRelaxation.actions);
 
     if ($('jp-clear-map')) {
       $('jp-clear-map').addEventListener('click', () => {
@@ -1946,6 +2014,9 @@
       const js = d.journeys || [];
       lastJourneys = js;
       lastEngine = d.routing_engine || '';
+      lastRelaxation = d.constraint_relaxed
+        ? { title: d.failure_title || '', note: d.relaxation_note || d.message || '', actions: d.suggested_actions || [] }
+        : null;
       lastOriginMeta = jpOrig;
       lastDestMeta = jpDest;
       selectedJourneyIdx = js.length ? 0 : -1;
@@ -1953,7 +2024,10 @@
       if ($('jp-sorts')) $('jp-sorts').style.display = js.length ? 'flex' : 'none';
       if (!js.length) {
         clearJourneyLayers();
-        box.innerHTML = UI.renderEmptyState('No matching transit journeys', d.message || 'Try increasing walking limit, transfers, or enabling additional modes.', 'plan');
+        const errTitle = d.failure_title || 'No matching transit journeys';
+        const errMsg = d.message || 'Try increasing walking limit, transfers, or enabling additional modes.';
+        box.innerHTML = UI.renderEmptyState(errTitle, errMsg, 'plan') + renderSuggestedActions(d.suggested_actions);
+        wireSuggestedActions(box, d.suggested_actions);
         return;
       }
       renderPlanResults();

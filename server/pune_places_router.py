@@ -27,7 +27,7 @@ import sys
 import threading
 import time
 import zipfile
-from typing import Any, Dict, List, Optional, Sequence, Tuple
+from typing import Any, Dict, List, Optional, Sequence, Set, Tuple
 
 import httpx
 
@@ -35,6 +35,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'server'))
 import otp_client  # noqa: E402
 import pune_fares  # noqa: E402
+import pune_gtfs_raptor  # noqa: E402
 import pune_metro_fares  # noqa: E402
 
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
@@ -111,11 +112,13 @@ class PunePlacesRouter:
         )
         self._geo_cache: Dict[str, Tuple[float, List[Dict[str, Any]]]] = {}
         self._walk_cache: Dict[str, Tuple[float, Dict[str, Any]]] = {}
+        self._osrm_dead_until = 0.0
         self._last_nominatim = 0.0
         self._metro_stations = self._load_metro_stations()
         self._bus_route_geoms: Optional[Dict[str, List[List[float]]]] = None
         self._metro_line_geoms: Optional[Dict[str, List[List[float]]]] = None
         self._geom_lock = threading.Lock()
+        self._raptor = pune_gtfs_raptor.PuneGtfsRaptor(ROOT, self.db_path)
 
     def _get_bus_route_geoms(self) -> Dict[str, List[List[float]]]:
         if self._bus_route_geoms is not None:
@@ -257,7 +260,15 @@ class PunePlacesRouter:
         ql = query.lower()
         if self._is_external_city_query(ql):
             return {'query': query, 'results': [], 'outside_service_area': True}
-        cache_k = f'{ql}:{limit}'
+        # Normalize punctuation and optional regional suffixes (", Pune", ", PCMC", ", Maharashtra")
+        clean_ql = re.sub(r'\s+', ' ', re.sub(r'[^a-z0-9 ]+', ' ', ql)).strip()
+        stripped_ql = re.sub(r'\b(?:pune|pcmc|pimpri chinchwad|maharashtra|india)\b', ' ', clean_ql)
+        stripped_ql = re.sub(r'\s+', ' ', stripped_ql).strip()
+        match_ql = stripped_ql if len(stripped_ql) >= 2 else clean_ql
+        all_toks = [t for t in clean_ql.split() if len(t) >= 2]
+        toks = [t for t in all_toks if t not in {'pune', 'pcmc', 'maharashtra', 'india'}] or all_toks
+
+        cache_k = f'{clean_ql}:{limit}'
         now = time.time()
         hit = self._geo_cache.get(cache_k)
         if hit and now - hit[0] < 900:
@@ -277,14 +288,12 @@ class PunePlacesRouter:
             results.append(item)
 
         # 1a. Verified official Pune Metro stations
-        toks = [t for t in ql.split() if len(t) >= 2]
         for ms in self._metro_stations:
-            hay = f"{ms['name']} {ms['code']} {ms['line']} metro station civil court nal stop ideal colony mangalwar peth".lower()
             # Avoid substring noise for unrelated queries; match station name/code/line or explicit interchange alias
             base_hay = f"{ms['name']} {ms['code']} {ms['line']} metro".lower()
             extra = ' civil court' if ms['code'] == 'CVC' else (' nal stop' if ms['code'] == 'NST' else (' ideal colony' if ms['code'] == 'ICY' else (' mangalwar peth' if ms['code'] == 'MGA' else '')))
-            full_hay = base_hay + extra
-            if ql in full_hay or (toks and all(t in full_hay for t in toks)):
+            full_hay = re.sub(r'[^a-z0-9 ]+', ' ', base_hay + extra)
+            if match_ql in full_hay or (toks and all(t in full_hay for t in toks)):
                 add_item({
                     'name': f"{ms['name']} Metro Station",
                     'subtitle': f"Pune Metro · {ms['line']} ({ms['code']})",
@@ -297,8 +306,8 @@ class PunePlacesRouter:
 
         # 1b. Verified landmarks exact/substring match
         for lm in VERIFIED_LANDMARKS:
-            hay = f"{lm['name']} {lm['area']} {lm['kind']}".lower()
-            if ql in hay or (toks and all(t in hay for t in toks)):
+            hay = re.sub(r'[^a-z0-9 ]+', ' ', f"{lm['name']} {lm['area']} {lm['kind']}".lower())
+            if match_ql in hay or (toks and all(t in hay for t in toks)):
                 add_item({
                     'name': lm['name'],
                     'subtitle': f"{lm['kind']} · {lm['area']}, Pune",
@@ -308,13 +317,20 @@ class PunePlacesRouter:
                     'kind': lm['kind'],
                 })
 
-        # 2. Check GTFS bus stops first so common Pune corridors return instantly
+        # 2. Check GTFS bus stops (both normalized substring and multi-token match)
         if len(results) < limit and os.path.exists(self.db_path):
             with self._conn() as conn:
                 rows = conn.execute(
                     'SELECT stop_id, stop_name, lat, lon FROM stops WHERE lower(stop_name) LIKE ? LIMIT ?',
-                    (f'%{ql}%', limit),
+                    (f'%{match_ql}%', limit),
                 ).fetchall()
+                if not rows and len(toks) > 1:
+                    core_toks = [t for t in toks if t not in {'bus', 'stand', 'stop'}] or toks
+                    cond = ' AND '.join('lower(stop_name) LIKE ?' for _ in core_toks[:4])
+                    rows = conn.execute(
+                        f'SELECT stop_id, stop_name, lat, lon FROM stops WHERE {cond} LIMIT ?',
+                        [f'%{t}%' for t in core_toks[:4]] + [limit],
+                    ).fetchall()
                 for row in rows:
                     add_item({
                         'name': row['stop_name'],
@@ -403,27 +419,31 @@ class PunePlacesRouter:
             self._walk_cache[ck] = (now, val)
             return val
 
-        # 2. External OSRM foot fallback if allowed
-        if allow_osrm and not self.offline_external:
+        # 2. External OSRM foot fallback if allowed (with fast failure backoff & driving-loop guard)
+        if allow_osrm and not self.offline_external and now >= getattr(self, '_osrm_dead_until', 0.0):
             try:
                 url = f'https://router.project-osrm.org/route/v1/foot/{lo1},{la1};{lo2},{la2}'
-                with httpx.Client(timeout=1.5, headers={'User-Agent': 'PuneBus/1.0'}) as cli:
+                with httpx.Client(timeout=1.4, headers={'User-Agent': 'PuneBus/1.0'}) as cli:
                     r = cli.get(url, params={'overview': 'simplified', 'geometries': 'geojson'})
                     if r.status_code == 200:
                         rts = (r.json() or {}).get('routes') or []
                         if rts:
                             dist_m = int(round(float(rts[0]['distance'])))
-                            dur_s = int(round(dist_m / WALK_SPEED_MPS))
-                            res = {
-                                'distance_m': dist_m,
-                                'duration_s': dur_s,
-                                'walking_basis': 'osrm_foot',
-                                'coords': rts[0]['geometry']['coordinates'],
-                            }
-                            self._walk_cache[ck] = (now, res)
-                            return res
+                            # Guard against OSRM demo server's driving-profile U-turn loops for pedestrian links
+                            if dist_m <= max(int(straight_m * 1.75), 350):
+                                dur_s = int(round(dist_m / WALK_SPEED_MPS))
+                                res = {
+                                    'distance_m': dist_m,
+                                    'duration_s': dur_s,
+                                    'walking_basis': 'osrm_foot',
+                                    'coords': rts[0]['geometry']['coordinates'],
+                                }
+                                self._walk_cache[ck] = (now, res)
+                                return res
+                    elif r.status_code == 429 or r.status_code >= 500:
+                        self._osrm_dead_until = time.time() + 20.0
             except Exception:
-                pass
+                self._osrm_dead_until = time.time() + 20.0
 
         approx_m = int(round(straight_m * 1.28))
         res = {
@@ -573,6 +593,208 @@ class PunePlacesRouter:
             'suitable_routes': ranked_routes,
         }
 
+    def _sort_itineraries(self, items: List[Dict[str, Any]], sort_by: str) -> List[Dict[str, Any]]:
+        key_fns = {
+            'fastest': lambda j: (j['total_minutes'], j['transfers'], j['walk_meters']),
+            'least_walking': lambda j: (j['walk_meters'], j['total_minutes'], j['transfers']),
+            'fewest_transfers': lambda j: (j['transfers'], j['total_minutes'], j['walk_meters']),
+            'cheapest': lambda j: (j['total_fare_inr'] if j['total_fare_inr'] is not None else 99999, j['total_minutes'], j['transfers']),
+            'earliest_departure': lambda j: (j.get('start_epoch', 0), j['total_minutes'], j['transfers']),
+        }
+        out = list(items)
+        out.sort(key=key_fns.get(sort_by, key_fns['fastest']))
+        return out
+
+    def _run_raptor_modes(
+        self,
+        orig_lat: float,
+        orig_lon: float,
+        dest_lat: float,
+        dest_lon: float,
+        dep_sec: int,
+        walk_limit: int,
+        max_transfers: int,
+        want_bus: bool,
+        want_metro: bool,
+        want_walk: bool,
+        weekday_idx: int,
+        passenger_category: str,
+        as_of_date: Optional[str],
+        sort_by: str,
+    ) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]], int, int]:
+        """Execute multimodal RAPTOR scans across enabled modes, materialize top candidates, and check walk budgets."""
+        self._raptor.ensure_built()
+        access_cap = walk_limit if want_walk else min(walk_limit, 550)
+        allow_walk_xfers = bool(want_walk)
+        orig_stops = self._raptor.nearby_graph_stops(orig_lat, orig_lon, access_cap, want_bus, want_metro)
+        dest_list = self._raptor.nearby_graph_stops(dest_lat, dest_lon, access_cap, want_bus, want_metro)
+        dest_stops = {sid: (wm, ws) for sid, wm, ws in dest_list}
+
+        if not orig_stops or not dest_stops:
+            return [], [], len(orig_stops), len(dest_list)
+
+        allowed: Set[str] = set()
+        if want_bus:
+            allowed.add('BUS')
+        if want_metro:
+            allowed.add('METRO')
+
+        raw_pool: List[Dict[str, Any]] = []
+        # 1. Unrestricted mix across enabled modes
+        raw_pool.extend(self._raptor.run_raptor(
+            orig_stops, dest_stops, dep_sec, max_transfers, walk_limit if want_walk else min(walk_limit, 1000),
+            allowed, weekday_idx=weekday_idx, allow_walk_xfers=allow_walk_xfers,
+        ))
+        # 2. Dedicated mode & multimodal interchange sweeps so Bus, Metro, and Bus+Metro remain diverse
+        if want_bus and want_metro:
+            raw_pool.extend(self._raptor.run_raptor(
+                orig_stops, dest_stops, dep_sec, max_transfers, walk_limit if want_walk else min(walk_limit, 1000),
+                {'BUS'}, weekday_idx=weekday_idx, allow_walk_xfers=allow_walk_xfers,
+            ))
+            raw_pool.extend(self._raptor.run_raptor(
+                orig_stops, dest_stops, dep_sec, max_transfers, walk_limit if want_walk else min(walk_limit, 1000),
+                {'METRO'}, weekday_idx=weekday_idx, allow_walk_xfers=allow_walk_xfers,
+            ))
+            if max_transfers >= 1:
+                for rm in ([{'METRO'}, {'BUS'}], [{'BUS'}, {'METRO'}]):
+                    raw_pool.extend(self._raptor.run_raptor(
+                        orig_stops, dest_stops, dep_sec, max_transfers, walk_limit if want_walk else min(walk_limit, 1000),
+                        allowed, weekday_idx=weekday_idx, allow_walk_xfers=allow_walk_xfers,
+                        require_modes={'BUS', 'METRO'}, round_modes=rm,
+                    ))
+            if max_transfers >= 2:
+                for rm in (
+                    [{'METRO'}, {'METRO'}, {'BUS'}],
+                    [{'BUS'}, {'METRO'}, {'METRO'}],
+                    [{'BUS'}, {'METRO'}, {'BUS'}],
+                ):
+                    raw_pool.extend(self._raptor.run_raptor(
+                        orig_stops, dest_stops, dep_sec, max_transfers, walk_limit if want_walk else min(walk_limit, 1000),
+                        allowed, weekday_idx=weekday_idx, allow_walk_xfers=allow_walk_xfers,
+                        require_modes={'BUS', 'METRO'}, round_modes=rm,
+                    ))
+
+        # 3. Direct same-route bus scan across ALL reachable stops (prevents transfer shortcutting out direct cheaper buses)
+        if want_bus:
+            orig_walk_map = {sid: (wm, ws) for sid, wm, ws in orig_stops}
+            direct_by_sn: Dict[str, Tuple[int, Dict[str, Any]]] = {}
+            for o_sid, o_wm, o_ws in orig_stops:
+                for pidx, b_pos in self._raptor.stop_routes.get(o_sid, ()):
+                    pat = self._raptor.patterns[pidx]
+                    if pat['mode'] != 'BUS' or not self._raptor._service_active(pat, weekday_idx):
+                        continue
+                    stops_seq = pat['stops']
+                    for a_pos in range(b_pos + 1, len(stops_seq)):
+                        d_sid = stops_seq[a_pos]
+                        if d_sid not in dest_stops:
+                            continue
+                        eg_wm, eg_ws = dest_stops[d_sid]
+                        if o_wm + eg_wm > walk_limit:
+                            continue
+                        trip = self._raptor._earliest_trip_at(pat, b_pos, dep_sec + o_ws)
+                        if not trip:
+                            continue
+                        final_arr = trip[2][a_pos] + eg_ws
+                        tot_min = max(1, round((final_arr - dep_sec) / 60.0))
+                        sn = pat['short_name']
+                        cur_best = direct_by_sn.get(sn)
+                        score = tot_min * 1000 + o_wm + eg_wm
+                        if cur_best is None or score < cur_best[0]:
+                            direct_by_sn[sn] = (score, {
+                                'dep_sec': dep_sec,
+                                'arr_sec': final_arr,
+                                'total_minutes': tot_min,
+                                'steps': [
+                                    {'mode': 'WALK', 'kind': 'access', 'from_sid': None, 'to_sid': o_sid, 'walk_m': o_wm, 'walk_s': o_ws},
+                                    {'mode': 'BUS', 'pattern': pat, 'trip': trip, 'b_pos': b_pos, 'a_pos': a_pos, 'from_sid': o_sid, 'to_sid': d_sid},
+                                    {'mode': 'WALK', 'kind': 'egress', 'from_sid': d_sid, 'to_sid': None, 'walk_m': eg_wm, 'walk_s': eg_ws},
+                                ],
+                            })
+            direct_sorted = sorted(direct_by_sn.values(), key=lambda x: x[0])[:8]
+            raw_pool.extend(item for _, item in direct_sorted)
+
+        # Deduplicate raw pool across transit route signature (mode, route_short_name) so stops 1-hop apart don't flood top 8
+        dedup_cands: Dict[Tuple[Any, ...], Dict[str, Any]] = {}
+        for cand in raw_pool:
+            sig = tuple(
+                (s['mode'], s['pattern']['short_name'] if 'pattern' in s else None)
+                for s in cand['steps'] if s['mode'] in ('BUS', 'METRO')
+            )
+            if not sig:
+                continue
+            est_w = sum(s.get('walk_m', 0) for s in cand['steps'] if s['mode'] == 'WALK')
+            prev = dedup_cands.get(sig)
+            if prev is None or (cand['arr_sec'], est_w) < (prev['arr_sec'], sum(s.get('walk_m', 0) for s in prev['steps'] if s['mode'] == 'WALK')):
+                dedup_cands[sig] = cand
+
+        # Pick diverse shortlist across direct/bus/metro/multimodal before running real OSRM/Valhalla pedestrian geometry
+        all_cands = list(dedup_cands.values())
+        if not all_cands:
+            return [], [], len(orig_stops), len(dest_list)
+
+        def _cand_walk_est(c: Dict[str, Any]) -> int:
+            return sum(s.get('walk_m', 0) for s in c['steps'] if s['mode'] == 'WALK')
+
+        def _cand_xfers(c: Dict[str, Any]) -> int:
+            return max(0, sum(1 for s in c['steps'] if s['mode'] in ('BUS', 'METRO')) - 1)
+
+        shortlist: List[Dict[str, Any]] = []
+        seen_short: Set[int] = set()
+        for bucket in (
+            sorted(all_cands, key=lambda c: (c['total_minutes'], _cand_xfers(c)))[:6],
+            sorted(all_cands, key=lambda c: (_cand_xfers(c), c['total_minutes']))[:4],
+            sorted(all_cands, key=lambda c: (_cand_walk_est(c), c['total_minutes']))[:4],
+            sorted([c for c in all_cands if any(s['mode'] == 'METRO' for s in c['steps'])], key=lambda c: c['total_minutes'])[:4],
+            sorted([c for c in all_cands if any(s['mode'] == 'BUS' for s in c['steps']) and any(s['mode'] == 'METRO' for s in c['steps'])], key=lambda c: c['total_minutes'])[:4],
+        ):
+            for c in bucket:
+                cid = id(c)
+                if cid not in seen_short:
+                    seen_short.add(cid)
+                    shortlist.append(c)
+
+        allow_osrm = (not self.offline_external) and want_walk
+        cands_eval = shortlist[:12]
+        if allow_osrm and time.time() >= getattr(self, '_osrm_dead_until', 0.0):
+            walk_pairs: Set[Tuple[float, float, float, float]] = set()
+            for cand in cands_eval:
+                for step in cand['steps']:
+                    if step['mode'] != 'WALK':
+                        continue
+                    f_nd = self._raptor.stops.get(step.get('from_sid')) if step.get('from_sid') else {'lat': orig_lat, 'lon': orig_lon}
+                    t_nd = self._raptor.stops.get(step.get('to_sid')) if step.get('to_sid') else {'lat': dest_lat, 'lon': dest_lon}
+                    if f_nd and t_nd and hav(f_nd['lat'], f_nd['lon'], t_nd['lat'], t_nd['lon']) >= 25:
+                        walk_pairs.add((round(f_nd['lat'], 5), round(f_nd['lon'], 5), round(t_nd['lat'], 5), round(t_nd['lon'], 5)))
+            if walk_pairs:
+                with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
+                    futs = [pool.submit(self.walk_info, a, b, c, d, allow_osrm=True) for a, b, c, d in list(walk_pairs)[:18]]
+                    concurrent.futures.wait(futs, timeout=2.5)
+
+        strict_out: List[Dict[str, Any]] = []
+        overshoot_out: List[Dict[str, Any]] = []
+        seen_mat_sigs: Set[Tuple[Any, ...]] = set()
+
+        for cand in cands_eval:
+            it = self._raptor.materialize_itinerary(
+                cand, orig_lat, orig_lon, dest_lat, dest_lon,
+                walk_fn=self.walk_info, pack_fn=self._pack_itinerary,
+                allow_osrm=allow_osrm, pax_cat=passenger_category, as_of_date=as_of_date,
+            )
+            msig = tuple(
+                (l['mode'], l.get('short_name'), l.get('from_name'), l.get('to_name'))
+                for l in it['legs'] if l['mode'] in ('BUS', 'METRO')
+            )
+            if msig in seen_mat_sigs:
+                continue
+            seen_mat_sigs.add(msig)
+            walk_check_cap = walk_limit if want_walk else max(900, min(walk_limit, 1200))
+            if it['walk_meters'] <= walk_check_cap:
+                strict_out.append(it)
+            else:
+                overshoot_out.append(it)
+
+        return self._sort_itineraries(strict_out, sort_by), self._sort_itineraries(overshoot_out, sort_by), len(orig_stops), len(dest_list)
+
     def plan_journey(
         self,
         orig_lat: float,
@@ -589,7 +811,7 @@ class PunePlacesRouter:
         sort_by: str = 'fastest',
         as_of_date: Optional[str] = None,
     ) -> Dict[str, Any]:
-        """Plan multimodal Pune journeys (Walk + PMPML Bus + Pune Metro) via OTP 2.11, with GTFS fallback."""
+        """Plan multimodal Pune journeys (Walk + PMPML Bus + Pune Metro) via OTP 2.11, with scheduled GTFS RAPTOR fallback."""
         if not (
             PUNE_BBOX[1] <= orig_lat <= PUNE_BBOX[3]
             and PUNE_BBOX[0] <= orig_lon <= PUNE_BBOX[2]
@@ -599,9 +821,12 @@ class PunePlacesRouter:
             return {
                 'journeys': [],
                 'routing_engine': 'bounds_rejected',
+                'failure_code': 'OUTSIDE_SERVICE_AREA',
+                'failure_title': 'Location outside Pune / PCMC',
                 'message': 'Origin or destination coordinates fall outside Pune and Pimpri-Chinchwad (PCMC) transit coverage.',
             }
         walk_limit = max_walk_distance if max_walk_distance is not None else max_walk_m
+        max_xfers = max(0, min(3, int(max_transfers)))
         req_modes = [m.upper() for m in (modes or ['WALK', 'BUS', 'METRO'])]
 
         # 1. Primary Multimodal Engine: OpenTripPlanner 2.11 (OSM PBF + PMPML GTFS + Pune Metro GTFS)
@@ -613,177 +838,291 @@ class PunePlacesRouter:
             departure_time=departure_time,
             arrive_by=arrive_by,
             max_walk_distance=walk_limit,
-            max_transfers=max_transfers,
+            max_transfers=max_xfers,
             sort_by=sort_by,
             modes=req_modes,
             passenger_category=passenger_category,
             as_of_date=as_of_date,
         )
         if otp_res is not None and otp_res.get('journeys'):
+            otp_js = otp_res['journeys']
+            if any(j.get('exceeds_max_walk') for j in otp_js):
+                otp_res['constraint_relaxed'] = True
+                otp_res['failure_code'] = 'WALK_LIMIT_TOO_RESTRICTIVE'
+                otp_res['relaxation_note'] = f"No option fits within {walk_limit} m walking; showing closest alternatives requiring extra walking."
             return otp_res
 
-        # 2. Fallback Multimodal Engine (SQLite PMPML + Metro GTFS + Valhalla/Approx Walk)
+        # 2. Scheduled Multimodal GTFS + Pune Metro RAPTOR Engine
         if not os.path.exists(self.db_path):
-            return {'journeys': [], 'message': 'Pune transit database not built.'}
-
-        if hav(orig_lat, orig_lon, dest_lat, dest_lon) < 250 or req_modes == ['WALK']:
-            w = self.walk_info(orig_lat, orig_lon, dest_lat, dest_lon)
             return {
-                'journeys': [{
-                    'type': 'WALK_ONLY',
-                    'modes_used': ['WALK'],
-                    'transfers': 0,
-                    'transfer_points': [],
-                    'total_minutes': max(1, round(w['duration_s'] / 60)),
-                    'walk_meters': w['distance_m'],
-                    'fare_status': 'VERIFIED',
-                    'total_fare_inr': 0,
-                    'total_bus_fare_inr': 0,
-                    'total_metro_fare_inr': 0,
-                    'engine': 'builtin_gtfs_multimodal_fallback',
-                    'walk_engine': w['walking_basis'],
-                    'legs': [{
-                        'mode': 'WALK', 'from_name': 'Origin', 'to_name': 'Destination',
-                        'distance_m': w['distance_m'], 'duration_min': max(1, round(w['duration_s'] / 60)),
-                        'walking_basis': w['walking_basis'], 'coords': w['coords'],
-                    }],
+                'journeys': [],
+                'routing_engine': 'builtin_gtfs_multimodal_fallback',
+                'failure_code': 'GTFS_SCHEDULE_UNAVAILABLE',
+                'failure_title': 'GTFS schedule unavailable',
+                'message': 'Pune GTFS transit schedule database is unavailable or not yet built.',
+            }
+
+        want_bus = 'BUS' in req_modes
+        want_metro = 'METRO' in req_modes or 'SUBWAY' in req_modes
+        want_walk = 'WALK' in req_modes
+
+        if (hav(orig_lat, orig_lon, dest_lat, dest_lon) < 250 and want_walk) or req_modes == ['WALK']:
+            w = self.walk_info(orig_lat, orig_lon, dest_lat, dest_lon, allow_osrm=not self.offline_external)
+            exceeds = w['distance_m'] > walk_limit and req_modes == ['WALK']
+            j_walk: Dict[str, Any] = {
+                'type': 'WALK_ONLY',
+                'modes_used': ['WALK'],
+                'transfers': 0,
+                'transfer_points': [],
+                'total_minutes': max(1, round(w['duration_s'] / 60)),
+                'walk_meters': w['distance_m'],
+                'fare_status': 'VERIFIED',
+                'total_fare_inr': 0,
+                'total_bus_fare_inr': 0,
+                'total_metro_fare_inr': 0,
+                'engine': 'builtin_gtfs_multimodal_fallback',
+                'walk_engine': w['walking_basis'],
+                'legs': [{
+                    'mode': 'WALK', 'from_name': 'Origin', 'to_name': 'Destination',
+                    'distance_m': w['distance_m'], 'duration_min': max(1, round(w['duration_s'] / 60)),
+                    'walking_basis': w['walking_basis'], 'coords': w['coords'],
                 }],
+            }
+            if exceeds:
+                j_walk['exceeds_max_walk'] = True
+                j_walk['walk_note'] = f"Direct pedestrian walk is {w['distance_m']} m (exceeds your {walk_limit} m walking preference)."
+            return {
+                'journeys': [j_walk],
+                'constraint_relaxed': exceeds,
                 'routing_engine': 'builtin_gtfs_multimodal_fallback',
                 'message': 'Origin and destination are within walking distance.' if hav(orig_lat, orig_lon, dest_lat, dest_lon) < 250 else 'Direct pedestrian itinerary.',
             }
 
         if departure_time:
             parts = departure_time.strip().split(':')
-            dep_sec = int(parts[0]) * 3600 + int(parts[1]) * 60
+            target_sec = int(parts[0]) * 3600 + int(parts[1]) * 60
         else:
             now_ist = dt.datetime.now(IST)
-            dep_sec = now_ist.hour * 3600 + now_ist.minute * 60 + now_ist.second
-        # If arrive_by requested in fallback, shift nominal query earlier by 45 min heuristic
-        if arrive_by:
-            dep_sec = max(6 * 3600, dep_sec - 2700)
+            target_sec = now_ist.hour * 3600 + now_ist.minute * 60 + now_ist.second
 
-        want_bus = 'BUS' in req_modes
-        want_metro = 'METRO' in req_modes or 'SUBWAY' in req_modes
-        itineraries: List[Dict[str, Any]] = []
+        try:
+            ref_date = dt.date.fromisoformat(as_of_date) if as_of_date else dt.datetime.now(IST).date()
+        except Exception:
+            ref_date = dt.datetime.now(IST).date()
+        weekday_idx = ref_date.weekday()
+        dep_hhmm = f'{(target_sec // 3600) % 24:02d}:{(target_sec % 3600) // 60:02d}'
 
-        # 2a. Fallback Pune Metro direct / District Court interchange itineraries
-        if want_metro:
-            itineraries.extend(self._fallback_metro_itineraries(orig_lat, orig_lon, dest_lat, dest_lon, dep_sec, walk_limit, max_transfers))
+        def _query_window(w_lim: int, xf_lim: int, b_flag: bool, m_flag: bool, q_dep_sec: int, is_arr_by: bool) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]], int, int]:
+            if not is_arr_by:
+                return self._run_raptor_modes(
+                    orig_lat, orig_lon, dest_lat, dest_lon,
+                    q_dep_sec, w_lim, xf_lim, b_flag, m_flag, want_walk, weekday_idx, passenger_category, as_of_date, sort_by,
+                )
+            best_strict: Dict[Tuple[Any, ...], Dict[str, Any]] = {}
+            best_over: Dict[Tuple[Any, ...], Dict[str, Any]] = {}
+            on_cnt = dn_cnt = 0
+            for offset_s in (5400, 3600, 2700, 1800, 900):
+                probe_dep = max(5 * 3600, q_dep_sec - offset_s)
+                s_list, o_list, on_cnt, dn_cnt = self._run_raptor_modes(
+                    orig_lat, orig_lon, dest_lat, dest_lon,
+                    probe_dep, w_lim, xf_lim, b_flag, m_flag, want_walk, weekday_idx, passenger_category, as_of_date, sort_by,
+                )
+                for it in s_list:
+                    tlegs = [l for l in it['legs'] if l['mode'] in ('BUS', 'METRO')]
+                    eg_s = int(round(it['legs'][-1]['duration_min'] * 60)) if it['legs'] and it['legs'][-1]['mode'] == 'WALK' else 0
+                    end_s = (tlegs[-1]['arr_sec'] + eg_s) if tlegs else (probe_dep + it['total_minutes'] * 60)
+                    if end_s <= q_dep_sec + 180:
+                        sig = tuple((l['mode'], l.get('short_name'), l.get('from_name'), l.get('to_name')) for l in tlegs)
+                        best_strict[sig] = it
+                for it in o_list:
+                    tlegs = [l for l in it['legs'] if l['mode'] in ('BUS', 'METRO')]
+                    sig = tuple((l['mode'], l.get('short_name'), l.get('from_name'), l.get('to_name')) for l in tlegs)
+                    best_over[sig] = it
+            return self._sort_itineraries(list(best_strict.values()), sort_by), self._sort_itineraries(list(best_over.values()), sort_by), on_cnt, dn_cnt
 
-        # 2b. Fallback PMPML Direct & 1-Transfer Bus itineraries
-        orig_nb = self._candidate_stops(orig_lat, orig_lon, walk_limit, limit=18) if want_bus else []
-        dest_nb = self._candidate_stops(dest_lat, dest_lon, walk_limit, limit=18) if want_bus else []
-        if orig_nb and dest_nb:
-            orig_ids = {s['stop_id']: s for s in orig_nb}
-            dest_ids = {s['stop_id']: s for s in dest_nb}
-            with self._conn() as conn:
-                orig_routes = self._routes_at_stops(conn, list(orig_ids.keys()))
-                dest_routes = self._routes_at_stops(conn, list(dest_ids.keys()))
-
-                common_rids = set(orig_routes.keys()) & set(dest_routes.keys())
-                direct_cands = []
-                for rid in common_rids:
-                    for b_seq, b_sid, b_dist in orig_routes[rid]:
-                        for a_seq, a_sid, a_dist in dest_routes[rid]:
-                            if a_seq > b_seq:
-                                seg_km = max(0.2, (a_dist - b_dist) / 1000.0)
-                                walk_tot = orig_ids[b_sid]['walk_m'] + dest_ids[a_sid]['walk_m']
-                                direct_cands.append((walk_tot + seg_km * 120, rid, b_sid, b_seq, a_sid, a_seq, seg_km))
-                direct_cands.sort(key=lambda x: x[0])
-
-                seen_direct_sn = set()
-                for _, rid, b_sid, b_seq, a_sid, a_seq, seg_km in direct_cands[:30]:
-                    leg = self._find_next_trip_leg(conn, rid, b_sid, a_sid, dep_sec + orig_ids[b_sid]['walk_s'], seg_km, passenger_category, as_of_date)
-                    if not leg or leg['short_name'] in seen_direct_sn:
-                        continue
-                    seen_direct_sn.add(leg['short_name'])
-                    w1 = self.walk_info(orig_lat, orig_lon, orig_ids[b_sid]['lat'], orig_ids[b_sid]['lon'], allow_osrm=True)
-                    w2 = self.walk_info(dest_ids[a_sid]['lat'], dest_ids[a_sid]['lon'], dest_lat, dest_lon, allow_osrm=True)
-                    total_sec = (leg['arr_sec'] + w2['duration_s']) - dep_sec
-                    itineraries.append(self._pack_itinerary([
-                        self._walk_leg('Origin', orig_ids[b_sid]['stop_name'], w1),
-                        leg,
-                        self._walk_leg(dest_ids[a_sid]['stop_name'], 'Destination', w2),
-                    ], transfers=0, total_min=max(1, round(total_sec / 60))))
-                    if len(itineraries) >= 8:
-                        break
-
-                if max_transfers >= 1 and len(itineraries) < 10:
-                    o_rids = list(orig_routes.keys())[:25]
-                    d_rids = list(dest_routes.keys())[:25]
-                    if o_rids and d_rids:
-                        o_ph = ','.join('?' * len(o_rids))
-                        d_ph = ','.join('?' * len(d_rids))
-                        sql = f"""
-                            SELECT rs1.route_id AS r1, rs1.seq AS s1, rs1.stop_id AS x_sid, rs1.cum_dist_m AS d1,
-                                   rs2.route_id AS r2, rs2.seq AS s2, rs2.cum_dist_m AS d2, st.stop_name AS x_name
-                            FROM route_stops rs1
-                            JOIN route_stops rs2 ON rs1.stop_id = rs2.stop_id
-                            JOIN stops st ON st.stop_id = rs1.stop_id
-                            WHERE rs1.route_id IN ({o_ph}) AND rs2.route_id IN ({d_ph})
-                              AND rs1.route_id != rs2.route_id
-                            LIMIT 250
-                        """
-                        rows = conn.execute(sql, o_rids + d_rids).fetchall()
-                        xcands = []
-                        for rw in rows:
-                            r1, r2 = rw['r1'], rw['r2']
-                            b_list = [x for x in orig_routes[r1] if x[0] < rw['s1']]
-                            a_list = [x for x in dest_routes[r2] if x[0] > rw['s2']]
-                            if not b_list or not a_list:
-                                continue
-                            b_seq, b_sid, b_dist = b_list[0]
-                            a_seq, a_sid, a_dist = a_list[0]
-                            km1 = max(0.2, (rw['d1'] - b_dist) / 1000.0)
-                            km2 = max(0.2, (a_dist - rw['d2']) / 1000.0)
-                            score = km1 + km2 + (orig_ids[b_sid]['walk_m'] + dest_ids[a_sid]['walk_m']) / 300.0
-                            xcands.append((score, r1, b_sid, rw['x_sid'], km1, r2, rw['x_sid'], a_sid, km2))
-                        xcands.sort(key=lambda x: x[0])
-
-                        seen_pairs = set()
-                        for _, r1, b_sid, x_sid, km1, r2, _, a_sid, km2 in xcands[:40]:
-                            leg1 = self._find_next_trip_leg(conn, r1, b_sid, x_sid, dep_sec + orig_ids[b_sid]['walk_s'], km1, passenger_category, as_of_date)
-                            if not leg1:
-                                continue
-                            leg2 = self._find_next_trip_leg(conn, r2, x_sid, a_sid, leg1['arr_sec'] + 240, km2, passenger_category, as_of_date)
-                            if not leg2:
-                                continue
-                            pair_k = (leg1['short_name'], leg2['short_name'])
-                            if pair_k in seen_pairs or pair_k[0] == pair_k[1]:
-                                continue
-                            seen_pairs.add(pair_k)
-                            w1 = self.walk_info(orig_lat, orig_lon, orig_ids[b_sid]['lat'], orig_ids[b_sid]['lon'], allow_osrm=False)
-                            w2 = self.walk_info(dest_ids[a_sid]['lat'], dest_ids[a_sid]['lon'], dest_lat, dest_lon, allow_osrm=False)
-                            total_sec = (leg2['arr_sec'] + w2['duration_s']) - dep_sec
-                            itineraries.append(self._pack_itinerary([
-                                self._walk_leg('Origin', orig_ids[b_sid]['stop_name'], w1),
-                                leg1,
-                                leg2,
-                                self._walk_leg(dest_ids[a_sid]['stop_name'], 'Destination', w2),
-                            ], transfers=1, total_min=max(1, round(total_sec / 60))))
-                            if len(itineraries) >= 12:
-                                break
-
-        if not itineraries:
+        # Pass 1: Strict user preferences
+        strict_j, overshoot_j, orig_cnt, dest_cnt = _query_window(walk_limit, max_xfers, want_bus, want_metro, target_sec, arrive_by)
+        if strict_j:
             return {
-                'journeys': [],
+                'journeys': strict_j[:8],
+                'departure_time': dep_hhmm,
                 'routing_engine': 'builtin_gtfs_multimodal_fallback',
-                'message': 'No scheduled transit trips matched for this corridor, walk limit, and departure window.',
+                'arrive_by': arrive_by,
+                'modes': req_modes,
+                'constraint_relaxed': False,
             }
 
-        key_fns = {
-            'fastest': lambda j: (j['total_minutes'], j['transfers'], j['walk_meters']),
-            'least_walking': lambda j: (j['walk_meters'], j['total_minutes']),
-            'fewest_transfers': lambda j: (j['transfers'], j['total_minutes']),
-            'cheapest': lambda j: (j['total_fare_inr'] if j['total_fare_inr'] is not None else 99999, j['total_minutes']),
-            'earliest_departure': lambda j: (j.get('start_epoch', 0), j['total_minutes'], j['transfers']),
-        }
-        itineraries.sort(key=key_fns.get(sort_by, key_fns['fastest']))
+        # Pass 2: Smart Constraint-Relaxation Fallbacks (explicitly labeled; never silent)
+        def _mark_walk_relaxed(items: List[Dict[str, Any]], note_tpl: str) -> List[Dict[str, Any]]:
+            for j in items:
+                j['exceeds_max_walk'] = True
+                j['relaxed_constraint'] = 'walk_distance'
+                j['walk_note'] = note_tpl.format(wm=j['walk_meters'])
+            return items
+
+        def _mark_xfer_relaxed(items: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+            for j in items:
+                j['exceeds_max_transfers'] = True
+                j['relaxed_constraint'] = 'max_transfers'
+                j['constraint_note'] = f"Requires {j['transfers']} transfers (exceeds your ≤ {max_xfers} transfer setting)."
+                if j['walk_meters'] > walk_limit:
+                    j['exceeds_max_walk'] = True
+                    j['walk_note'] = f"Total walk ({j['walk_meters']} m) exceeds {walk_limit} m limit."
+            return items
+
+        # 2a. Tight road-footpath overshoot on current transfer limit (e.g. OSRM path slightly above Euclidean walk_limit)
+        tight_cap = max(int(walk_limit * 1.25), walk_limit + 250)
+        tight_overshoot = [j for j in overshoot_j if j['walk_meters'] <= tight_cap]
+        if tight_overshoot and want_walk:
+            _mark_walk_relaxed(tight_overshoot, f"Total walk ({{wm}} m) slightly exceeds {walk_limit} m limit along road footpaths.")
+            return {
+                'journeys': tight_overshoot[:6],
+                'departure_time': dep_hhmm,
+                'routing_engine': 'builtin_gtfs_multimodal_fallback',
+                'arrive_by': arrive_by,
+                'modes': req_modes,
+                'constraint_relaxed': True,
+                'failure_code': 'WALK_LIMIT_TOO_RESTRICTIVE',
+                'failure_title': 'Walking limit too restrictive',
+                'relaxation_note': f"No route fits inside {walk_limit} m walk. Showing closest verified paths with minor extra walking.",
+                'suggested_actions': [{'label': f'Allow Walk ≤ {max(2500, walk_limit + 1000)} m', 'max_walk_distance': max(2500, walk_limit + 1000)}],
+            }
+
+        # 2b. Transfer limit too low within user's walking limit (e.g. user picked Direct or <=1 transfer, corridor needs <=2 transfers)
+        xf_o_saved: List[Dict[str, Any]] = []
+        if max_xfers < 2:
+            xf_s, xf_o, _, _ = _query_window(walk_limit, 2, want_bus, want_metro, target_sec, arrive_by)
+            xf_o_saved = xf_o
+            if xf_s:
+                _mark_xfer_relaxed(xf_s)
+                return {
+                    'journeys': xf_s[:6],
+                    'departure_time': dep_hhmm,
+                    'routing_engine': 'builtin_gtfs_multimodal_fallback',
+                    'arrive_by': arrive_by,
+                    'modes': req_modes,
+                    'constraint_relaxed': True,
+                    'failure_code': 'MAX_TRANSFERS_EXCEEDED',
+                    'failure_title': 'Maximum transfer limit exceeded',
+                    'relaxation_note': f"No direct or ≤{max_xfers}-transfer route exists within {walk_limit} m walk. Showing verified ≤2-transfer options.",
+                    'suggested_actions': [{'label': 'Allow ≤ 2 transfers', 'max_transfers': 2}],
+                }
+
+        # 2c. Wider walk radius while preserving current max_transfers (or larger road-path overshoot)
+        relaxed_walk = max(walk_limit + 1000, 2600) if walk_limit < 2600 else walk_limit
+        if overshoot_j and want_walk:
+            _mark_walk_relaxed(overshoot_j, f"Total walk ({{wm}} m) exceeds {walk_limit} m limit — closest stop requires a longer walk.")
+            return {
+                'journeys': overshoot_j[:6],
+                'departure_time': dep_hhmm,
+                'routing_engine': 'builtin_gtfs_multimodal_fallback',
+                'arrive_by': arrive_by,
+                'modes': req_modes,
+                'constraint_relaxed': True,
+                'failure_code': 'WALK_LIMIT_TOO_RESTRICTIVE',
+                'failure_title': 'Walking limit too restrictive',
+                'relaxation_note': f"No route fits inside {walk_limit} m walk. Showing closest verified paths with extra walking.",
+                'suggested_actions': [{'label': f'Allow Walk ≤ {max(2500, walk_limit + 1000)} m', 'max_walk_distance': max(2500, walk_limit + 1000)}],
+            }
+
+        if orig_cnt == 0 or dest_cnt == 0 or relaxed_walk > walk_limit:
+            rel_s, rel_o, _, _ = _query_window(relaxed_walk, max_xfers, want_bus, want_metro, target_sec, arrive_by)
+            cand_rel = rel_s or rel_o
+            if cand_rel:
+                _mark_walk_relaxed(cand_rel, f"Total walk ({{wm}} m) exceeds your {walk_limit} m setting.")
+                return {
+                    'journeys': cand_rel[:6],
+                    'departure_time': dep_hhmm,
+                    'routing_engine': 'builtin_gtfs_multimodal_fallback',
+                    'arrive_by': arrive_by,
+                    'modes': req_modes,
+                    'constraint_relaxed': True,
+                    'failure_code': 'WALK_LIMIT_TOO_RESTRICTIVE',
+                    'failure_title': 'Walking limit too restrictive',
+                    'relaxation_note': f"No boarding/alighting stops connected within {walk_limit} m. Showing closest routes up to {relaxed_walk} m walk.",
+                    'suggested_actions': [{'label': 'Increase walk limit to 2.5 km', 'max_walk_distance': 2500}],
+                }
+
+        # 2d. Both walk and transfer limits needed relaxation (e.g. Direct only + tight 400 m walk)
+        if max_xfers < 2:
+            both_cands = xf_o_saved
+            if not both_cands and relaxed_walk > walk_limit:
+                bs, bo, _, _ = _query_window(relaxed_walk, 2, want_bus, want_metro, target_sec, arrive_by)
+                both_cands = bs or bo
+            if both_cands:
+                _mark_xfer_relaxed(both_cands)
+                return {
+                    'journeys': both_cands[:6],
+                    'departure_time': dep_hhmm,
+                    'routing_engine': 'builtin_gtfs_multimodal_fallback',
+                    'arrive_by': arrive_by,
+                    'modes': req_modes,
+                    'constraint_relaxed': True,
+                    'failure_code': 'MAX_TRANSFERS_EXCEEDED',
+                    'failure_title': 'Transfer and walk limits exceeded',
+                    'relaxation_note': f"No direct or ≤{max_xfers}-transfer route exists inside {walk_limit} m walk. Showing ≤2-transfer options.",
+                    'suggested_actions': [{'label': 'Allow ≤ 2 transfers & 2.5 km walk', 'max_transfers': 2, 'max_walk_distance': max(2500, walk_limit)}],
+                }
+
+        # Pass 3: Structured Honest Failure Diagnostics (do NOT fabricate or silently enable excluded modes)
+        self._raptor.ensure_built()
+        # First check if late-night / early-morning departure time fell outside service window for the selected modes
+        if target_sec >= 22 * 3600 + 1800 or target_sec < 6 * 3600:
+            day_s, _, _, _ = _query_window(walk_limit, max(max_xfers, 2), want_bus, want_metro, 9 * 3600, False)
+            if day_s:
+                return {
+                    'journeys': [],
+                    'departure_time': dep_hhmm,
+                    'routing_engine': 'builtin_gtfs_multimodal_fallback',
+                    'failure_code': 'NO_SCHEDULED_SERVICES',
+                    'failure_title': 'No scheduled services found',
+                    'message': f"No scheduled GTFS departures operate around {dep_hhmm} IST. Daytime transit runs (~06:00–22:30 IST).",
+                    'suggested_actions': [{'label': 'Search 09:00 AM schedule', 'departure_time': '09:00'}],
+                }
+
+        # Check if enabling other transit modes connects (e.g. Metro-only user trying to reach Hinjawadi)
+        if not (want_bus and want_metro and want_walk):
+            alt_s, _, _, _ = _query_window(max(walk_limit, 1500), max(max_xfers, 2), True, True, target_sec, False)
+            if alt_s:
+                mode_lbl = 'Pune Metro only' if (want_metro and not want_bus) else ('PMPML Bus only' if (want_bus and not want_metro) else 'current mode filter')
+                return {
+                    'journeys': [],
+                    'departure_time': dep_hhmm,
+                    'routing_engine': 'builtin_gtfs_multimodal_fallback',
+                    'failure_code': 'NO_CONNECTED_ROUTE_FOR_MODES',
+                    'failure_title': 'No connected transit route available for selected modes',
+                    'message': f"No route connects using {mode_lbl} under current constraints. Combining Bus + Metro + Walking has {len(alt_s)} scheduled option(s).",
+                    'suggested_actions': [{'label': 'Try Bus + Metro + Walk', 'modes': ['BUS', 'METRO', 'WALK'], 'max_transfers': 2, 'max_walk_distance': max(walk_limit, 1500)}],
+                }
+
+        # Nearest stop explanation when stops themselves are too far
+        mode_hint = 'METRO' if (want_metro and not want_bus) else ('BUS' if (want_bus and not want_metro) else None)
+        no_pt = self._raptor.nearest_stop_distance(orig_lat, orig_lon, mode_hint)
+        nd_pt = self._raptor.nearest_stop_distance(dest_lat, dest_lon, mode_hint)
+        if (no_pt and no_pt[2] > walk_limit) or (nd_pt and nd_pt[2] > walk_limit):
+            far_msg = []
+            if no_pt and no_pt[2] > walk_limit:
+                far_msg.append(f"nearest origin stop ({no_pt[1]}) is ~{no_pt[2]} m away")
+            if nd_pt and nd_pt[2] > walk_limit:
+                far_msg.append(f"nearest destination stop ({nd_pt[1]}) is ~{nd_pt[2]} m away")
+            return {
+                'journeys': [],
+                'departure_time': dep_hhmm,
+                'routing_engine': 'builtin_gtfs_multimodal_fallback',
+                'failure_code': 'WALK_LIMIT_TOO_RESTRICTIVE',
+                'failure_title': 'Walking limit too restrictive',
+                'message': f"Walking limit ({walk_limit} m) is too tight: {'; '.join(far_msg)}.",
+                'suggested_actions': [{'label': 'Try Walk ≤ 2.5 km', 'max_walk_distance': 2500}] if walk_limit < 2500 else [],
+            }
+
         return {
-            'journeys': itineraries[:8],
-            'departure_time': f'{dep_sec // 3600:02d}:{(dep_sec % 3600) // 60:02d}',
+            'journeys': [],
+            'departure_time': dep_hhmm,
             'routing_engine': 'builtin_gtfs_multimodal_fallback',
-            'arrive_by': arrive_by,
+            'failure_code': 'NO_CONNECTED_ROUTE',
+            'failure_title': 'No connected transit route available',
+            'message': 'No connected transit trip was found in the GTFS schedule for this origin, destination, and preference window.',
+            'suggested_actions': [],
         }
 
     def _fallback_metro_itineraries(
