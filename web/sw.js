@@ -1,5 +1,5 @@
 /* PuneBus PWA Service Worker — live feeds and /api/ never cached offline; app shell, MapLibre runtime & static data cached cleanly. */
-const C = 'pmpml-v10';
+const C = 'pmpml-v12';
 const SHELL = [
   './',
   'manifest.webmanifest',
@@ -37,7 +37,7 @@ self.addEventListener('fetch', e => {
     }
     return;
   }
-  if (/\/(live|api|rt)\//.test(u.pathname)) return;
+  if (/\/(live|api|rt)\//.test(u.pathname) || u.pathname === '/health' || u.pathname === '/ping') return;
   if (u.searchParams.has('v') || /\/data\//.test(u.pathname)) {
     e.respondWith(caches.match(r, { ignoreSearch: false }).then(hit => hit || fetch(r).then(res => {
       if (res.ok) { const cp = res.clone(); caches.open(C).then(c => c.put(r, cp)); }

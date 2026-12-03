@@ -210,6 +210,8 @@ def test_fastapi_endpoints_places_nearby_fares_and_journey_planner():
 
     assert client.get('/ping').status_code == 200
     assert client.head('/ping').status_code == 200
+    assert client.get('/health').status_code == 200
+    assert client.head('/health').status_code == 200
     assert client.get('/api/health').status_code == 200
     assert client.head('/api/health').status_code == 200
 
@@ -631,3 +633,51 @@ def test_map_config_and_honest_traffic_endpoints():
     if not tf['external_live_provider_configured']:
         assert tf['external_status'] == 'UNAVAILABLE'
         assert client.get('/api/tiles/traffic/12/2888/1825').status_code == 404
+
+
+def test_root_health_endpoint_lightweight_and_side_effect_free(monkeypatch):
+    """Verify GET/HEAD /health stays fast, side-effect free, and safe for repeated monitor polls."""
+    import datetime as dt
+    import logging
+    from fastapi.testclient import TestClient
+    import serve_pune
+
+    app = serve_pune.create_app(offline_mode=True, enable_bg_poll=False)
+    called = {'poll': 0, 'plan': 0, 'geo': 0, 'gemini': 0}
+
+    monkeypatch.setattr(app.state.collector, 'poll_once', lambda *a, **kw: called.__setitem__('poll', called['poll'] + 1))
+    monkeypatch.setattr(app.state.places, 'plan_journey', lambda *a, **kw: called.__setitem__('plan', called['plan'] + 1))
+    monkeypatch.setattr(app.state.places, 'geocode', lambda *a, **kw: called.__setitem__('geo', called['geo'] + 1))
+    monkeypatch.setattr(app.state.ai_assistant.gemini, 'health_summary', lambda *a, **kw: called.__setitem__('gemini', called['gemini'] + 1))
+
+    client = TestClient(app)
+    timestamps = []
+    for _ in range(10):
+        resp = client.get('/health', follow_redirects=False)
+        assert resp.status_code == 200
+        assert resp.headers.get('cache-control') == 'no-store'
+        assert resp.headers.get('X-Content-Type-Options') == 'nosniff'
+        body = resp.json()
+        assert body['application'] == 'PuneBus'
+        assert body['status'] == 'healthy'
+        ts = body['timestamp']
+        parsed = dt.datetime.fromisoformat(ts.replace('Z', '+00:00'))
+        assert parsed.tzinfo is not None
+        timestamps.append(ts)
+
+        head_resp = client.head('/health', follow_redirects=False)
+        assert head_resp.status_code == 200
+        assert head_resp.headers.get('cache-control') == 'no-store'
+
+    assert called == {'poll': 0, 'plan': 0, 'geo': 0, 'gemini': 0}
+
+    # Verify log filter suppresses 200 GET/HEAD /health noise while passing 500 or other routes
+    flt = serve_pune._HealthAccessLogFilter()
+    rec_get_ok = logging.LogRecord('uvicorn.access', logging.INFO, '', 0, '%s - "%s %s HTTP/%s" %d', ('127.0.0.1:1', 'GET', '/health', '1.1', 200), None)
+    rec_head_ok = logging.LogRecord('uvicorn.access', logging.INFO, '', 0, '%s - "%s %s HTTP/%s" %d', ('127.0.0.1:1', 'HEAD', '/health', '1.1', 200), None)
+    rec_err = logging.LogRecord('uvicorn.access', logging.INFO, '', 0, '%s - "%s %s HTTP/%s" %d', ('127.0.0.1:1', 'GET', '/health', '1.1', 503), None)
+    rec_other = logging.LogRecord('uvicorn.access', logging.INFO, '', 0, '%s - "%s %s HTTP/%s" %d', ('127.0.0.1:1', 'GET', '/api/live/status', '1.1', 200), None)
+    assert flt.filter(rec_get_ok) is False
+    assert flt.filter(rec_head_ok) is False
+    assert flt.filter(rec_err) is True
+    assert flt.filter(rec_other) is True

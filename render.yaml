@@ -4,9 +4,9 @@ services:
     runtime: docker
     dockerfilePath: ./Dockerfile
     # Change to 'starter' for platform-guaranteed 24/7 uptime without 15-min idle sleep.
-    # On 'free', external monitors (UptimeRobot / Better Stack) can poll /ping or /api/health.
+    # On 'free', external monitors (UptimeRobot / Better Stack) can poll GET /health.
     plan: free
-    healthCheckPath: /api/health
+    healthCheckPath: /health
     envVars:
       - key: PYTHONUNBUFFERED
         value: "1"

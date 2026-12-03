@@ -39,7 +39,9 @@
   const REPORTS = true;           // rider reports: the reports container behind /mapsv2/api
   const MOBILE = matchMedia('(pointer: coarse)').matches || (navigator.hardwareConcurrency || 8) <= 4;
   const SAVE = !!(navigator.connection && navigator.connection.saveData);
-  const CALM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const REDUCED_MQ = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  let CALM = REDUCED_MQ ? REDUCED_MQ.matches : false;
+  const isCalm = () => CALM || Boolean(REDUCED_MQ && REDUCED_MQ.matches);
   const POLL_MS = SAVE ? 40000 : 15000;   // deltas are a few hundred bytes: phones too
   /* MTC's own service types, as its tracking names them on each bus (servicetype): Ordinary,
      LF Bus (D), Deluxe, Express, Small Bus, Ladies Only, Deluxe (EV), AC (EV), and Premium. Every
@@ -62,12 +64,17 @@
   let selReg = null, cardStop = null, cardBus = null, cardIds = null;
   let follow = false;                     // the map keeps the open bus in the middle (Follow this bus)
   let focusSn = null;                      // a route picked from search or the map: its buses stay in colour
-  const GEO = new Map(), TRACK = new Map();
+  const LINE_GEO = new Map(), GEO = new Map(), TRACK = new Map();
   // every working's road has arrived (app.js routesFull): buses that ran on stop-to-stop lines take the road
   document.addEventListener('routes-full', () => {
-    CODE_FEAT = null; GEO.clear();
-    for (const tr of TRACK.values()) tr.ready = false;
+    CODE_FEAT = null; LINE_GEO.clear(); GEO.clear();
+    for (const tr of TRACK.values()) { tr.ready = false; tr.introReady = false; }
     if (cardBus && TRACK.has(cardBus)) showBusRoute(TRACK.get(cardBus).v[1]);
+  });
+  document.addEventListener('routes-ready', () => {
+    CODE_FEAT = null; LINE_GEO.clear(); GEO.clear();
+    for (const tr of TRACK.values()) { tr.ready = false; tr.introReady = false; }
+    startIntroIfReady();
   });
   const now = () => Date.now() / 1000;
 
@@ -119,14 +126,28 @@
     out[0] = _a[0] / g.cx; out[1] = _a[1] / K;
     out[2] = (Math.atan2(_c[0] - _b[0], _c[1] - _b[1]) * 180 / Math.PI + 360) % 360;
   }
+  // Lightweight road polyline directly from loaded routes (before route_stops.json completes)
+  function routeLine(code) {
+    if (!code) return null;
+    if (LINE_GEO.has(code)) return LINE_GEO.get(code);
+    const f = codeFeat(code);
+    if (!f || !CODE_FEAT) return null;
+    let coords = f.geometry && (f.geometry.type === 'MultiLineString' ? f.geometry.coordinates.flat() : f.geometry.coordinates);
+    if (!coords || coords.length < 2) {
+      const st = stopsOf(code);
+      if (st && st.length >= 2) coords = st.map(s => [s[3], s[2]]);
+    }
+    if (!coords || coords.length < 2) return null;
+    const g = prep(coords);
+    LINE_GEO.set(code, g);
+    return g;
+  }
   // route line + where along it each stop sits; only built for buses in view
   function geo(code) {
     if (GEO.has(code)) return GEO.get(code);
-    const f = codeFeat(code), st = stopsOf(code);
+    const st = stopsOf(code);
     if (!st || st.length < 2 || !CODE_FEAT) return null;
-    let coords = f && f.geometry && (f.geometry.type === 'MultiLineString' ? f.geometry.coordinates.flat() : f.geometry.coordinates);
-    if (!coords || coords.length < 2) coords = st.map(s => [s[3], s[2]]);
-    const g = prep(coords);
+    const g = routeLine(code) || prep(st.map(s => [s[3], s[2]]));
     let seg = 0, prev = 0;
     g.stopD = st.map(s => {
       // search a window ahead of the previous stop first; the whole line only if that misses
@@ -533,6 +554,133 @@
   // drawn just under the buses from this layer's own texture
   const FX = typeof SELFX !== 'undefined' ? SELFX.create(map, { id: 'live-gl-fx', tex: () => glLayer.tex }) : null;
 
+  /* ── Smooth reload / navigation-back entrance animation (reuses live-gl sprites + real GTFS routes) ── */
+  const INTRO_MS = 2700;
+  let introActive = false, introPending = true, introStartPerf = 0, introZoomSnap = 10.8;
+  let introRouteCount = 0, lastIntroReplayAt = 0, rafId = 0;
+  const _tan = [0, 0, 0], _tp = [0, 0, 0];
+  const angDiffDeg = (a, b) => Math.abs(((a - b + 540) % 360) - 180);
+
+  function prepIntro(tr, z, tNow) {
+    tr.introReady = true;
+    tr.introMode = 'static';
+    tr.introG = null;
+    tr.introDStart = 0;
+    tr.introDTarget = 0;
+    tr.introDx = 0;
+    tr.introDy = 0;
+    const [, code, lat, lon, brg, , fl] = tr.v;
+    if (!code || !fl || fl.includes('s') || fl.includes('u') || fl.includes('p') || fl.includes('n')) return;
+    if (!Object.keys(ROUTE_IDX).length) { tr.introReady = false; return; }
+
+    let g = routeLine(code), bestP = g ? project(g, lon, lat) : null;
+    const hasBrg = brg != null && isFinite(brg);
+    let tanOk = false;
+    if (g && bestP && bestP.off <= 200) {
+      at(g, bestP.d, _tan);
+      tanOk = !hasBrg || angDiffDeg(brg, _tan[2]) <= 105;
+    }
+
+    // If working geometry ran opposite or slightly shifted, pick matching direction working on the same service
+    if (!tanOk) {
+      const sn = snOf(code), entry = ROUTE_IDX[sn];
+      if (entry && entry.works) {
+        let pickG = null, pickP = null, bestScore = Infinity;
+        for (const w of entry.works) {
+          const wc = w.properties && String(w.properties.code);
+          const wg = routeLine(wc);
+          if (!wg) continue;
+          const wp = project(wg, lon, lat);
+          if (wp.off > 200) continue;
+          at(wg, wp.d, _tan);
+          const diff = hasBrg ? angDiffDeg(brg, _tan[2]) : 0;
+          if (diff <= 95 && wp.off + diff * 1.5 < bestScore) {
+            bestScore = wp.off + diff * 1.5;
+            pickG = wg; pickP = wp;
+          }
+        }
+        if (pickG) { g = pickG; bestP = pickP; tanOk = true; }
+      }
+    }
+
+    if (!g || !bestP || bestP.off > 200 || !tanOk) return;
+    if (!tr.ready) makeTrack(tr);
+    const hasKnots = Boolean(tr.knots && tr.g === g);
+    const dTarget = hasKnots ? dOf(tr, tNow) : bestP.d;
+    if (dTarget < 60) return;
+
+    const desiredM = Math.max(120, Math.min(1800, 1650 * Math.pow(2, 10.8 - Math.min(Math.max(z, 9), 16))));
+    const backM = Math.min(Math.max(40, dTarget - 5), desiredM);
+    at(g, dTarget, _tp);
+    tr.introMode = 'route';
+    tr.introG = g;
+    tr.introDTarget = dTarget;
+    tr.introDStart = Math.max(0, dTarget - backM);
+    tr.introDx = hasKnots ? 0 : (lon - _tp[0]);
+    tr.introDy = hasKnots ? 0 : (lat - _tp[1]);
+  }
+
+  function finishIntro(tNow) {
+    introActive = false;
+    introPending = false;
+    for (const tr of TRACK.values()) {
+      if (tr.introMode === 'route' && tr.knots) {
+        tr.disp = tr.introDTarget;
+        tr.dispT = tNow;
+      }
+    }
+  }
+
+  function startIntroNow(reason) {
+    if (!on || !FEED || feedDown()) return false;
+    if (isCalm()) {
+      introActive = false;
+      introPending = false;
+      update();
+      return false;
+    }
+    if (!Object.keys(ROUTE_IDX).length) return false;
+    const nowPerf = performance.now();
+    introPending = false;
+    introActive = true;
+    introStartPerf = nowPerf;
+    introZoomSnap = map.getZoom();
+    introRouteCount = 0;
+    lastU = 0;
+    for (const tr of TRACK.values()) {
+      tr.introReady = false;
+      tr.disp = null;
+      tr.from = null;
+    }
+    if (!running) {
+      running = true;
+      rafId = requestAnimationFrame(loop);
+    }
+    update();
+    return true;
+  }
+
+  function startIntroIfReady() {
+    if (!introPending || introActive || !on || !FEED || feedDown()) return;
+    startIntroNow('boot');
+  }
+
+  function replayEntrance(force = false) {
+    const nowMs = Date.now();
+    if (!force && nowMs - lastIntroReplayAt < 500) return false;
+    lastIntroReplayAt = nowMs;
+    if (window.__PUNE_APP__ && window.__PUNE_APP__.replayRouteReveal) {
+      window.__PUNE_APP__.replayRouteReveal();
+    }
+    if (isCalm() || !on) return false;
+    if (!FEED || feedDown()) {
+      introActive = false;
+      return false;
+    }
+    introPending = true;
+    return startIntroNow('replay');
+  }
+
   /* ── per-update: positions of buses in view -> vertex buffer ── */
   const lerp = (z, pts) => { if (z <= pts[0][0]) return pts[0][1]; for (let i = 1; i < pts.length; i++) if (z <= pts[i][0]) { const [z0, a] = pts[i - 1], [z1, b] = pts[i]; return a + (b - a) * (z - z0) / (z1 - z0); } return pts[pts.length - 1][1]; };
   const fl0 = v => v[6] || '';
@@ -540,8 +688,16 @@
   const P3 = [0, 0, 0];
   function update() {
     if (!on || !FEED || !UV) return;
-    if (feedDown()) { nverts = 0; VIS = []; if (FX) FX.set(null); map.triggerRepaint(); labels(); return; }
+    if (feedDown()) { introActive = false; nverts = 0; VIS = []; if (FX) FX.set(null); map.triggerRepaint(); labels(); return; }
     const t = now(), z = map.getZoom(), b = map.getBounds();
+    const calmNow = isCalm();
+    if (introActive && calmNow) finishIntro(t);
+    const introElapsed = introActive ? Math.max(0, performance.now() - introStartPerf) : 0;
+    const introRawU = introActive ? Math.min(1, introElapsed / INTRO_MS) : 1;
+    const introEasedU = 1 - Math.pow(1 - introRawU, 3);
+    const introAlpha = introActive ? Math.min(1, Math.max(0.15, introElapsed / 260)) : 1;
+    if (introActive) introRouteCount = 0;
+
     const padX = (b.getEast() - b.getWest()) * 0.2 + 0.01, padY = (b.getNorth() - b.getSouth()) * 0.2 + 0.01;
     const W = b.getWest() - padX, E = b.getEast() + padX, S_ = b.getSouth() - padY, N = b.getNorth() + padY;
     const city = z < 11.5, bearing = map.getBearing();
@@ -552,7 +708,7 @@
     const glowR = 12 * 9 * s * 1.35;
     const snowZ = z >= 12.5, snowPx = lerp(z, [[12.5, 10], [15, 14], [18, 18]]);
     const hourNow = new Date(Date.now() + 19800000).getUTCHours();
-    const pulseT = CALM ? 0 : t * 2.4;
+    const pulseT = calmNow ? 0 : t * 2.4;
     // a bus is picked: the buses on its route stay in colour (a rider wants to see where the others are)
     const selTr = selReg && TRACK.get(selReg), selSn = selTr ? snOf(selTr.v[1]) : null;
     // zoomed out a 3D bus is a speck that is hard to find: buses are discs in their service colour with a
@@ -569,12 +725,37 @@
       const cx0 = tr.home ? tr.home[0] : v[3], cy0 = tr.home ? tr.home[1] : v[2];
       if (reg !== selReg && (cx0 < W - 0.05 || cx0 > E + 0.05 || cy0 < S_ - 0.05 || cy0 > N + 0.05)) continue;
       if (reg !== selReg && !passes(v[6])) continue;
+      const fl = v[6] || '';
+      const waiting = fl.includes('u');      // waiting for next trip
+      const ghost = fl.includes('n');        // no trip / unmatched route
+      const frozen = fl.includes('s');       // stale or delayed fix: strictly frozen
+      const depot = fl.includes('p');
       const prevD = tr.lastD;
-      if (city && !tr.ready) {
-        // city view: the GPS fix as-is — no route geometry built, nothing to animate
-        glide(tr, t, P3); tr.shown = [P3[0], P3[1]];
-        if (!fl0(v).includes('u')) tr.moving = t;
-      } else posOf(tr, t, P3);
+
+      let animatedRoute = false;
+      if (introActive && !calmNow) {
+        if (!tr.introReady) prepIntro(tr, introZoomSnap, t);
+        if (tr.introMode === 'route' && !frozen && !waiting && !ghost && !depot && tr.introG) {
+          const dCur = tr.introDStart + (tr.introDTarget - tr.introDStart) * introEasedU;
+          at(tr.introG, dCur, P3);
+          P3[0] += (tr.introDx || 0) * introEasedU;
+          P3[1] += (tr.introDy || 0) * introEasedU;
+          tr.shown = [P3[0], P3[1]];
+          tr.moving = t;
+          tr.posType = 'GPS POSITION';
+          animatedRoute = true;
+          introRouteCount++;
+        }
+      }
+
+      if (!animatedRoute) {
+        if (city && !tr.ready) {
+          // city view: the GPS fix as-is — no route geometry built, nothing to animate
+          glide(tr, t, P3); tr.shown = [P3[0], P3[1]];
+          if (!frozen && !waiting) tr.moving = t;
+        } else posOf(tr, t, P3);
+      }
+
       const lng0 = P3[0], lat0 = P3[1], h = P3[2];
       if (reg !== selReg && (lng0 < W || lng0 > E || lat0 < S_ || lat0 > N)) continue;
       if (tr.lastD != null && prevD != null && tr.lastD - prevD > 0.05) tr.moving = t; // moved since last update
@@ -583,16 +764,13 @@
       // drawn where it is, nudged aside if it would sit on top of another bus (separate())
       const mx = rx + (tr.ox || 0), my = ry + (tr.oy || 0);
       const lng = lng0 + (tr.ox || 0) * 360, lat = lat0 - (tr.oy || 0) * 360 * Math.cos(lat0 * Math.PI / 180);
-      const fl = v[6], st = stOf(fl), lv = ST[st].lv, col = COLS[st] || (COLS[st] = hex(ST[st].col));
-      const waiting = fl.includes('u');      // waiting for next trip
-      const ghost = fl.includes('n');        // no trip / unmatched route
-      const frozen = fl.includes('s');       // stale or delayed fix: strictly frozen
+      const st = stOf(fl), lv = ST[st].lv, col = COLS[st] || (COLS[st] = hex(ST[st].col));
       const isMoving = !frozen && !waiting && !ghost && t - (tr.moving || 0) < 3, sel = reg === selReg;
       // a bus or a route is picked: other routes go black and white (a picked bus's own route stays in colour)
       const gray = selReg ? (sel || snOf(v[1]) === selSn ? 0 : 1) : focusSn ? (snOf(v[1]) === focusSn ? 0 : 1) : 0;
       if (isMoving && !sel && !gray) {     // the picked bus has its own light (selfx.js)
         const ph = (reg.charCodeAt(1) * 7 + reg.charCodeAt(reg.length - 1) * 13) % 628 / 100;
-        glows.push([mx, my, glowR, col, (0.30 + 0.14 * Math.sin(pulseT + ph)) * (z < 12 ? 0.6 : 1)]);
+        glows.push([mx, my, glowR, col, (0.30 + 0.14 * Math.sin(pulseT + ph)) * (z < 12 ? 0.6 : 1) * introAlpha]);
       }
       const dir = Math.round((((h - bearing) % 360 + 360) % 360) / 22.5) % 16;
       const cr = crowdOf(v[1], hourNow), lvl = cr ? cr.level : 1;
@@ -603,20 +781,20 @@
       const still = t - (tr.moving || 0) > 90;
       let sleep = waiting && still;
       if (!sleep && still) {
-        const st = stopsOf(v[1]);
-        if (st && st.length > 1) {
+        const stList = stopsOf(v[1]);
+        if (stList && stList.length > 1) {
           const cx = K * Math.cos(lat * Math.PI / 180), far = s_ => Math.hypot((s_[3] - lng) * cx, (s_[2] - lat) * K);
-          sleep = Math.min(far(st[0]), far(st[st.length - 1])) < 400;
+          sleep = Math.min(far(stList[0]), far(stList[stList.length - 1])) < 400;
         }
       }
       // flag p: the collector found it standing in a depot (or at a terminus away from its next stop) for 5 min:
       // not in service, whatever MTC's trip data says (J1383 / J1041 on A51 in Chrompet depot, 16 Nov)
-      tr.depot = fl.includes('p');
+      tr.depot = depot;
       tr.parked = (sleep || tr.depot) && !ghost;
       // the archive's 3D models once their atlas has loaded (UV3D), the drawn ones until then
       const key = UV3D ? `${ST[st].m}:${dir}` : `${lv}:${dir}:${lvl}`;
       // a ghost keeps its livery, see-through, unless something else is picked
-      const ba = sel ? 1 : ghost ? (gray ? 0.6 : 0.42) : sleep ? 0.5 : 1;
+      const ba = (sel ? 1 : ghost ? (gray ? 0.6 : 0.42) : sleep ? 0.5 : 1) * introAlpha;
       if (mk > 0) marks.push([mx, my, col, gray, ba * mk, h, sel ? 1 : 0, (frozen || sleep || tr.depot || ghost || waiting) ? 0 : 1]);
       if (mk < 1) buses.push([mx, my, key, gray, ba * (1 - mk), dir * 22.5 + bearing, sel ? 1 : 0]);   // the heading the sprite shows
       if (z >= 13 && mk < 0.5 && sleep && !ghost && !gray) zzs.push([mx, my, (reg.charCodeAt(reg.length - 1) % 10) / 10]);
@@ -627,6 +805,9 @@
       }
       VIS.push([reg, lng, lat, Math.max(14, 12 * 9 * s * 0.45), gray]);
       if (sel) pick = { id: reg, lng, lat, col, rect: UV[key] || [0, 0, 0, 0], bw, bh, lift, mk, discR: mR * 1.35 + 1.75, z };
+    }
+    if (introActive && introRawU >= 1) {
+      finishIntro(t);
     }
     separate(RAW, z, bw);
     if (FX) FX.set(pick);
@@ -773,7 +954,9 @@
      every pan or zoom regardless; this is only the animation clock. */
   function interval() {
     const z = map.getZoom();
-    if (CALM || SAVE) return 3000;
+    if (isCalm()) return 3000;
+    if (introActive) return MOBILE ? 20 : 16;
+    if (SAVE) return 3000;
     if (z < 11) return 2000;
     if (z < 13) return MOBILE ? 500 : 250;
     return MOBILE ? 50 : 33;
@@ -781,7 +964,7 @@
   let lastU = 0;
   function loop(ts) {
     if (!running) return;
-    requestAnimationFrame(loop);
+    rafId = requestAnimationFrame(loop);
     if (document.hidden || !FEED) return;
     if (ts - lastU < interval()) return;
     lastU = ts;
@@ -848,7 +1031,7 @@
     watchedSn = sn; watchedAt = Date.now();
     fetch('api/watch', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ sn }) }).catch(() => {});
   }
-  setInterval(watchPing, 15000);
+  const watchT = setInterval(watchPing, 15000);
 
   /* ── polling ── */
   let inspectStale = false;
@@ -862,7 +1045,9 @@
         const h = j.health || {};
         if (inspectStale && (j.status === 'online' || (h.fresh_vehicles || 0) > 0)) inspectStale = false;
         FEED = parse(j); feedErr = false;
-        ingest(FEED); update(); pill(false);
+        ingest(FEED);
+        startIntroIfReady();
+        update(); pill(false);
         if (cardStop) paintStopArrivals();
         if (cardBus) paintBus(cardBus, false);
         else if (focusSn) liveOnRoute();
@@ -885,11 +1070,12 @@
     pollT = setInterval(() => {
       if (watchSn() || Date.now() - lastPoll >= POLL_MS - 500) { lastPoll = Date.now(); poll(); }
     }, 10000);
-    if (!running) { running = true; requestAnimationFrame(loop); }
+    if (!running) { running = true; rafId = requestAnimationFrame(loop); }
     pill();
   }
   function stop() {
-    clearInterval(pollT); pollT = null; running = false;
+    clearInterval(pollT); pollT = null; running = false; introActive = false;
+    if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
     nverts = 0; VIS = []; if (FX) FX.set(null); map.triggerRepaint(); labels();
     pill();
     if (cardStop) paintStopArrivals();
@@ -1685,7 +1871,35 @@
     codeFeat,
     stopsOf,
     ago,
+    replayEntrance,
+    getAnimationState: () => ({
+      introActive,
+      introPending,
+      introMs: INTRO_MS,
+      calm: isCalm(),
+      routeAnimatedCount: introRouteCount,
+      status: feedStatus(),
+      progress: introActive ? Math.min(1, Math.max(0, (performance.now() - introStartPerf) / INTRO_MS)) : (introPending ? 0 : 1),
+    }),
   };
+
+  if (REDUCED_MQ && REDUCED_MQ.addEventListener) {
+    REDUCED_MQ.addEventListener('change', e => {
+      CALM = e.matches;
+      if (CALM && introActive) finishIntro(now());
+      update();
+    });
+  }
+  window.addEventListener('pageshow', ev => { if (ev.persisted) replayEntrance(true); });
+  window.addEventListener('pune-map-navigate', () => replayEntrance());
+  window.addEventListener('pagehide', () => {
+    clearInterval(pollT); pollT = null;
+    clearInterval(watchT);
+    clearInterval(miniT);
+    if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+    running = false;
+    introActive = false;
+  }, { once: true });
 
   window.addEventListener('pune-map-style-ready', () => {
     if (!on) return;

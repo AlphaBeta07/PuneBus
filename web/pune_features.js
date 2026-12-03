@@ -625,6 +625,7 @@
   }
 
   function openPanel(open) {
+    const wasOpen = document.body.classList.contains('search-open');
     if (open && window.innerWidth < 1160 && document.body.classList.contains('card-open') && $('card-close')) {
       $('card-close').click();
     }
@@ -637,6 +638,9 @@
       }
       document.body.classList.remove('pb-sheet-peek');
       document.body.classList.remove('pb-sheet-full');
+      if (wasOpen) {
+        window.dispatchEvent(new CustomEvent('pune-map-navigate', { detail: { reason: 'panel-close' } }));
+      }
     }
     scheduleLayoutSync();
     setTimeout(() => {
@@ -804,6 +808,9 @@
       const isPeek = document.body.classList.toggle('pb-sheet-peek');
       document.body.classList.remove('pb-sheet-full');
       $('pb-sheet-size-btn').textContent = isPeek ? 'Expand' : 'Map';
+      if (isPeek) {
+        window.dispatchEvent(new CustomEvent('pune-map-navigate', { detail: { reason: 'sheet-map' } }));
+      }
       scheduleLayoutSync();
       setTimeout(() => {
         scheduleLayoutSync();
@@ -856,8 +863,13 @@
     });
   }
 
+  let tabBootstrapped = false;
+
   function setTab(tabName, opts = {}) {
     if (!SECTIONS.some(s => s.id === tabName)) tabName = 'plan';
+    const prevTab = currentTab;
+    const isNavReturn = tabBootstrapped && tabName === 'plan' && prevTab !== 'plan';
+    tabBootstrapped = true;
     currentTab = tabName;
     if (tabName !== 'plan') hideAllAutocompletes();
     if (tabName === 'saved' && opts.subtab) savedSubTab = opts.subtab;
@@ -889,6 +901,9 @@
     else if (tabName === 'saved') renderSavedPane();
 
     window.dispatchEvent(new CustomEvent('pune-tab', { detail: { tab: tabName } }));
+    if (isNavReturn) {
+      window.dispatchEvent(new CustomEvent('pune-map-navigate', { detail: { reason: 'tab-plan', from: prevTab } }));
+    }
   }
 
   /* ── Explore Empty Landing + Place Search Integration ── */

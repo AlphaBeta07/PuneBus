@@ -4,6 +4,7 @@
 Mounts:
 - `/` and `/web/` -> `pune-adaptation/web/` (including `data/`, `live/`, `pwa/`)
 - `/assets/` -> `pune-adaptation/assets/`
+- `/health`, `/ping`, `/api/health`
 - `/api/watch`, `/api/report`, `/api/recent` (matching mtc-bus-map/server/report_api.py)
 - `/api/live/status`, `/api/live/refresh`
 - `/api/fares`, `/api/fares/stages`, `/api/fares/route/{route_id}`, `/api/fares/calculate`
@@ -18,6 +19,7 @@ import contextlib
 import datetime as dt
 import hashlib
 import json
+import logging
 import os
 import secrets
 import sqlite3
@@ -98,6 +100,29 @@ class AiChatReq(BaseModel):
     user_location: Optional[CoordPt] = None
 
 
+class _HealthAccessLogFilter(logging.Filter):
+    """Suppress repetitive 2xx/3xx access log noise for lightweight /health probes."""
+
+    def filter(self, record: logging.LogRecord) -> bool:
+        args = getattr(record, 'args', None)
+        if isinstance(args, tuple) and len(args) >= 5:
+            method = str(args[1]).upper()
+            raw_path = str(args[2]).split('?', 1)[0]
+            try:
+                status_code = int(args[4])
+            except (TypeError, ValueError):
+                status_code = 200
+            if method in ('GET', 'HEAD') and raw_path == '/health' and status_code < 400:
+                return False
+        return True
+
+
+def _install_health_log_filter() -> None:
+    access_logger = logging.getLogger('uvicorn.access')
+    if not any(isinstance(flt, _HealthAccessLogFilter) for flt in access_logger.filters):
+        access_logger.addFilter(_HealthAccessLogFilter())
+
+
 def create_app(offline_mode: Optional[bool] = None, enable_bg_poll: bool = True) -> FastAPI:
     collector = pune_live_collector.PuneLiveCollector(
         data_dir=DATA_DIR,
@@ -171,6 +196,22 @@ def create_app(offline_mode: Optional[bool] = None, enable_bg_poll: bool = True)
         resp.headers.setdefault('Referrer-Policy', 'strict-origin-when-cross-origin')
         resp.headers.setdefault('X-Frame-Options', 'SAMEORIGIN')
         return resp
+
+    @app.api_route('/health', methods=['GET', 'HEAD'])
+    def health_root(request: Request):
+        """Lightweight operational health check for Render & external uptime monitors."""
+        headers = {'cache-control': 'no-store'}
+        if request.method == 'HEAD':
+            return Response(status_code=200, headers=headers)
+        return JSONResponse(
+            {
+                'application': 'PuneBus',
+                'status': 'healthy',
+                'timestamp': dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds').replace('+00:00', 'Z'),
+            },
+            status_code=200,
+            headers=headers,
+        )
 
     @app.api_route('/ping', methods=['GET', 'HEAD'])
     def ping(request: Request):
@@ -583,6 +624,7 @@ def main() -> int:
     ap.add_argument('--port', type=int, default=8010)
     ap.add_argument('--offline', action='store_true')
     args = ap.parse_args()
+    _install_health_log_filter()
     application = app if bool(args.offline) == bool(app.state.collector.offline_mode) else create_app(offline_mode=args.offline)
     uvicorn.run(application, host=args.host, port=args.port, log_level='warning')
     return 0

@@ -107,6 +107,45 @@ function getPositronStyle() {
   });
 }
 
+let routeRevealRaf = 0;
+function scaledRoutesOpacity(factor) {
+  const base = defaultRoutesOpacity();
+  if (typeof base === 'number') return +(base * factor).toFixed(3);
+  if (Array.isArray(base) && base[0] === 'interpolate') {
+    const out = base.slice();
+    for (let i = 4; i < out.length; i += 2) {
+      out[i] = +(Number(out[i]) * factor).toFixed(3);
+    }
+    return out;
+  }
+  return base;
+}
+
+function animateRouteReveal(durationMs = 520) {
+  if (routeRevealRaf) { cancelAnimationFrame(routeRevealRaf); routeRevealRaf = 0; }
+  if (!map || !map.getLayer('routes') || selectedRoute || (activeSel && activeSel.kind)) return;
+  const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (calm || !enabled.routes) {
+    try { map.setPaintProperty('routes', 'line-opacity', defaultRoutesOpacity()); } catch (e) {}
+    return;
+  }
+  const t0 = performance.now();
+  const step = ts => {
+    routeRevealRaf = 0;
+    if (!map.getLayer('routes') || selectedRoute || (activeSel && activeSel.kind)) return;
+    const u = Math.min(1, Math.max(0, (ts - t0) / durationMs));
+    const eased = 1 - Math.pow(1 - u, 3);
+    try {
+      map.setPaintProperty('routes', 'line-opacity', u < 1 ? scaledRoutesOpacity(0.12 + 0.88 * eased) : defaultRoutesOpacity());
+    } catch (e) {}
+    if (u < 1) routeRevealRaf = requestAnimationFrame(step);
+  };
+  routeRevealRaf = requestAnimationFrame(step);
+}
+window.addEventListener('pagehide', () => {
+  if (routeRevealRaf) { cancelAnimationFrame(routeRevealRaf); routeRevealRaf = 0; }
+}, { once: true });
+
 function defaultRoutesOpacity() {
   if (currentMapStyle === 'traffic' || (window.__PUNE_TRAFFIC__ && window.__PUNE_TRAFFIC__.isOn && window.__PUNE_TRAFFIC__.isOn())) return 0.20;
   if (currentMapStyle === 'transit') return ['interpolate', ['linear'], ['zoom'], 10, 0.56, 13, 0.78, 16, 0.90];
@@ -483,6 +522,8 @@ function loadData() {
       e.works[0].properties.main = 1;
     });
     map.getSource('routes').setData(fc);
+    animateRouteReveal();
+    document.dispatchEvent(new Event('routes-ready'));
   });
   fetch(`${DATA}/metro_lines.geojson?v=${DATA_V}`).then(r => r.json()).then(fc => { METRO_FC = fc; if (map.getSource('metro')) map.getSource('metro').setData(fc); });
   fetch(`${DATA}/metro_stations.geojson?v=${DATA_V}`).then(r => r.json()).then(fc => { METRO_STATIONS_FC = fc; if (map.getSource('metro-stations')) map.getSource('metro-stations').setData(fc); }).catch(() => {});
@@ -897,6 +938,7 @@ window.__PUNE_APP__ = {
   getMapStyle: () => currentMapStyle,
   setMapStyle,
   defaultRoutesOpacity,
+  replayRouteReveal: animateRouteReveal,
   selectRoute: (...a) => selectRoute(...a),
   openStop: (...a) => openStop(...a),
   showCard,
