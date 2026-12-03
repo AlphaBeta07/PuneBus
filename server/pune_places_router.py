@@ -24,6 +24,7 @@ import os
 import re
 import sqlite3
 import sys
+import threading
 import time
 import zipfile
 from typing import Any, Dict, List, Optional, Sequence, Tuple
@@ -112,6 +113,102 @@ class PunePlacesRouter:
         self._walk_cache: Dict[str, Tuple[float, Dict[str, Any]]] = {}
         self._last_nominatim = 0.0
         self._metro_stations = self._load_metro_stations()
+        self._bus_route_geoms: Optional[Dict[str, List[List[float]]]] = None
+        self._metro_line_geoms: Optional[Dict[str, List[List[float]]]] = None
+        self._geom_lock = threading.Lock()
+
+    def _get_bus_route_geoms(self) -> Dict[str, List[List[float]]]:
+        if self._bus_route_geoms is not None:
+            return self._bus_route_geoms
+        with self._geom_lock:
+            if self._bus_route_geoms is not None:
+                return self._bus_route_geoms
+            out: Dict[str, List[List[float]]] = {}
+            for fname in ('pmpml_routes.geojson', 'routes_lite.geojson'):
+                path = os.path.join(ROOT, 'web', 'data', fname)
+                if not os.path.exists(path):
+                    continue
+                try:
+                    gj = json.load(open(path, encoding='utf-8'))
+                    for feat in gj.get('features') or []:
+                        props = feat.get('properties') or {}
+                        geom = feat.get('geometry') or {}
+                        code = str(props.get('code') or '').strip()
+                        if not code or code in out:
+                            continue
+                        gtype = geom.get('type')
+                        raw = geom.get('coordinates') or []
+                        coords = raw if gtype == 'LineString' else ([pt for seg in raw for pt in seg] if gtype == 'MultiLineString' else [])
+                        if len(coords) >= 2:
+                            out[code] = [[round(float(c[0]), 6), round(float(c[1]), 6)] for c in coords]
+                except Exception:
+                    pass
+                if out:
+                    break
+            self._bus_route_geoms = out
+            return self._bus_route_geoms
+
+    def _get_metro_line_geoms(self) -> Dict[str, List[List[float]]]:
+        if self._metro_line_geoms is not None:
+            return self._metro_line_geoms
+        with self._geom_lock:
+            if self._metro_line_geoms is not None:
+                return self._metro_line_geoms
+            out: Dict[str, List[List[float]]] = {}
+            path = os.path.join(ROOT, 'web', 'data', 'metro_lines.geojson')
+            if os.path.exists(path):
+                try:
+                    gj = json.load(open(path, encoding='utf-8'))
+                    for feat in gj.get('features') or []:
+                        props = feat.get('properties') or {}
+                        geom = feat.get('geometry') or {}
+                        rid = str(props.get('route_id') or '').strip()
+                        if not rid:
+                            continue
+                        gtype = geom.get('type')
+                        raw = geom.get('coordinates') or []
+                        coords = raw if gtype == 'LineString' else ([pt for seg in raw for pt in seg] if gtype == 'MultiLineString' else [])
+                        if len(coords) >= 2:
+                            out[rid] = [[round(float(c[0]), 6), round(float(c[1]), 6)] for c in coords]
+                except Exception:
+                    pass
+            self._metro_line_geoms = out
+            return self._metro_line_geoms
+
+    @staticmethod
+    def _slice_track_coords(
+        track: Optional[List[List[float]]],
+        lat1: float,
+        lon1: float,
+        lat2: float,
+        lon2: float,
+    ) -> List[List[float]]:
+        if not track or len(track) < 2:
+            return []
+        i0 = min(range(len(track)), key=lambda i: hav(lat1, lon1, track[i][1], track[i][0]))
+        # Prefer downstream segment vertex matching working direction, falling back to full track if reversed
+        if i0 + 1 < len(track):
+            i1_fwd = min(range(i0, len(track)), key=lambda i: hav(lat2, lon2, track[i][1], track[i][0]))
+            fwd_dist = hav(lat2, lon2, track[i1_fwd][1], track[i1_fwd][0])
+        else:
+            i1_fwd, fwd_dist = i0, float('inf')
+        i1_all = min(range(len(track)), key=lambda i: hav(lat2, lon2, track[i][1], track[i][0]))
+        all_dist = hav(lat2, lon2, track[i1_all][1], track[i1_all][0])
+        i1 = i1_fwd if (fwd_dist <= 300.0 or fwd_dist <= all_dist * 1.15) else i1_all
+
+        seg = track[i0:i1 + 1] if i0 <= i1 else list(reversed(track[i1:i0 + 1]))
+        out = [list(pt) for pt in seg]
+        start_pt = [round(lon1, 6), round(lat1, 6)]
+        end_pt = [round(lon2, 6), round(lat2, 6)]
+        if not out:
+            return [start_pt, end_pt]
+        if hav(lat1, lon1, out[0][1], out[0][0]) > 15.0:
+            out.insert(0, start_pt)
+        if hav(lat2, lon2, out[-1][1], out[-1][0]) > 15.0:
+            out.append(end_pt)
+        if len(out) < 2:
+            return [start_pt, end_pt]
+        return out
 
     def _load_metro_stations(self) -> List[Dict[str, Any]]:
         path = os.path.join(ROOT, 'web', 'data', 'metro_stations.geojson')
@@ -730,8 +827,10 @@ class PunePlacesRouter:
             for r in csv.DictReader(io.StringIO(z.read('stop_times.txt').decode('utf-8'))):
                 by_trip[r['trip_id']][r['stop_id']] = (int(r['stop_sequence']), parse_hhmmss(r['arrival_time']), parse_hhmmss(r['departure_time']))
 
-        w1 = self.walk_info(orig_lat, orig_lon, o_st['lat'], o_st['lon'], allow_osrm=False)
-        w2 = self.walk_info(d_st['lat'], d_st['lon'], dest_lat, dest_lon, allow_osrm=False)
+        metro_geoms = self._get_metro_line_geoms()
+        allow_osrm_walk = not self.offline_external
+        w1 = self.walk_info(orig_lat, orig_lon, o_st['lat'], o_st['lon'], allow_osrm=allow_osrm_walk)
+        w2 = self.walk_info(d_st['lat'], d_st['lon'], dest_lat, dest_lon, allow_osrm=allow_osrm_walk)
         board_min_sec = dep_sec + w1['duration_s']
 
         def find_metro_seg(sid_a: str, sid_b: str, after_sec: int):
@@ -755,6 +854,37 @@ class PunePlacesRouter:
                 'source': mf.get('source_url'),
                 'included_in_interchange_ticket': fare_override is not None,
             }
+            line_tok = 'Aqua' if rid == 'PM_AQUA' else 'Purple'
+            line_stations = [
+                s for s in self._metro_stations
+                if line_tok in str(s.get('line') or '') or bool(s.get('is_interchange'))
+            ]
+            # Order along direction of travel from st_from to st_to using coordinates along track
+            track = metro_geoms.get(rid)
+            coords = self._slice_track_coords(track, st_from['lat'], st_from['lon'], st_to['lat'], st_to['lon'])
+            if len(coords) < 2:
+                coords = [[st_from['lon'], st_from['lat']], [st_to['lon'], st_to['lat']]]
+            inter: List[Dict[str, Any]] = []
+            if track and line_stations:
+                idx_a = min(range(len(track)), key=lambda i: hav(st_from['lat'], st_from['lon'], track[i][1], track[i][0]))
+                idx_b = min(range(len(track)), key=lambda i: hav(st_to['lat'], st_to['lon'], track[i][1], track[i][0]))
+                lo_i, hi_i = min(idx_a, idx_b), max(idx_a, idx_b)
+                ranked_mid = []
+                for ms in line_stations:
+                    if ms['code'] in (st_from['code'], st_to['code']):
+                        continue
+                    mi = min(range(len(track)), key=lambda i: hav(ms['lat'], ms['lon'], track[i][1], track[i][0]))
+                    if lo_i < mi < hi_i:
+                        pos = mi - idx_a if idx_a <= idx_b else idx_a - mi
+                        ranked_mid.append((pos, {
+                            'stop_id': f"METRO_{ms['code']}",
+                            'name': ms['name'],
+                            'lat': ms['lat'],
+                            'lon': ms['lon'],
+                        }))
+                ranked_mid.sort(key=lambda x: x[0])
+                inter = [item for _, item in ranked_mid]
+
             return {
                 'mode': 'METRO',
                 'operator': 'Pune Metro (Maha Metro)',
@@ -777,7 +907,8 @@ class PunePlacesRouter:
                 'arr_hhmm': f"{(a2 // 3600) % 24:02d}:{(a2 % 3600) // 60:02d}",
                 'duration_min': max(1, round((a2 - d1) / 60)),
                 'stops_count': hops,
-                'coords': [[st_from['lon'], st_from['lat']], [st_to['lon'], st_to['lat']]],
+                'intermediate_stops': inter,
+                'coords': coords,
                 'fare': f_obj,
                 'schedule_basis': 'MAHA_METRO_OFFICIAL_TIMETABLE',
             }
@@ -860,6 +991,7 @@ class PunePlacesRouter:
             """
             SELECT r.short_name, r.category, r.origin, r.destination,
                    t.trip_id, st1.dep_sec AS b_dep, st2.arr_sec AS a_arr,
+                   st1.stop_sequence AS b_seq, st2.stop_sequence AS a_seq,
                    s1.stop_name AS b_name, s1.lat AS b_lat, s1.lon AS b_lon,
                    s2.stop_name AS a_name, s2.lat AS a_lat, s2.lon AS a_lon,
                    (st2.stop_sequence - st1.stop_sequence) AS hop_stops
@@ -879,6 +1011,33 @@ class PunePlacesRouter:
         ).fetchone()
         if not row:
             return None
+        mid_rows = conn.execute(
+            """
+            SELECT st.stop_id, s.stop_name, s.lat, s.lon
+            FROM stop_times st
+            JOIN stops s ON s.stop_id = st.stop_id
+            WHERE st.trip_id = ? AND st.stop_sequence > ? AND st.stop_sequence < ?
+            ORDER BY st.stop_sequence ASC
+            """,
+            (row['trip_id'], row['b_seq'], row['a_seq']),
+        ).fetchall()
+        inter = [
+            {
+                'stop_id': r['stop_id'],
+                'name': r['stop_name'],
+                'lat': r['lat'],
+                'lon': r['lon'],
+            }
+            for r in mid_rows
+        ]
+        bus_geom = self._get_bus_route_geoms().get(str(route_id))
+        coords = self._slice_track_coords(bus_geom, row['b_lat'], row['b_lon'], row['a_lat'], row['a_lon'])
+        if len(coords) < 2:
+            coords = (
+                [[round(row['b_lon'], 6), round(row['b_lat'], 6)]]
+                + [[round(m['lon'], 6), round(m['lat'], 6)] for m in inter]
+                + [[round(row['a_lon'], 6), round(row['a_lat'], 6)]]
+            )
         svc = pune_fares.service_type_for_route(row['short_name'], row['category'])
         fare_info = pune_fares.calculate_segment_fare(seg_km, service_type=svc, passenger_category=pax_cat, as_of_date=as_of_date)
         return {
@@ -901,6 +1060,8 @@ class PunePlacesRouter:
             'arr_hhmm': f"{(row['a_arr'] // 3600) % 24:02d}:{(row['a_arr'] % 3600) // 60:02d}",
             'duration_min': max(1, round((row['a_arr'] - row['b_dep']) / 60)),
             'stops_count': row['hop_stops'],
+            'intermediate_stops': inter,
+            'coords': coords,
             'distance_km': round(seg_km, 2),
             'fare': fare_info,
             'schedule_basis': 'SCHEDULED',
@@ -952,11 +1113,38 @@ class PunePlacesRouter:
         if bus_fare is not None and bus_fare >= 70:
             pass_hint = 'City Daily Pass (₹70) may be cheaper for multiple PMPML rides.'
 
+        transfer_points: List[Dict[str, Any]] = []
+        for idx in range(len(legs) - 1):
+            cur_l, nxt_l = legs[idx], legs[idx + 1]
+            if cur_l['mode'] in ('BUS', 'METRO') and nxt_l['mode'] in ('BUS', 'METRO'):
+                transfer_points.append({
+                    'name': cur_l.get('to_name') or nxt_l.get('from_name'),
+                    'lat': cur_l.get('to_lat') or nxt_l.get('from_lat'),
+                    'lon': cur_l.get('to_lon') or nxt_l.get('from_lon'),
+                    'from_mode': cur_l['mode'],
+                    'to_mode': nxt_l['mode'],
+                    'from_route': cur_l.get('short_name'),
+                    'to_route': nxt_l.get('short_name'),
+                    'walk_m': 0,
+                })
+            elif cur_l['mode'] in ('BUS', 'METRO') and nxt_l['mode'] == 'WALK' and idx + 2 < len(legs) and legs[idx + 2]['mode'] in ('BUS', 'METRO'):
+                aft_l = legs[idx + 2]
+                transfer_points.append({
+                    'name': f"{cur_l.get('to_name')} -> {aft_l.get('from_name')}" if cur_l.get('to_name') != aft_l.get('from_name') else cur_l.get('to_name'),
+                    'lat': aft_l.get('from_lat') or cur_l.get('to_lat'),
+                    'lon': aft_l.get('from_lon') or cur_l.get('to_lon'),
+                    'from_mode': cur_l['mode'],
+                    'to_mode': aft_l['mode'],
+                    'from_route': cur_l.get('short_name'),
+                    'to_route': aft_l.get('short_name'),
+                    'walk_m': nxt_l.get('distance_m', 0),
+                })
+
         return {
             'type': jtype,
             'modes_used': modes_used,
             'transfers': transfers,
-            'transfer_points': [],
+            'transfer_points': transfer_points,
             'total_minutes': total_min,
             'walk_meters': walk_m,
             'start_hhmm': start_hhmm,

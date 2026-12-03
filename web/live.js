@@ -1756,7 +1756,7 @@
   }
   $('card-close').addEventListener('click', () => { cardStop = cardBus = selReg = focusSn = null; follow = false; update(); setShare('', '', ''); });
   const baseClear = clearSelection;
-  clearSelection = function (...a) { focusSn = null; update(); return baseClear.apply(this, a); };
+  clearSelection = function (...a) { cardStop = cardBus = selReg = focusSn = null; follow = false; update(); return baseClear.apply(this, a); };
   const baseSelect = selectRoute;
   selectRoute = function (...a) {
     cardStop = cardBus = selReg = null; follow = false;

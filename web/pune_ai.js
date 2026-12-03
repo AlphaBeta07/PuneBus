@@ -143,7 +143,7 @@
         wireCards();
         const target = js[idx];
         if (target && d.origin && d.destination && window.__PUNE_FEATURES__) {
-          window.__PUNE_FEATURES__.highlightJourney(target, d.origin, d.destination);
+          window.__PUNE_FEATURES__.highlightJourney(target, d.origin, d.destination, { index: idx, source: 'ai' });
         }
       }));
 
@@ -154,7 +154,7 @@
         chosenIdx = idx;
         wireCards();
         if (js[idx] && d.origin && d.destination && window.__PUNE_FEATURES__) {
-          window.__PUNE_FEATURES__.highlightJourney(js[idx], d.origin, d.destination);
+          window.__PUNE_FEATURES__.highlightJourney(js[idx], d.origin, d.destination, { index: idx, source: 'ai' });
         }
       }));
 
@@ -197,7 +197,7 @@
 
     const chosen = js[chosenIdx] || js[0];
     if (chosen && d.origin && d.destination && window.__PUNE_FEATURES__) {
-      window.__PUNE_FEATURES__.highlightJourney(chosen, d.origin, d.destination);
+      window.__PUNE_FEATURES__.highlightJourney(chosen, d.origin, d.destination, { index: chosenIdx >= 0 ? chosenIdx : 0, source: 'ai' });
     }
   }
 

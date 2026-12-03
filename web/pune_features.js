@@ -67,33 +67,77 @@
   let jpOrig = null;
   let jpDest = null;
   let liveFilterText = '';
+  let activeSelectedRoute = null;
   let activeJourneyData = null;
   let activePlaceWalkFeats = null;
   let activeAutocomplete = null;
   let plannerAcAbort = null;
+  let planAbort = null;
+  let planSeq = 0;
   let layoutAbort = null;
+
+  const EMPTY_FC = { type: 'FeatureCollection', features: [] };
+  const JOURNEY_SOURCES = ['pb-walk', 'pb-jbus', 'pb-jmetro', 'pb-jstops', 'pb-jmetro-stations'];
+  const JOURNEY_LAYER_IDS = [
+    'pb-jmetro-casing', 'pb-jmetro-line',
+    'pb-jbus-glow', 'pb-jbus-line', 'pb-jbus-arrows',
+    'pb-walk-casing', 'pb-walk-line',
+    'pb-jstops', 'pb-jmetro-stations', 'pb-jmetro-station-labels',
+  ];
 
   const getMap = () => window.map || (window.__PUNE_APP__ && window.__PUNE_APP__.map);
 
-  /* ── MapLibre Journey Layers ── */
-  const clearJourneyLayers = () => {
-    activeJourneyData = null;
-    activePlaceWalkFeats = null;
-    placeMarkers.forEach(m => m.remove());
-    placeMarkers = [];
+  const syncBaseNetworkIsolation = isIsolated => {
     const m = getMap();
-    if (!m) return;
-    ['pb-walk', 'pb-jbus', 'pb-jmetro'].forEach(src => {
-      if (m.getSource(src)) m.getSource(src).setData({ type: 'FeatureCollection', features: [] });
-    });
-    try {
-      if (m.getLayer('routes')) {
+    if (!m || !m.getStyle || !m.getStyle()) return;
+    const setPaint = (layerId, prop, val) => {
+      try { if (m.getLayer(layerId)) m.setPaintProperty(layerId, prop, val); } catch (e) {}
+    };
+    if (isIsolated) {
+      setPaint('routes', 'line-opacity', 0.06);
+      setPaint('route-labels', 'text-opacity', 0.12);
+      setPaint('metro', 'line-opacity', 0.14);
+      setPaint('metro-casing', 'line-opacity', 0.16);
+      setPaint('metro-stations', 'circle-opacity', 0.22);
+      setPaint('metro-labels', 'text-opacity', 0.22);
+      setPaint('stops', 'circle-opacity', 0.20);
+    } else {
+      const hasSel = window.__PUNE_APP__ && window.__PUNE_APP__.hasActiveSelection && window.__PUNE_APP__.hasActiveSelection();
+      if (!hasSel) {
         const op = window.__PUNE_APP__ && window.__PUNE_APP__.defaultRoutesOpacity
           ? window.__PUNE_APP__.defaultRoutesOpacity()
           : ['interpolate', ['linear'], ['zoom'], 10, 0.34, 13, 0.54, 16, 0.72];
-        m.setPaintProperty('routes', 'line-opacity', op);
+        setPaint('routes', 'line-opacity', op);
       }
-    } catch (e) {}
+      setPaint('route-labels', 'text-opacity', 1);
+      setPaint('metro', 'line-opacity', 0.95);
+      setPaint('metro-casing', 'line-opacity', 0.88);
+      setPaint('metro-stations', 'circle-opacity', 1);
+      setPaint('metro-labels', 'text-opacity', 1);
+      setPaint('stops', 'circle-opacity', 1);
+    }
+  };
+
+  /* ── MapLibre Journey Layers (Single Active Route Isolation) ── */
+  const clearJourneyLayers = (opts = {}) => {
+    activeSelectedRoute = null;
+    activeJourneyData = null;
+    activePlaceWalkFeats = null;
+    placeMarkers.forEach(mk => { try { mk.remove(); } catch (e) {} });
+    placeMarkers = [];
+    const m = getMap();
+    if (m) {
+      JOURNEY_SOURCES.forEach(src => {
+        try { if (m.getSource(src)) m.getSource(src).setData(EMPTY_FC); } catch (e) {}
+      });
+      if (!opts.keepRoutesDimmed) {
+        syncBaseNetworkIsolation(false);
+      }
+    }
+    if (!opts.keepCardSelection) {
+      selectedJourneyIdx = -1;
+      document.querySelectorAll('#jp-results .pb-itin.on, #pb-ai-pane .pb-itin.on').forEach(el => el.classList.remove('on'));
+    }
   };
 
   const ensureJourneyLayers = () => {
@@ -101,45 +145,127 @@
     if (!m || !m.getStyle || !m.getStyle()) return;
     const isSat = window.__PUNE_APP__ && window.__PUNE_APP__.getMapStyle && window.__PUNE_APP__.getMapStyle() === 'satellite';
     const caseCol = isSat ? '#0f172a' : '#ffffff';
+    const beforeId = m.getLayer('live-gl') ? 'live-gl' : undefined;
     try {
       if (!m.getSource('pb-jmetro')) {
-        m.addSource('pb-jmetro', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+        m.addSource('pb-jmetro', { type: 'geojson', data: EMPTY_FC });
+      }
+      if (!m.getLayer('pb-jmetro-casing')) {
         m.addLayer({
           id: 'pb-jmetro-casing', type: 'line', source: 'pb-jmetro',
           layout: { 'line-cap': 'round', 'line-join': 'round' },
-          paint: { 'line-color': caseCol, 'line-width': 9, 'line-opacity': 0.94 },
-        });
+          paint: { 'line-color': caseCol, 'line-width': 10, 'line-opacity': 0.96 },
+        }, beforeId);
+      }
+      if (!m.getLayer('pb-jmetro-line')) {
         m.addLayer({
           id: 'pb-jmetro-line', type: 'line', source: 'pb-jmetro',
           layout: { 'line-cap': 'round', 'line-join': 'round' },
-          paint: { 'line-color': ['coalesce', ['get', 'color'], '#7C3AED'], 'line-width': 5.5, 'line-opacity': 0.98 },
-        });
+          paint: { 'line-color': ['coalesce', ['get', 'color'], '#7C3AED'], 'line-width': 5.8, 'line-opacity': 0.99 },
+        }, beforeId);
       }
+
       if (!m.getSource('pb-jbus')) {
-        m.addSource('pb-jbus', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+        m.addSource('pb-jbus', { type: 'geojson', data: EMPTY_FC });
+      }
+      if (!m.getLayer('pb-jbus-glow')) {
         m.addLayer({
           id: 'pb-jbus-glow', type: 'line', source: 'pb-jbus',
           layout: { 'line-cap': 'round', 'line-join': 'round' },
-          paint: { 'line-color': caseCol, 'line-width': 8.5, 'line-opacity': 0.92 },
-        });
+          paint: { 'line-color': caseCol, 'line-width': 9.5, 'line-opacity': 0.95 },
+        }, beforeId);
+      }
+      if (!m.getLayer('pb-jbus-line')) {
         m.addLayer({
           id: 'pb-jbus-line', type: 'line', source: 'pb-jbus',
           layout: { 'line-cap': 'round', 'line-join': 'round' },
-          paint: { 'line-color': '#2563EB', 'line-width': 4.8, 'line-opacity': 0.98 },
-        });
+          paint: { 'line-color': ['coalesce', ['get', 'color'], '#2563EB'], 'line-width': 5.2, 'line-opacity': 0.99 },
+        }, beforeId);
       }
+      if (!m.getLayer('pb-jbus-arrows') && m.hasImage && m.hasImage('route-arrow')) {
+        m.addLayer({
+          id: 'pb-jbus-arrows', type: 'symbol', source: 'pb-jbus', minzoom: 10.5,
+          layout: {
+            'symbol-placement': 'line',
+            'symbol-spacing': ['interpolate', ['linear'], ['zoom'], 10, 70, 15, 130],
+            'icon-image': 'route-arrow',
+            'icon-size': ['interpolate', ['linear'], ['zoom'], 10, 0.55, 15, 0.85],
+            'icon-rotation-alignment': 'map',
+            'icon-pitch-alignment': 'map',
+            'icon-keep-upright': false,
+            'icon-allow-overlap': true,
+            'icon-ignore-placement': true,
+          },
+          paint: { 'icon-opacity': 0.96 },
+        }, beforeId);
+      }
+
       if (!m.getSource('pb-walk')) {
-        m.addSource('pb-walk', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+        m.addSource('pb-walk', { type: 'geojson', data: EMPTY_FC });
+      }
+      if (!m.getLayer('pb-walk-casing')) {
         m.addLayer({
           id: 'pb-walk-casing', type: 'line', source: 'pb-walk',
           layout: { 'line-cap': 'round', 'line-join': 'round' },
-          paint: { 'line-color': caseCol, 'line-width': 6, 'line-opacity': 0.92 },
-        });
+          paint: { 'line-color': caseCol, 'line-width': 6.5, 'line-opacity': 0.94 },
+        }, beforeId);
+      }
+      if (!m.getLayer('pb-walk-line')) {
         m.addLayer({
           id: 'pb-walk-line', type: 'line', source: 'pb-walk',
           layout: { 'line-cap': 'round', 'line-join': 'round' },
-          paint: { 'line-color': isSat ? '#2dd4bf' : '#0D9488', 'line-width': 3.5, 'line-dasharray': [1.3, 1.9], 'line-opacity': 0.98 },
-        });
+          paint: { 'line-color': isSat ? '#2dd4bf' : '#0D9488', 'line-width': 3.6, 'line-dasharray': [1.3, 1.9], 'line-opacity': 0.99 },
+        }, beforeId);
+      }
+
+      if (!m.getSource('pb-jstops')) {
+        m.addSource('pb-jstops', { type: 'geojson', data: EMPTY_FC });
+      }
+      if (!m.getLayer('pb-jstops')) {
+        m.addLayer({
+          id: 'pb-jstops', type: 'circle', source: 'pb-jstops',
+          paint: {
+            'circle-radius': ['match', ['get', 'role'], 'board', 6.5, 'alight', 6.5, 4.2],
+            'circle-color': ['match', ['get', 'role'], 'board', '#16A34A', 'alight', '#E91E4D', '#2563EB'],
+            'circle-stroke-color': caseCol,
+            'circle-stroke-width': ['match', ['get', 'role'], 'board', 2.4, 'alight', 2.4, 1.6],
+            'circle-opacity': 0.98,
+          },
+        }, beforeId);
+      }
+
+      if (!m.getSource('pb-jmetro-stations')) {
+        m.addSource('pb-jmetro-stations', { type: 'geojson', data: EMPTY_FC });
+      }
+      if (!m.getLayer('pb-jmetro-stations')) {
+        m.addLayer({
+          id: 'pb-jmetro-stations', type: 'circle', source: 'pb-jmetro-stations',
+          paint: {
+            'circle-radius': ['match', ['get', 'role'], 'board', 7, 'alight', 7, 'transfer', 7.5, 5],
+            'circle-color': ['coalesce', ['get', 'color'], '#7C3AED'],
+            'circle-stroke-color': caseCol,
+            'circle-stroke-width': 2.2,
+            'circle-opacity': 0.99,
+          },
+        }, beforeId);
+      }
+      if (!m.getLayer('pb-jmetro-station-labels')) {
+        m.addLayer({
+          id: 'pb-jmetro-station-labels', type: 'symbol', source: 'pb-jmetro-stations', minzoom: 12,
+          layout: {
+            'text-field': ['get', 'name'],
+            'text-size': 11,
+            'text-font': ['Noto Sans Bold'],
+            'text-offset': [0, 1.2],
+            'text-anchor': 'top',
+            'text-optional': true,
+          },
+          paint: {
+            'text-color': isSat ? '#f8fafc' : '#1e293b',
+            'text-halo-color': caseCol,
+            'text-halo-width': 1.8,
+          },
+        }, beforeId);
       }
     } catch (e) {}
   };
@@ -148,85 +274,229 @@
     ensureJourneyLayers();
     const m = getMap();
     if (!m) return;
-    if (activeJourneyData) {
-      if (m.getSource('pb-walk')) m.getSource('pb-walk').setData({ type: 'FeatureCollection', features: activeJourneyData.walkFeats });
-      if (m.getSource('pb-jbus')) m.getSource('pb-jbus').setData({ type: 'FeatureCollection', features: activeJourneyData.busFeats });
-      if (m.getSource('pb-jmetro')) m.getSource('pb-jmetro').setData({ type: 'FeatureCollection', features: activeJourneyData.metroFeats });
-      try { if (m.getLayer('routes')) m.setPaintProperty('routes', 'line-opacity', 0.14); } catch (e) {}
+    if (activeSelectedRoute) {
+      if (m.getSource('pb-walk')) m.getSource('pb-walk').setData({ type: 'FeatureCollection', features: activeSelectedRoute.walkFeats });
+      if (m.getSource('pb-jbus')) m.getSource('pb-jbus').setData({ type: 'FeatureCollection', features: activeSelectedRoute.busFeats });
+      if (m.getSource('pb-jmetro')) m.getSource('pb-jmetro').setData({ type: 'FeatureCollection', features: activeSelectedRoute.metroFeats });
+      if (m.getSource('pb-jstops')) m.getSource('pb-jstops').setData({ type: 'FeatureCollection', features: activeSelectedRoute.stopFeats });
+      if (m.getSource('pb-jmetro-stations')) m.getSource('pb-jmetro-stations').setData({ type: 'FeatureCollection', features: activeSelectedRoute.metroStationFeats });
+      syncBaseNetworkIsolation(true);
     } else if (activePlaceWalkFeats) {
       if (m.getSource('pb-walk')) m.getSource('pb-walk').setData({ type: 'FeatureCollection', features: activePlaceWalkFeats });
     }
   }
 
   window.addEventListener('pune-map-style-ready', restoreJourneyOverlaysOnStyleReady);
-  if ($('card-close')) $('card-close').addEventListener('click', clearJourneyLayers);
+  if ($('card-close')) $('card-close').addEventListener('click', () => clearJourneyLayers());
 
-  function highlightJourney(j, o, d) {
+  function highlightJourney(j, o, d, meta = {}) {
+    if (!j || !o || !d) {
+      clearJourneyLayers();
+      return;
+    }
+    if (window.__PUNE_APP__ && window.__PUNE_APP__.clearSelection) {
+      window.__PUNE_APP__.clearSelection();
+    }
+    if (window.__PUNE_APP__ && window.__PUNE_APP__.hideCardOnly) {
+      window.__PUNE_APP__.hideCardOnly();
+    }
+    clearJourneyLayers({ keepCardSelection: true, keepRoutesDimmed: true });
     ensureJourneyLayers();
-    clearJourneyLayers();
     const m = getMap();
-    if (!m || !o || !d) return;
+    if (!m) return;
 
     const walkFeats = [];
     const busFeats = [];
     const metroFeats = [];
-    const b = new maplibregl.LngLatBounds([o.lon, o.lat], [d.lon, d.lat]);
+    const stopFeats = [];
+    const metroStationFeats = [];
+    const seenBusStops = new Set();
+    const seenMetroStations = new Set();
+    const markerSeen = new Set();
+    const coordKey = (lat, lon) => `${Number(lat).toFixed(4)},${Number(lon).toFixed(4)}`;
+
+    const b = new maplibregl.LngLatBounds();
     b.extend([o.lon, o.lat]);
     b.extend([d.lon, d.lat]);
 
-    try { if (m.getLayer('routes')) m.setPaintProperty('routes', 'line-opacity', 0.14); } catch (e) {}
+    const addBusStopFeat = (lon, lat, name, role) => {
+      if (!Number.isFinite(lon) || !Number.isFinite(lat)) return;
+      const k = `${coordKey(lat, lon)}:${role}`;
+      if (seenBusStops.has(k)) return;
+      seenBusStops.add(k);
+      b.extend([lon, lat]);
+      stopFeats.push({
+        type: 'Feature',
+        geometry: { type: 'Point', coordinates: [lon, lat] },
+        properties: { name: name || 'Stop', role },
+      });
+    };
 
-    (j.legs || []).forEach(l => {
-      const coords = l.coords || [];
+    const addMetroStationFeat = (lon, lat, name, color, role) => {
+      if (!Number.isFinite(lon) || !Number.isFinite(lat)) return;
+      const k = `${coordKey(lat, lon)}:${role}`;
+      if (seenMetroStations.has(k)) return;
+      seenMetroStations.add(k);
+      b.extend([lon, lat]);
+      metroStationFeats.push({
+        type: 'Feature',
+        geometry: { type: 'Point', coordinates: [lon, lat] },
+        properties: { name: name || 'Metro Station', color: color || '#7C3AED', role },
+      });
+    };
+
+    // Derive explicit transfer markers before stop pills so transfer hubs are never masked
+    const legs = j.legs || [];
+    const transferPts = Array.isArray(j.transfer_points) && j.transfer_points.length ? j.transfer_points.slice() : [];
+    if (!transferPts.length && legs.length > 1) {
+      for (let i = 0; i < legs.length - 1; i++) {
+        const curL = legs[i], nxtL = legs[i + 1];
+        if ((curL.mode === 'BUS' || curL.mode === 'METRO') && (nxtL.mode === 'BUS' || nxtL.mode === 'METRO')) {
+          transferPts.push({
+            name: curL.to_name || nxtL.from_name || 'Transfer',
+            lat: curL.to_lat || nxtL.from_lat,
+            lon: curL.to_lon || nxtL.from_lon,
+            from_route: curL.short_name,
+            to_route: nxtL.short_name,
+          });
+        } else if ((curL.mode === 'BUS' || curL.mode === 'METRO') && nxtL.mode === 'WALK' && legs[i + 2] && (legs[i + 2].mode === 'BUS' || legs[i + 2].mode === 'METRO')) {
+          const aftL = legs[i + 2];
+          transferPts.push({
+            name: aftL.from_name || curL.to_name || 'Transfer',
+            lat: aftL.from_lat || curL.to_lat,
+            lon: aftL.from_lon || curL.to_lon,
+            from_route: curL.short_name,
+            to_route: aftL.short_name,
+          });
+        }
+      }
+    }
+
+    let busLegIdx = 0;
+    legs.forEach(l => {
+      const coords = Array.isArray(l.coords) ? l.coords : [];
       coords.forEach(c => b.extend(c));
-      if (l.mode === 'WALK' && coords.length >= 2) {
-        walkFeats.push({ type: 'Feature', geometry: { type: 'LineString', coordinates: coords }, properties: {} });
-      } else if (l.mode === 'BUS' && coords.length >= 2) {
-        busFeats.push({ type: 'Feature', geometry: { type: 'LineString', coordinates: coords }, properties: { short_name: l.short_name } });
-        if (l.from_lon && l.from_lat) {
-          placeMarkers.push(new maplibregl.Marker({
-            element: UI.MetroStationMarker(`Bus ${l.short_name}`, '#16A34A', `Board PMPML ${l.short_name} at ${l.from_name}`),
-            anchor: 'bottom',
-          }).setLngLat([l.from_lon, l.from_lat]).addTo(m));
+      if (l.mode === 'WALK') {
+        if (coords.length >= 2) {
+          walkFeats.push({ type: 'Feature', geometry: { type: 'LineString', coordinates: coords }, properties: { is_transfer: Boolean(l.is_transfer_walk) } });
         }
-        if (l.to_lon && l.to_lat) {
-          placeMarkers.push(new maplibregl.Marker({ element: UI.BusStopMarker('#2563EB', 0.68), anchor: 'bottom' }).setLngLat([l.to_lon, l.to_lat]).addTo(m));
+      } else if (l.mode === 'BUS') {
+        const busColor = busLegIdx % 2 === 0 ? '#2563EB' : '#1D4ED8';
+        busLegIdx += 1;
+        if (coords.length >= 2) {
+          busFeats.push({
+            type: 'Feature',
+            geometry: { type: 'LineString', coordinates: coords },
+            properties: { short_name: l.short_name || '', color: busColor },
+          });
         }
-      } else if (l.mode === 'METRO' && coords.length >= 2) {
+        (l.intermediate_stops || []).forEach(st => addBusStopFeat(Number(st.lon), Number(st.lat), st.name, 'stop'));
+        addBusStopFeat(Number(l.from_lon), Number(l.from_lat), l.from_name, 'board');
+        addBusStopFeat(Number(l.to_lon), Number(l.to_lat), l.to_name, 'alight');
+      } else if (l.mode === 'METRO') {
         const hex = l.route_color || (String(l.short_name || '').includes('Aqua') ? '#0284C7' : '#7C3AED');
-        metroFeats.push({ type: 'Feature', geometry: { type: 'LineString', coordinates: coords }, properties: { color: hex, line: l.short_name } });
-        if (l.from_lon && l.from_lat) {
-          placeMarkers.push(new maplibregl.Marker({
-            element: UI.MetroStationMarker('M', hex, `Board ${l.short_name} at ${l.from_name}`),
-            anchor: 'bottom',
-          }).setLngLat([l.from_lon, l.from_lat]).addTo(m));
+        if (coords.length >= 2) {
+          metroFeats.push({
+            type: 'Feature',
+            geometry: { type: 'LineString', coordinates: coords },
+            properties: { color: hex, line: l.short_name || '' },
+          });
         }
-        if (l.to_lon && l.to_lat) {
-          placeMarkers.push(new maplibregl.Marker({
-            element: UI.MetroStationMarker('M', hex, `Alight ${l.short_name} at ${l.to_name}`),
-            anchor: 'bottom',
-          }).setLngLat([l.to_lon, l.to_lat]).addTo(m));
-        }
+        (l.intermediate_stops || []).forEach(st => addMetroStationFeat(Number(st.lon), Number(st.lat), st.name, hex, 'station'));
+        addMetroStationFeat(Number(l.from_lon), Number(l.from_lat), l.from_name, hex, 'board');
+        addMetroStationFeat(Number(l.to_lon), Number(l.to_lat), l.to_name, hex, 'alight');
       }
     });
 
-    (j.transfer_points || []).forEach(xp => {
+    placeMarkers.push(new maplibregl.Marker({ element: UI.MetroStationMarker('Start', '#16A34A', o.name), anchor: 'bottom' }).setLngLat([o.lon, o.lat]).addTo(m));
+    placeMarkers.push(new maplibregl.Marker({ element: UI.MetroStationMarker('Dest', '#E91E4D', d.name), anchor: 'bottom' }).setLngLat([d.lon, d.lat]).addTo(m));
+    markerSeen.add(coordKey(o.lat, o.lon));
+    markerSeen.add(coordKey(d.lat, d.lon));
+
+    transferPts.forEach(xp => {
       if (xp.lon && xp.lat) {
+        const k = coordKey(xp.lat, xp.lon);
+        markerSeen.add(k);
+        b.extend([xp.lon, xp.lat]);
+        const tip = xp.from_route && xp.to_route
+          ? `Transfer: ${xp.name || ''} (${xp.from_route} → ${xp.to_route})`
+          : `Transfer: ${xp.name || ''}`;
         placeMarkers.push(new maplibregl.Marker({
-          element: UI.MetroStationMarker('⇄ Transfer', '#D97706', `Transfer: ${xp.name || ''}`),
+          element: UI.MetroStationMarker('⇄ Transfer', '#D97706', tip),
           anchor: 'center',
         }).setLngLat([xp.lon, xp.lat]).addTo(m));
       }
     });
 
-    activeJourneyData = { walkFeats, busFeats, metroFeats };
+    legs.forEach(l => {
+      if (l.mode === 'BUS') {
+        if (l.from_lon && l.from_lat) {
+          const fk = coordKey(l.from_lat, l.from_lon);
+          if (!markerSeen.has(fk)) {
+            markerSeen.add(fk);
+            placeMarkers.push(new maplibregl.Marker({
+              element: UI.MetroStationMarker(`Bus ${l.short_name}`, '#16A34A', `Board PMPML ${l.short_name} at ${l.from_name}`),
+              anchor: 'bottom',
+            }).setLngLat([l.from_lon, l.from_lat]).addTo(m));
+          }
+        }
+        if (l.to_lon && l.to_lat) {
+          const tk = coordKey(l.to_lat, l.to_lon);
+          if (!markerSeen.has(tk)) {
+            markerSeen.add(tk);
+            placeMarkers.push(new maplibregl.Marker({ element: UI.BusStopMarker('#2563EB', 0.68), anchor: 'bottom' }).setLngLat([l.to_lon, l.to_lat]).addTo(m));
+          }
+        }
+      } else if (l.mode === 'METRO') {
+        const hex = l.route_color || (String(l.short_name || '').includes('Aqua') ? '#0284C7' : '#7C3AED');
+        if (l.from_lon && l.from_lat) {
+          const fk = coordKey(l.from_lat, l.from_lon);
+          if (!markerSeen.has(fk)) {
+            markerSeen.add(fk);
+            placeMarkers.push(new maplibregl.Marker({
+              element: UI.MetroStationMarker('M', hex, `Board ${l.short_name} at ${l.from_name}`),
+              anchor: 'bottom',
+            }).setLngLat([l.from_lon, l.from_lat]).addTo(m));
+          }
+        }
+        if (l.to_lon && l.to_lat) {
+          const tk = coordKey(l.to_lat, l.to_lon);
+          if (!markerSeen.has(tk)) {
+            markerSeen.add(tk);
+            placeMarkers.push(new maplibregl.Marker({
+              element: UI.MetroStationMarker('M', hex, `Alight ${l.short_name} at ${l.to_name}`),
+              anchor: 'bottom',
+            }).setLngLat([l.to_lon, l.to_lat]).addTo(m));
+          }
+        }
+      }
+    });
+
+    activeSelectedRoute = {
+      index: meta.index != null ? meta.index : selectedJourneyIdx,
+      sortBy: meta.sortBy || currentSort,
+      source: meta.source || 'planner',
+      journey: j,
+      origin: o,
+      destination: d,
+      walkFeats,
+      busFeats,
+      metroFeats,
+      stopFeats,
+      metroStationFeats,
+    };
+    activeJourneyData = activeSelectedRoute;
+
     if (m.getSource('pb-walk')) m.getSource('pb-walk').setData({ type: 'FeatureCollection', features: walkFeats });
     if (m.getSource('pb-jbus')) m.getSource('pb-jbus').setData({ type: 'FeatureCollection', features: busFeats });
     if (m.getSource('pb-jmetro')) m.getSource('pb-jmetro').setData({ type: 'FeatureCollection', features: metroFeats });
+    if (m.getSource('pb-jstops')) m.getSource('pb-jstops').setData({ type: 'FeatureCollection', features: stopFeats });
+    if (m.getSource('pb-jmetro-stations')) m.getSource('pb-jmetro-stations').setData({ type: 'FeatureCollection', features: metroStationFeats });
+    syncBaseNetworkIsolation(true);
 
-    placeMarkers.push(new maplibregl.Marker({ element: UI.MetroStationMarker('Start', '#16A34A', o.name), anchor: 'bottom' }).setLngLat([o.lon, o.lat]).addTo(m));
-    placeMarkers.push(new maplibregl.Marker({ element: UI.MetroStationMarker('Dest', '#E91E4D', d.name), anchor: 'bottom' }).setLngLat([d.lon, d.lat]).addTo(m));
-    m.fitBounds(b, { padding: BUSMAP.fitPad(), maxZoom: 14.5, duration: 700 });
+    try {
+      m.fitBounds(b, { padding: window.BUSMAP && BUSMAP.fitPad ? BUSMAP.fitPad() : 64, maxZoom: 14.5, duration: 700 });
+    } catch (e) {}
   }
 
   /* ── AppHeader, BottomNavigation, Keyboard & VisualViewport Controller, Autocomplete Portals ── */
@@ -1367,7 +1637,7 @@
       pane.querySelectorAll('.pb-sort').forEach(b => b.classList.remove('on'));
       btn.classList.add('on');
       currentSort = btn.dataset.sort;
-      if (jpOrig && jpDest) runPlan();
+      if ((jpOrig || $('jp-orig').value.trim()) && (jpDest || $('jp-dest').value.trim())) runPlan();
     }));
 
     const ensurePortalEl = (listId, label) => {
@@ -1556,30 +1826,35 @@
 
     if ($('jp-clear-map')) {
       $('jp-clear-map').addEventListener('click', () => {
+        selectedJourneyIdx = -1;
         clearJourneyLayers();
         box.querySelectorAll('.pb-itin').forEach(x => x.classList.remove('on'));
       });
     }
 
+    const activateJourneyCard = (idx, toggleExpand = false) => {
+      if (!lastJourneys[idx]) return;
+      if (toggleExpand) {
+        if (expandedJourneys.has(idx)) expandedJourneys.delete(idx);
+        else expandedJourneys.add(idx);
+      }
+      selectedJourneyIdx = idx;
+      renderPlanResults();
+      highlightJourney(lastJourneys[idx], lastOriginMeta, lastDestMeta, { index: idx, sortBy: currentSort, source: 'planner' });
+    };
+
     box.querySelectorAll('.pb-itin').forEach(card => {
       const idx = +card.dataset.jit;
       card.addEventListener('click', ev => {
         if (ev.target.closest('[data-j-expand]') || ev.target.closest('[data-j-save]')) return;
-        selectedJourneyIdx = idx;
-        renderPlanResults();
-        highlightJourney(lastJourneys[idx], lastOriginMeta, lastDestMeta);
+        activateJourneyCard(idx, false);
       });
     });
 
     box.querySelectorAll('[data-j-expand]').forEach(btn => {
       btn.addEventListener('click', ev => {
         ev.stopPropagation();
-        const idx = +btn.dataset.jExpand;
-        if (expandedJourneys.has(idx)) expandedJourneys.delete(idx);
-        else expandedJourneys.add(idx);
-        selectedJourneyIdx = idx;
-        renderPlanResults();
-        highlightJourney(lastJourneys[idx], lastOriginMeta, lastDestMeta);
+        activateJourneyCard(+btn.dataset.jExpand, true);
       });
     });
 
@@ -1615,12 +1890,18 @@
       document.activeElement.blur();
     }
     hideAllAutocompletes();
+    if (planAbort) planAbort.abort();
+    planAbort = new AbortController();
+    const mySeq = ++planSeq;
+    const sig = planAbort.signal;
+    clearJourneyLayers();
     const box = $('jp-results');
     box.innerHTML = UI.renderSkeletonList(3);
 
     try {
       if (!jpOrig && $('jp-orig').value.trim()) {
-        const r = await fetch(`api/geocoding/search?q=${encodeURIComponent($('jp-orig').value.trim())}&limit=1`).then(x => x.json()).catch(() => ({}));
+        const r = await fetch(`api/geocoding/search?q=${encodeURIComponent($('jp-orig').value.trim())}&limit=1`, { signal: sig }).then(x => x.json()).catch(() => ({}));
+        if (mySeq !== planSeq) return;
         if (r.outside_service_area) {
           box.innerHTML = UI.renderErrorState('Origin outside Pune region', 'Please select a location inside Pune or Pimpri-Chinchwad.');
           return;
@@ -1628,7 +1909,8 @@
         if (r.results && r.results[0]) jpOrig = r.results[0];
       }
       if (!jpDest && $('jp-dest').value.trim()) {
-        const r = await fetch(`api/geocoding/search?q=${encodeURIComponent($('jp-dest').value.trim())}&limit=1`).then(x => x.json()).catch(() => ({}));
+        const r = await fetch(`api/geocoding/search?q=${encodeURIComponent($('jp-dest').value.trim())}&limit=1`, { signal: sig }).then(x => x.json()).catch(() => ({}));
+        if (mySeq !== planSeq) return;
         if (r.outside_service_area) {
           box.innerHTML = UI.renderErrorState('Destination outside Pune region', 'Please select a location inside Pune or Pimpri-Chinchwad.');
           return;
@@ -1645,6 +1927,7 @@
 
       const res = await fetch('api/journey/plan', {
         method: 'POST', headers: { 'content-type': 'application/json' },
+        signal: sig,
         body: JSON.stringify({
           origin: { lat: jpOrig.lat, lon: jpOrig.lon, name: jpOrig.name },
           destination: { lat: jpDest.lat, lon: jpDest.lon, name: jpDest.name },
@@ -1657,22 +1940,28 @@
           sort_by: currentSort,
         }),
       });
+      if (mySeq !== planSeq) return;
       const d = await res.json();
+      if (mySeq !== planSeq) return;
       const js = d.journeys || [];
       lastJourneys = js;
       lastEngine = d.routing_engine || '';
       lastOriginMeta = jpOrig;
       lastDestMeta = jpDest;
-      selectedJourneyIdx = 0;
-      expandedJourneys = new Set([0]);
+      selectedJourneyIdx = js.length ? 0 : -1;
+      expandedJourneys = new Set(js.length ? [0] : []);
       if ($('jp-sorts')) $('jp-sorts').style.display = js.length ? 'flex' : 'none';
       if (!js.length) {
+        clearJourneyLayers();
         box.innerHTML = UI.renderEmptyState('No matching transit journeys', d.message || 'Try increasing walking limit, transfers, or enabling additional modes.', 'plan');
         return;
       }
       renderPlanResults();
-      highlightJourney(js[0], jpOrig, jpDest);
+      highlightJourney(js[0], jpOrig, jpDest, { index: 0, sortBy: currentSort, source: 'planner' });
     } catch (e) {
+      if (e && e.name === 'AbortError') return;
+      if (mySeq !== planSeq) return;
+      clearJourneyLayers();
       box.innerHTML = UI.renderErrorState('Planner temporarily unavailable', 'Unable to reach the routing backend. Please retry in a moment.');
     }
   }
@@ -1967,6 +2256,9 @@
     openPlaceCard,
     highlightJourney,
     clearJourneyLayers,
+    hasActiveJourney: () => Boolean(activeSelectedRoute),
+    getActiveJourney: () => activeSelectedRoute,
+    getActiveMarkerCount: () => placeMarkers.length,
     syncLayoutMetrics,
     getMap,
     openFares: () => setTab('saved', { subtab: 'fares' }),

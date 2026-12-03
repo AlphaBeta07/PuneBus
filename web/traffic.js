@@ -194,10 +194,20 @@
     clearInterval(refreshT);
     ['traffic', 'traffic-case'].forEach(id => map.getLayer(id) && map.setLayoutProperty(id, 'visibility', 'none'));
     if (map.getLayer('routes')) {
-      const isTransit = window.__PUNE_APP__ && window.__PUNE_APP__.getMapStyle && window.__PUNE_APP__.getMapStyle() === 'transit';
-      map.setPaintProperty('routes', 'line-opacity', isTransit
-        ? ['interpolate', ['linear'], ['zoom'], 10, 0.56, 13, 0.78, 16, 0.90]
-        : ['interpolate', ['linear'], ['zoom'], 10, 0.34, 13, 0.54, 16, 0.72]);
+      const hasJourney = window.__PUNE_FEATURES__ && window.__PUNE_FEATURES__.hasActiveJourney && window.__PUNE_FEATURES__.hasActiveJourney();
+      const hasSel = window.__PUNE_APP__ && window.__PUNE_APP__.hasActiveSelection && window.__PUNE_APP__.hasActiveSelection();
+      if (hasJourney) {
+        map.setPaintProperty('routes', 'line-opacity', 0.06);
+      } else if (hasSel) {
+        map.setPaintProperty('routes', 'line-opacity', 0.14);
+      } else if (window.__PUNE_APP__ && window.__PUNE_APP__.defaultRoutesOpacity) {
+        map.setPaintProperty('routes', 'line-opacity', window.__PUNE_APP__.defaultRoutesOpacity());
+      } else {
+        const isTransit = window.__PUNE_APP__ && window.__PUNE_APP__.getMapStyle && window.__PUNE_APP__.getMapStyle() === 'transit';
+        map.setPaintProperty('routes', 'line-opacity', isTransit
+          ? ['interpolate', ['linear'], ['zoom'], 10, 0.56, 13, 0.78, 16, 0.90]
+          : ['interpolate', ['linear'], ['zoom'], 10, 0.34, 13, 0.54, 16, 0.72]);
+      }
     }
     if (popup) { popup.remove(); popup = null; }
     paintCard();

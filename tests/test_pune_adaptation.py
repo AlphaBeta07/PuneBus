@@ -681,3 +681,37 @@ def test_root_health_endpoint_lightweight_and_side_effect_free(monkeypatch):
     assert flt.filter(rec_head_ok) is False
     assert flt.filter(rec_err) is True
     assert flt.filter(rec_other) is True
+
+
+def test_journey_plan_preserves_gtfs_road_and_metro_geometry_and_transfers():
+    """Ensure fallback GTFS router attaches sliced road/metro coords, intermediate stops, and transfer points."""
+    from fastapi.testclient import TestClient
+    import serve_pune
+
+    app = serve_pune.create_app(offline_mode=True, enable_bg_poll=False)
+    client = TestClient(app)
+
+    r = client.post('/api/journey/plan', json={
+        'origin': {'lat': 18.5018, 'lon': 73.8636, 'name': 'Swargate Bus Stand'},
+        'destination': {'lat': 18.5570, 'lon': 73.9086, 'name': 'Ramwadi Metro Station'},
+        'departure_time': '09:00',
+        'sort_by': 'fastest',
+    })
+    assert r.status_code == 200
+    js = r.json()['journeys']
+    assert len(js) >= 5
+
+    bus_js = [j for j in js if 'BUS' in (j.get('modes_used') or [])]
+    metro_js = [j for j in js if 'METRO' in (j.get('modes_used') or [])]
+    assert bus_js, 'Expected at least one PMPML bus journey option'
+    assert metro_js, 'Expected at least one Pune Metro journey option'
+
+    first_bus_leg = next(l for l in bus_js[0]['legs'] if l['mode'] == 'BUS')
+    assert len(first_bus_leg['coords']) > 5, 'Bus leg should contain sliced GTFS street polyline'
+    assert len(first_bus_leg.get('intermediate_stops') or []) >= 1
+
+    first_metro = metro_js[0]
+    metro_legs = [l for l in first_metro['legs'] if l['mode'] == 'METRO']
+    assert any(len(l['coords']) > 5 for l in metro_legs), 'Metro leg should use curved track polyline, not straight 2-point line'
+    if first_metro.get('transfers', 0) >= 1:
+        assert len(first_metro.get('transfer_points') or []) >= 1

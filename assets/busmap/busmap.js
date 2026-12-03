@@ -54,14 +54,18 @@ const BUSMAP = (() => {
      paddings can exceed the viewport, and MapLibre answers that by zooming all
      the way out, so never claim more than 35% of the width per side. */
   function fitPad() {
-    if (window.innerWidth <= 700) return { top: 72, bottom: 340, left: 20, right: 20 };
+    if (window.innerWidth <= 700) {
+      const peek = document.body.classList.contains('pb-sheet-peek');
+      const bottomPad = peek ? Math.min(200, Math.round(window.innerHeight * 0.28)) : Math.min(340, Math.round(window.innerHeight * 0.44));
+      return { top: 72, bottom: bottomPad, left: 20, right: 20 };
+    }
     const cap = window.innerWidth * 0.36;
     const searching = document.body.classList.contains('search-open');
     const cardOpen = document.body.classList.contains('card-open');
     return {
-      top: 86,
-      bottom: 54,
-      left: Math.min(searching ? 426 : 64, cap),
+      top: 108,
+      bottom: 84,
+      left: Math.min(searching ? 464 : 64, cap),
       right: Math.min(cardOpen ? 464 : 80, cap),
     };
   }

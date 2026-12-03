@@ -121,9 +121,13 @@ function scaledRoutesOpacity(factor) {
   return base;
 }
 
+function hasActiveJourneyOverlay() {
+  return Boolean(window.__PUNE_FEATURES__ && window.__PUNE_FEATURES__.hasActiveJourney && window.__PUNE_FEATURES__.hasActiveJourney());
+}
+
 function animateRouteReveal(durationMs = 520) {
   if (routeRevealRaf) { cancelAnimationFrame(routeRevealRaf); routeRevealRaf = 0; }
-  if (!map || !map.getLayer('routes') || selectedRoute || (activeSel && activeSel.kind)) return;
+  if (!map || !map.getLayer('routes') || selectedRoute || (activeSel && activeSel.kind) || hasActiveJourneyOverlay()) return;
   const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (calm || !enabled.routes) {
     try { map.setPaintProperty('routes', 'line-opacity', defaultRoutesOpacity()); } catch (e) {}
@@ -132,7 +136,7 @@ function animateRouteReveal(durationMs = 520) {
   const t0 = performance.now();
   const step = ts => {
     routeRevealRaf = 0;
-    if (!map.getLayer('routes') || selectedRoute || (activeSel && activeSel.kind)) return;
+    if (!map.getLayer('routes') || selectedRoute || (activeSel && activeSel.kind) || hasActiveJourneyOverlay()) return;
     const u = Math.min(1, Math.max(0, (ts - t0) / durationMs));
     const eased = 1 - Math.pow(1 - u, 3);
     try {
@@ -565,11 +569,18 @@ function clearSelection() {
   activeSel = { kind: null, feats: [], many: false };
   if (map.getSource('sel')) map.getSource('sel').setData({ type: 'FeatureCollection', features: [] });
   selMarkers.forEach(m => m.remove()); selMarkers = [];
-  if (map.getLayer('routes')) map.setPaintProperty('routes', 'line-opacity', defaultRoutesOpacity());
+  if (selStopMarker) { selStopMarker.remove(); selStopMarker = null; }
+  if (map.getLayer('routes') && !hasActiveJourneyOverlay()) {
+    map.setPaintProperty('routes', 'line-opacity', defaultRoutesOpacity());
+  }
 }
 
 function selectRoute(name, workCode) {
   const e = ROUTE_IDX[name]; if (!e) return;
+  if (window.__PUNE_FEATURES__ && window.__PUNE_FEATURES__.clearJourneyLayers) {
+    window.__PUNE_FEATURES__.clearJourneyLayers({ keepRoutesDimmed: true });
+  }
+  if (selStopMarker) { selStopMarker.remove(); selStopMarker = null; }
   selectedRoute = name;
   const pick = workCode && e.works.find(x => x.properties.code === workCode);
   // another working's road comes with the full file: the main working now, this one when it lands
@@ -803,6 +814,9 @@ function toggleTimings(code) {
 }
 
 function openStop(f) {
+  if (window.__PUNE_FEATURES__ && window.__PUNE_FEATURES__.clearJourneyLayers) {
+    window.__PUNE_FEATURES__.clearJourneyLayers({ keepRoutesDimmed: true });
+  }
   if (selStopMarker) selStopMarker.remove();
   const c = f.geometry.coordinates;
   selStopMarker = new maplibregl.Marker({ element: pinEl('#f01b48', 1), anchor: 'bottom' }).setLngLat(c).addTo(map);
@@ -838,6 +852,9 @@ function openStop(f) {
 }
 
 function openRoad(c, names) {
+  if (window.__PUNE_FEATURES__ && window.__PUNE_FEATURES__.clearJourneyLayers) {
+    window.__PUNE_FEATURES__.clearJourneyLayers({ keepRoutesDimmed: true });
+  }
   if (selStopMarker) { selStopMarker.remove(); selStopMarker = null; }
   const rs = names.map(n => ROUTE_IDX[n]).filter(Boolean)
     .sort((a, b) => String(a.name).localeCompare(String(b.name), undefined, { numeric: true }));
@@ -861,6 +878,9 @@ function openRoad(c, names) {
 }
 
 function openTerminus(f) {
+  if (window.__PUNE_FEATURES__ && window.__PUNE_FEATURES__.clearJourneyLayers) {
+    window.__PUNE_FEATURES__.clearJourneyLayers({ keepRoutesDimmed: true });
+  }
   const c = f.geometry.coordinates, nm = f.properties['Name of th'] || 'Terminus';
   $('card-title').innerHTML = `<span class="ttl"><span>${nm}</span></span>`;
   $('card-sub').innerHTML = `Bus terminus &middot; ${f.properties.Ownership || ''}`;
@@ -941,6 +961,13 @@ window.__PUNE_APP__ = {
   replayRouteReveal: animateRouteReveal,
   selectRoute: (...a) => selectRoute(...a),
   openStop: (...a) => openStop(...a),
+  clearSelection: (...a) => clearSelection(...a),
+  hasActiveSelection: () => Boolean(selectedRoute || (activeSel && activeSel.feats && activeSel.feats.length)),
+  hideCardOnly: () => {
+    $('card').classList.remove('open');
+    document.body.classList.remove('card-open');
+    window.dispatchEvent(new Event('pune-layout-change'));
+  },
   showCard,
   closeCard,
   setSearch,
