@@ -69,6 +69,9 @@
   let liveFilterText = '';
   let activeJourneyData = null;
   let activePlaceWalkFeats = null;
+  let activeAutocomplete = null;
+  let plannerAcAbort = null;
+  let layoutAbort = null;
 
   const getMap = () => window.map || (window.__PUNE_APP__ && window.__PUNE_APP__.map);
 
@@ -226,19 +229,207 @@
     m.fitBounds(b, { padding: BUSMAP.fitPad(), maxZoom: 14.5, duration: 700 });
   }
 
-  /* ── AppHeader, BottomNavigation, Responsive Floating Metrics, Map Legend ── */
+  /* ── AppHeader, BottomNavigation, Keyboard & VisualViewport Controller, Autocomplete Portals ── */
   let layoutObsBound = false;
+  let layoutResizeObs = null;
+  let layoutMutObs = null;
   let layoutRaf = 0;
+  let kbBaselineVvh = 0;
+  let kbLastVw = 0;
+  let kbLastVh = 0;
+  let kbSawShrink = false;
+  let kbLastTextPointerAt = 0;
+  let kbDismissedEl = null;
+  let kbPrevOpen = false;
+
+  const isTextKeyboardInput = el => {
+    if (!el || !el.tagName) return false;
+    const tag = el.tagName.toUpperCase();
+    if (tag === 'TEXTAREA') return !el.readOnly && !el.disabled;
+    if (tag !== 'INPUT') return false;
+    const tp = (el.type || 'text').toLowerCase();
+    return !el.readOnly && !el.disabled && ['text', 'search', 'url', 'tel', 'email', 'password', 'number', ''].includes(tp);
+  };
+  const isLocationInput = el => Boolean(el && (el.id === 'jp-orig' || el.id === 'jp-dest'));
+
+  function getVisualMetrics() {
+    const vv = window.visualViewport;
+    const vw = vv ? Math.round(vv.width) : window.innerWidth;
+    const vh = vv ? vv.height : window.innerHeight;
+    const offsetTop = vv ? vv.offsetTop : 0;
+    const kbBottom = vv ? Math.max(0, Math.round(window.innerHeight - (vh + offsetTop))) : 0;
+    return { vv, vw, vh, offsetTop, kbBottom };
+  }
+
+  function ensureInputVisibleInPane(el) {
+    if (!el) return;
+    const pane = el.closest('.pb-pane');
+    const field = el.closest('.pb-loc-field') || el;
+    if (!pane || !field) return;
+    if (isLocationInput(el)) {
+      const stack = el.closest('.pb-loc-stack');
+      if (stack) {
+        const pr = pane.getBoundingClientRect();
+        const fr = (el.closest('.pb-loc-box') || field).getBoundingClientRect();
+        const padTop = 8;
+        const padBot = 10;
+        if (fr.top < pr.top + padTop) {
+          pane.scrollTop = Math.max(0, pane.scrollTop - (pr.top + padTop - fr.top));
+        } else if (fr.bottom > pr.bottom - padBot) {
+          pane.scrollTop += (fr.bottom - (pr.bottom - padBot));
+        }
+        return;
+      }
+    }
+    try { field.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (e) {}
+  }
+
+  function hideAutocomplete(listId) {
+    if (!listId) return;
+    const list = $(listId);
+    if (list) {
+      list.style.display = 'none';
+      list.classList.remove('pb-ac-above');
+    }
+    if (activeAutocomplete && activeAutocomplete.listId === listId) {
+      activeAutocomplete = null;
+    }
+  }
+
+  function hideAllAutocompletes() {
+    hideAutocomplete('jp-orig-ac');
+    hideAutocomplete('jp-dest-ac');
+  }
+
+  function positionActiveAutocomplete() {
+    if (!activeAutocomplete) return;
+    const { inId, listId } = activeAutocomplete;
+    const inp = $(inId);
+    const list = $(listId);
+    if (!inp || !list || list.style.display === 'none') return;
+    if (!document.body.classList.contains('search-open') || currentTab !== 'plan') {
+      hideAutocomplete(listId);
+      return;
+    }
+    const anchor = inp.closest('.pb-loc-box') || inp;
+    const r = anchor.getBoundingClientRect();
+    if (r.width < 40 || r.bottom <= 0) {
+      hideAutocomplete(listId);
+      return;
+    }
+
+    const { vh, offsetTop } = getVisualMetrics();
+    const vvTop = offsetTop;
+    const vvBottom = offsetTop + vh;
+    const isMob = window.innerWidth < 700;
+    const hdr = $('pb-header');
+    const hdrBottom = hdr ? Math.ceil(hdr.getBoundingClientRect().bottom) : 58;
+    const safeTop = isMob ? Math.max(vvTop + 8, hdrBottom + 6) : Math.max(vvTop + 10, 10);
+    const safeBottom = vvBottom - (isMob ? 8 : 12);
+
+    const spaceBelow = safeBottom - (r.bottom + 5);
+    const spaceAbove = (r.top - 5) - safeTop;
+    const placeAbove = spaceBelow < 136 && spaceAbove > spaceBelow;
+
+    const left = Math.max(8, Math.round(r.left));
+    const width = Math.max(180, Math.min(Math.round(r.width), Math.round(window.innerWidth - left - 8)));
+    list.style.left = `${left}px`;
+    list.style.width = `${width}px`;
+
+    if (placeAbove) {
+      const avail = Math.max(108, Math.min(260, Math.floor(spaceAbove)));
+      list.classList.add('pb-ac-above');
+      list.style.top = 'auto';
+      list.style.bottom = `${Math.max(8, Math.round(window.innerHeight - (r.top - 5)))}px`;
+      list.style.maxHeight = `${avail}px`;
+    } else {
+      const avail = Math.max(108, Math.min(280, Math.floor(spaceBelow)));
+      list.classList.remove('pb-ac-above');
+      list.style.bottom = 'auto';
+      list.style.top = `${Math.round(r.bottom + 5)}px`;
+      list.style.maxHeight = `${avail}px`;
+    }
+  }
+
   function syncLayoutMetrics() {
     const root = document.documentElement;
     const vw = window.innerWidth;
-    const vh = window.innerHeight;
+    const { vh, offsetTop, kbBottom } = getVisualMetrics();
     const isMob = vw < 700;
+    const isMobNav = vw < 900;
+
+    const activeEl = document.activeElement;
+    const inPanelFocus = isTextKeyboardInput(activeEl) && Boolean(activeEl.closest('#panel, #card'));
+
+    const widthChanged = Boolean(kbLastVw && Math.abs(vw - kbLastVw) > 60);
+    const expandedSignificantly = Boolean(kbLastVh && (vh - kbLastVh) > 120);
+
+    if (!kbLastVw || (widthChanged && !expandedSignificantly)) {
+      kbBaselineVvh = Math.max(vh, window.innerHeight);
+      kbSawShrink = false;
+    } else if (widthChanged && expandedSignificantly) {
+      kbBaselineVvh = Math.max(vh, window.innerHeight);
+    }
+    kbLastVw = vw;
+
+    const rawDrop = Math.max(kbBottom, Math.max(0, Math.round(kbBaselineVvh - vh)));
+
+    if (isMobNav) {
+      if (!inPanelFocus && rawDrop < 70) {
+        kbBaselineVvh = Math.max(kbBaselineVvh, vh, window.innerHeight);
+      }
+      if (kbSawShrink && (rawDrop <= 60 || expandedSignificantly)) {
+        // Android / mobile IME was explicitly closed while the input retained DOM focus
+        kbSawShrink = false;
+        if (inPanelFocus) {
+          kbDismissedEl = activeEl;
+          try { activeEl.blur(); } catch (e) {}
+          hideAllAutocompletes();
+        }
+      } else if (rawDrop > 110) {
+        kbSawShrink = true;
+        kbDismissedEl = null;
+      }
+    } else {
+      kbSawShrink = false;
+      kbDismissedEl = null;
+    }
+    kbLastVh = vh;
+
+    const nowActive = document.activeElement;
+    const locFocus = isLocationInput(nowActive) && nowActive !== kbDismissedEl;
+    const userTappedOther = isTextKeyboardInput(nowActive) && Boolean(nowActive.closest('#panel, #card')) && nowActive !== kbDismissedEl && (Date.now() - kbLastTextPointerAt < 950 || rawDrop > 100);
+    const kbOpen = Boolean(isMobNav && (rawDrop > 110 || locFocus || userTappedOther));
+
+    if (document.body.classList.contains('pb-kb-open') !== kbOpen) {
+      document.body.classList.toggle('pb-kb-open', kbOpen);
+    }
+    const locMobFocus = Boolean(isMobNav && kbOpen && isLocationInput(nowActive));
+    if (document.body.classList.contains('pb-loc-focus') !== locMobFocus) {
+      document.body.classList.toggle('pb-loc-focus', locMobFocus);
+    }
+
+    root.style.setProperty('--pb-vvh', `${Math.round(vh)}px`);
+    root.style.setProperty('--pb-vv-top', `${Math.round(offsetTop)}px`);
+    root.style.setProperty('--pb-kb-bottom', `${isMob && kbBottom > 50 ? kbBottom : 0}px`);
+
+    if (kbOpen && !kbPrevOpen) {
+      if ($('layer-menu')) $('layer-menu').classList.remove('open');
+      if ($('pb-layer-backdrop')) $('pb-layer-backdrop').classList.remove('open');
+      if ($('layers-btn')) {
+        $('layers-btn').classList.remove('on');
+        $('layers-btn').setAttribute('aria-expanded', 'false');
+      }
+      if ($('pb-map-info')) $('pb-map-info').classList.remove('open');
+      if ($('pb-info-btn')) $('pb-info-btn').setAttribute('aria-expanded', 'false');
+      ensureInputVisibleInPane(nowActive);
+    }
+    kbPrevOpen = kbOpen;
 
     const bnav = $('pb-bnav');
-    const bnavVis = bnav && getComputedStyle(bnav).display !== 'none' && getComputedStyle(bnav).visibility !== 'hidden';
+    const bnavVis = bnav && !kbOpen && getComputedStyle(bnav).display !== 'none' && getComputedStyle(bnav).visibility !== 'hidden';
     const bnavRect = bnavVis ? bnav.getBoundingClientRect() : null;
-    const navH = bnavRect && bnavRect.height > 1 ? Math.max(Math.ceil(bnavRect.height), Math.ceil(vh - bnavRect.top)) : 0;
+    const navH = bnavRect && bnavRect.height > 1 ? Math.max(Math.ceil(bnavRect.height), Math.ceil(window.innerHeight - bnavRect.top)) : 0;
     root.style.setProperty('--pb-nav-height', `${navH}px`);
     const hasBnav = navH > 0;
     if (document.body.classList.contains('pb-has-bnav') !== hasBnav) {
@@ -266,13 +457,13 @@
     const cardOpen = document.body.classList.contains('card-open') && card && card.classList.contains('open');
 
     if (isMob) {
-      const stripVis = strip && strip.classList.contains('show') && !panelOpen && !cardOpen;
+      const stripVis = strip && strip.classList.contains('show') && !panelOpen && !cardOpen && !kbOpen;
       const stripElTarget = stripVis ? (strip.querySelector('.key') || strip) : null;
       const stripRect = stripElTarget ? stripElTarget.getBoundingClientRect() : null;
       const stripH = stripRect && stripRect.height > 1 ? Math.ceil(stripRect.height + 10) : 0;
       root.style.setProperty('--pb-strip-h', `${stripH}px`);
 
-      const reopenVis = !panelOpen && !cardOpen && reopen;
+      const reopenVis = !panelOpen && !cardOpen && !kbOpen && reopen;
       const reopenRect = reopenVis ? reopen.getBoundingClientRect() : null;
       const reopenH = reopenRect && reopenRect.height > 1 ? Math.ceil(reopenRect.height + 10) : 0;
       root.style.setProperty('--pb-reopen-h', `${reopenH}px`);
@@ -283,7 +474,7 @@
       root.style.setProperty('--pb-sheet-h', `${sheetH}px`);
 
       let ctrlBrH = 0;
-      if (ctrlBr) {
+      if (ctrlBr && !kbOpen) {
         const children = [...ctrlBr.children].filter(el => getComputedStyle(el).display !== 'none' && el.getBoundingClientRect().height > 0);
         const natH = children.reduce((acc, el) => acc + el.getBoundingClientRect().height, 0) + Math.max(0, children.length - 1) * 8;
         ctrlBrH = Math.ceil(natH + 10);
@@ -292,6 +483,7 @@
       root.style.setProperty('--pb-ctrl-stack-h', `${Math.max(stripH + reopenH, ctrlBrH)}px`);
 
       const useTopLeft = Boolean(
+        !kbOpen &&
         sheetRect && sheetRect.height > 1 && ctrlBr &&
         (sheetRect.top - btnsBottom) < Math.max(ctrlBrH, 92) &&
         (sheetRect.top - hdrBottom) >= 64
@@ -312,27 +504,29 @@
       let deskLeft = 14;
       if (panelOpen) {
         const pr = panel.getBoundingClientRect();
-        if (pr.width > 10 && pr.bottom > vh - 135) {
+        if (pr.width > 10 && pr.bottom > window.innerHeight - 135) {
           deskLeft = Math.max(deskLeft, Math.ceil(pr.right + 14));
         }
       }
       let minRightLeft = vw - 14;
       if (ctrlBr) {
         const cr = ctrlBr.getBoundingClientRect();
-        if (cr.width > 1 && cr.bottom > vh - 150) minRightLeft = Math.min(minRightLeft, cr.left);
+        if (cr.width > 1 && cr.bottom > window.innerHeight - 150) minRightLeft = Math.min(minRightLeft, cr.left);
       }
       if (cardOpen) {
         const kr = card.getBoundingClientRect();
-        if (kr.width > 10 && kr.bottom > vh - 150) minRightLeft = Math.min(minRightLeft, kr.left);
+        if (kr.width > 10 && kr.bottom > window.innerHeight - 150) minRightLeft = Math.min(minRightLeft, kr.left);
       }
       if (trf && trf.classList.contains('show')) {
         const tr = trf.getBoundingClientRect();
-        if (tr.width > 10 && tr.bottom > vh - 210) minRightLeft = Math.min(minRightLeft, tr.left);
+        if (tr.width > 10 && tr.bottom > window.innerHeight - 210) minRightLeft = Math.min(minRightLeft, tr.left);
       }
       const deskRight = Math.max(72, Math.ceil(vw - minRightLeft + 14));
       root.style.setProperty('--pb-desk-left', `${deskLeft}px`);
       root.style.setProperty('--pb-desk-right', `${deskRight}px`);
     }
+
+    positionActiveAutocomplete();
   }
 
   function scheduleLayoutSync() {
@@ -346,33 +540,86 @@
   function bindLayoutObservers() {
     if (layoutObsBound) return;
     layoutObsBound = true;
-    window.addEventListener('resize', scheduleLayoutSync, { passive: true });
-    window.addEventListener('pune-layout-change', scheduleLayoutSync);
-    window.addEventListener('pune-live-update', scheduleLayoutSync);
-    window.addEventListener('pune-map-style-selected', scheduleLayoutSync);
+    if (layoutAbort) layoutAbort.abort();
+    layoutAbort = new AbortController();
+    const sig = layoutAbort.signal;
+
+    window.addEventListener('resize', scheduleLayoutSync, { passive: true, signal: sig });
+    window.addEventListener('pune-layout-change', scheduleLayoutSync, { signal: sig });
+    window.addEventListener('pune-live-update', scheduleLayoutSync, { signal: sig });
+    window.addEventListener('pune-map-style-selected', scheduleLayoutSync, { signal: sig });
     if (window.visualViewport) {
-      window.visualViewport.addEventListener('resize', scheduleLayoutSync, { passive: true });
+      window.visualViewport.addEventListener('resize', scheduleLayoutSync, { passive: true, signal: sig });
+      window.visualViewport.addEventListener('scroll', scheduleLayoutSync, { passive: true, signal: sig });
     }
+    document.addEventListener('pointerdown', ev => {
+      const inp = ev.target && ev.target.closest ? ev.target.closest('input, textarea') : null;
+      if (inp && isTextKeyboardInput(inp) && inp.closest('#panel, #card')) {
+        kbLastTextPointerAt = Date.now();
+        kbDismissedEl = null;
+      }
+    }, { capture: true, passive: true, signal: sig });
+    document.addEventListener('focusin', ev => {
+      if (isTextKeyboardInput(ev.target) && ev.target.closest('#panel, #card')) {
+        kbDismissedEl = null;
+        ensureInputVisibleInPane(ev.target);
+        scheduleLayoutSync();
+        setTimeout(scheduleLayoutSync, 140);
+        setTimeout(scheduleLayoutSync, 320);
+      }
+    }, { signal: sig });
+    document.addEventListener('focusout', ev => {
+      if (isTextKeyboardInput(ev.target)) {
+        setTimeout(scheduleLayoutSync, 90);
+        setTimeout(scheduleLayoutSync, 240);
+      }
+    }, { signal: sig });
+
+    const panel = $('panel');
+    if (panel) {
+      panel.addEventListener('transitionend', () => {
+        scheduleLayoutSync();
+      }, { signal: sig });
+    }
+    const bnavEl = $('pb-bnav');
+    if (bnavEl) {
+      bnavEl.addEventListener('transitionend', () => {
+        scheduleLayoutSync();
+      }, { passive: true, signal: sig });
+    }
+    const planPane = $('pb-plan-pane');
+    if (planPane) {
+      planPane.addEventListener('scroll', positionActiveAutocomplete, { passive: true, signal: sig });
+    }
+    window.addEventListener('pagehide', () => {
+      cancelAnimationFrame(layoutRaf);
+      if (layoutResizeObs) { layoutResizeObs.disconnect(); layoutResizeObs = null; }
+      if (layoutMutObs) { layoutMutObs.disconnect(); layoutMutObs = null; }
+      if (plannerAcAbort) { plannerAcAbort.abort(); plannerAcAbort = null; }
+      if (layoutAbort) { layoutAbort.abort(); layoutAbort = null; }
+      layoutObsBound = false;
+    }, { once: true });
+
     if (typeof ResizeObserver !== 'undefined') {
-      const ro = new ResizeObserver(scheduleLayoutSync);
+      layoutResizeObs = new ResizeObserver(scheduleLayoutSync);
       ['#pb-bnav', '#pb-header', '.mapbtns', '#pb-reopen-pill', '#lv-strip', '#panel', '#card', '#traffic-card', '.maplibregl-ctrl-bottom-right']
         .forEach(sel => {
           const el = document.querySelector(sel);
-          if (el) ro.observe(el);
+          if (el) layoutResizeObs.observe(el);
         });
     }
     if (typeof MutationObserver !== 'undefined') {
-      const mo = new MutationObserver(muts => {
+      layoutMutObs = new MutationObserver(muts => {
         if (muts.every(m => m.target === document.body && m.attributeName === 'class')) {
           scheduleLayoutSync();
         } else if (muts.some(m => m.target !== document.body)) {
           scheduleLayoutSync();
         }
       });
-      mo.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+      layoutMutObs.observe(document.body, { attributes: true, attributeFilter: ['class'] });
       ['#pb-bnav', '#lv-strip', '#card', '#traffic-card'].forEach(sel => {
         const el = document.querySelector(sel);
-        if (el) mo.observe(el, { attributes: true, attributeFilter: ['class', 'style'] });
+        if (el) layoutMutObs.observe(el, { attributes: true, attributeFilter: ['class', 'style'] });
       });
     }
   }
@@ -384,6 +631,10 @@
     if (window.__PUNE_APP__) window.__PUNE_APP__.setSearch(open);
     else document.body.classList.toggle('search-open', open);
     if (!open) {
+      hideAllAutocompletes();
+      if (document.activeElement && document.activeElement.closest && document.activeElement.closest('#panel')) {
+        try { document.activeElement.blur(); } catch (e) {}
+      }
       document.body.classList.remove('pb-sheet-peek');
       document.body.classList.remove('pb-sheet-full');
     }
@@ -608,6 +859,7 @@
   function setTab(tabName, opts = {}) {
     if (!SECTIONS.some(s => s.id === tabName)) tabName = 'plan';
     currentTab = tabName;
+    if (tabName !== 'plan') hideAllAutocompletes();
     if (tabName === 'saved' && opts.subtab) savedSubTab = opts.subtab;
 
     const panes = {
@@ -1019,12 +1271,10 @@
       `<div class="pb-loc-stack">` +
       `<div class="pb-loc-field"><div class="pb-loc-box"><span class="pb-loc-dot orig" aria-hidden="true"></span>` +
       `<div class="pb-loc-input-col"><label class="pb-loc-lbl" for="jp-orig">From</label><input id="jp-orig" class="pb-loc-in" placeholder="Stop, Metro, or landmark" autocomplete="off"></div>` +
-      `<button type="button" id="jp-loc" class="pb-in-btn" title="Use current GPS location" aria-label="Use my current location">${UI.iconSvg('gps', 14)}<span>Near me</span></button></div>` +
-      `<div id="jp-orig-ac" class="pb-aclist" style="display:none"></div></div>` +
+      `<button type="button" id="jp-loc" class="pb-in-btn" title="Use current GPS location" aria-label="Use my current location">${UI.iconSvg('gps', 14)}<span>Near me</span></button></div></div>` +
       `<button type="button" id="jp-swap" class="pb-swap-btn" title="Swap origin and destination" aria-label="Swap origin and destination">${UI.iconSvg('swap', 15)}</button>` +
       `<div class="pb-loc-field"><div class="pb-loc-box"><span class="pb-loc-dot dest" aria-hidden="true"></span>` +
-      `<div class="pb-loc-input-col"><label class="pb-loc-lbl" for="jp-dest">To</label><input id="jp-dest" class="pb-loc-in" placeholder="Where in Pune or PCMC?" autocomplete="off"></div></div>` +
-      `<div id="jp-dest-ac" class="pb-aclist" style="display:none"></div></div>` +
+      `<div class="pb-loc-input-col"><label class="pb-loc-lbl" for="jp-dest">To</label><input id="jp-dest" class="pb-loc-in" placeholder="Where in Pune or PCMC?" autocomplete="off"></div></div></div>` +
       `</div>` +
       `<div id="pb-modes-mount">${UI.renderModeSelector(selectedModes)}</div>` +
       `<div class="pb-pref-box" id="pb-pref-box">` +
@@ -1105,6 +1355,37 @@
       if (jpOrig && jpDest) runPlan();
     }));
 
+    const ensurePortalEl = (listId, label) => {
+      const old = $(listId);
+      if (old && old.parentNode) old.parentNode.removeChild(old);
+      const el = document.createElement('div');
+      el.id = listId;
+      el.className = 'pb-aclist';
+      el.setAttribute('role', 'listbox');
+      el.setAttribute('aria-label', label);
+      el.style.display = 'none';
+      document.body.appendChild(el);
+      return el;
+    };
+
+    const showPortalList = (inId, listId, html) => {
+      const inp = $(inId);
+      const list = $(listId);
+      if (!inp || !list) return;
+      hideAllAutocompletes();
+      list.innerHTML = html;
+      list.scrollTop = 0;
+      list.style.display = 'block';
+      activeAutocomplete = { inId, listId };
+      ensureInputVisibleInPane(inp);
+      positionActiveAutocomplete();
+      requestAnimationFrame(positionActiveAutocomplete);
+    };
+
+    if (plannerAcAbort) plannerAcAbort.abort();
+    plannerAcAbort = new AbortController();
+    const acSig = plannerAcAbort.signal;
+
     const showSuggestionsMenu = (inId, listId, setter) => {
       const list = $(listId);
       if (!list) return;
@@ -1114,69 +1395,120 @@
         ...POPULAR_PLACES.slice(0, 4).map(p => ({ ...p, _grp: 'Suggested Pune destinations' })),
       ];
       let curGrp = '';
-      list.style.display = 'block';
-      list.innerHTML = items.map((it, idx) => {
+      const html = items.map((it, idx) => {
         const hdr = it._grp !== curGrp ? `<div class="pb-ac-grp">${esc(it._grp)}</div>` : '';
         curGrp = it._grp;
-        return `${hdr}<div class="it" data-ac="${idx}"><span class="pb-badge place">${esc(it.kind || 'Place')}</span><span class="pb-ac-meta"><b>${esc(it.name)}</b><small>${esc(it.subtitle || '')}</small></span></div>`;
+        const isM = it.kind === 'Metro Station' || it.kind === 'Metro Terminus' || it.kind === 'Metro Interchange';
+        const badgeCls = isM ? (String(it.subtitle || '').includes('Purple') ? 'metro-purple' : 'metro-aqua') : (it.kind === 'Bus Stop' ? 'bus' : 'place');
+        return `${hdr}<div class="it" role="option" data-ac="${idx}"><span class="pb-badge ${badgeCls}">${esc(it.kind || 'Place')}</span><span class="pb-ac-meta"><b>${esc(it.name)}</b><small>${esc(it.subtitle || '')}</small></span></div>`;
       }).join('');
-      list.querySelectorAll('[data-ac]').forEach(el => el.addEventListener('click', () => {
+      showPortalList(inId, listId, html);
+      list.querySelectorAll('[data-ac]').forEach(el => el.addEventListener('click', ev => {
+        ev.stopPropagation();
         const pick = items[+el.dataset.ac];
+        if (!pick) return;
         setter(pick);
         $(inId).value = pick.name;
-        list.style.display = 'none';
+        hideAutocomplete(listId);
+        try { $(inId).blur(); } catch (e) {}
       }));
     };
 
-    const bindAC = (inId, listId, setter) => {
+    const bindAC = (inId, listId, setter, ariaLabel) => {
       let tm = null;
-      $(inId).addEventListener('focus', () => {
-        if (!$(inId).value.trim()) showSuggestionsMenu(inId, listId, setter);
-      });
-      $(inId).addEventListener('input', () => {
+      let listPointerAt = 0;
+      const list = ensurePortalEl(listId, ariaLabel);
+      const inp = $(inId);
+      if (!inp) return;
+
+      list.addEventListener('pointerdown', () => {
+        listPointerAt = Date.now();
+      }, { passive: true, signal: acSig });
+
+      inp.addEventListener('focus', () => {
+        kbDismissedEl = null;
+        ensureInputVisibleInPane(inp);
+        scheduleLayoutSync();
+        if (!inp.value.trim()) {
+          showSuggestionsMenu(inId, listId, setter);
+        } else if (inp.value.trim().length >= 2) {
+          inp.dispatchEvent(new Event('input'));
+        }
+      }, { signal: acSig });
+
+      inp.addEventListener('input', () => {
         setter(null);
-        const q = $(inId).value.trim();
+        const q = inp.value.trim();
         clearTimeout(tm);
         if (!q) { showSuggestionsMenu(inId, listId, setter); return; }
-        if (q.length < 2) { $(listId).style.display = 'none'; return; }
+        if (q.length < 2) { hideAutocomplete(listId); return; }
         tm = setTimeout(async () => {
-          const inp = $(inId);
-          if (!inp || document.activeElement !== inp) return;
+          const curInp = $(inId);
+          if (!curInp || document.activeElement !== curInp || curInp.value.trim() !== q) return;
           const r = await fetch(`api/geocoding/search?q=${encodeURIComponent(q)}&limit=6`).then(x => x.json()).catch(() => ({ results: [] }));
           if (!$(inId) || document.activeElement !== $(inId) || $(inId).value.trim() !== q) return;
-          const list = $(listId);
+          const portal = $(listId);
+          if (!portal) return;
           if (r && r.outside_service_area) {
-            list.style.display = 'block';
-            list.innerHTML = `<div class="it" style="cursor:default"><span class="pb-badge warn">Outside</span><span class="pb-ac-meta"><b>Outside Pune / PCMC</b><small>Only Pune &amp; Pimpri-Chinchwad locations are routed</small></span></div>`;
+            showPortalList(
+              inId,
+              listId,
+              `<div class="it" style="cursor:default"><span class="pb-badge warn">Outside</span><span class="pb-ac-meta"><b>Outside Pune / PCMC</b><small>Only Pune &amp; Pimpri-Chinchwad locations are routed</small></span></div>`
+            );
             return;
           }
-          if (!r.results || !r.results.length) { list.style.display = 'none'; return; }
-          list.style.display = 'block';
-          list.innerHTML = r.results.map((it, i) => {
+          if (!r.results || !r.results.length) { hideAutocomplete(listId); return; }
+          const html = r.results.map((it, i) => {
             const isM = it.kind === 'Metro Station';
             const cls = isM ? (String(it.subtitle || '').includes('Purple') ? 'metro-purple' : 'metro-aqua') : (it.kind === 'Bus Stop' ? 'bus' : 'place');
             const lbl = isM ? 'Metro' : (it.kind === 'Bus Stop' ? 'Stop' : 'Place');
-            return `<div class="it" data-ac="${i}"><span class="pb-badge ${cls}">${lbl}</span><span class="pb-ac-meta"><b>${esc(it.name)}</b><small>${esc(it.subtitle || '')}</small></span></div>`;
+            return `<div class="it" role="option" data-ac="${i}"><span class="pb-badge ${cls}">${lbl}</span><span class="pb-ac-meta"><b>${esc(it.name)}</b><small>${esc(it.subtitle || '')}</small></span></div>`;
           }).join('');
-          list.querySelectorAll('[data-ac]').forEach(el => el.addEventListener('click', () => {
+          showPortalList(inId, listId, html);
+          portal.querySelectorAll('[data-ac]').forEach(el => el.addEventListener('click', ev => {
+            ev.stopPropagation();
             const pick = r.results[+el.dataset.ac];
+            if (!pick) return;
             setter(pick);
             UI.storage.addRecentPlace(pick);
             $(inId).value = pick.name;
-            list.style.display = 'none';
+            hideAutocomplete(listId);
+            try { $(inId).blur(); } catch (e) {}
           }));
         }, 180);
-      });
-      document.addEventListener('click', ev => {
-        if (!ev.target.closest(`#${inId}`) && !ev.target.closest(`#${listId}`)) {
-          if ($(listId)) $(listId).style.display = 'none';
+      }, { signal: acSig });
+
+      inp.addEventListener('keydown', ev => {
+        if (ev.key === 'Escape') {
+          const portal = $(listId);
+          if (portal && portal.style.display !== 'none') {
+            ev.stopPropagation();
+          }
+          hideAutocomplete(listId);
+          try { inp.blur(); } catch (e) {}
         }
-      });
+      }, { signal: acSig });
+
+      inp.addEventListener('blur', () => {
+        clearTimeout(tm);
+        setTimeout(() => {
+          if (document.activeElement === inp) return;
+          if (Date.now() - listPointerAt < 280) return;
+          hideAutocomplete(listId);
+        }, 180);
+      }, { signal: acSig });
+
+      document.addEventListener('pointerdown', ev => {
+        if (!ev.target.closest(`#${inId}`) && !ev.target.closest(`#${listId}`)) {
+          hideAutocomplete(listId);
+        }
+      }, { passive: true, signal: acSig });
     };
-    bindAC('jp-orig', 'jp-orig-ac', v => { jpOrig = v; });
-    bindAC('jp-dest', 'jp-dest-ac', v => { jpDest = v; });
+    bindAC('jp-orig', 'jp-orig-ac', v => { jpOrig = v; }, 'Origin suggestions');
+    bindAC('jp-dest', 'jp-dest-ac', v => { jpDest = v; }, 'Destination suggestions');
 
     $('jp-swap').addEventListener('click', () => {
+      hideAllAutocompletes();
       const ov = $('jp-orig').value, dv = $('jp-dest').value;
       const oo = jpOrig, dd = jpDest;
       $('jp-orig').value = dv;
@@ -1267,8 +1599,7 @@
     if (document.activeElement && (document.activeElement.id === 'jp-orig' || document.activeElement.id === 'jp-dest')) {
       document.activeElement.blur();
     }
-    if ($('jp-orig-ac')) $('jp-orig-ac').style.display = 'none';
-    if ($('jp-dest-ac')) $('jp-dest-ac').style.display = 'none';
+    hideAllAutocompletes();
     const box = $('jp-results');
     box.innerHTML = UI.renderSkeletonList(3);
 
