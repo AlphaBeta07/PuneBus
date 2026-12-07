@@ -13,6 +13,7 @@ Supports genuine schedule-based 0, 1, and 2-transfer itineraries across:
 """
 from __future__ import annotations
 
+import bisect
 import collections
 import csv
 import datetime as dt
@@ -84,6 +85,18 @@ def _load_calendar_info(zip_path: str) -> Tuple[Dict[str, Tuple[int, ...]], Tupl
     return cal, (min_d, max_d)
 
 
+_RAPTOR_CACHE_LOCK = threading.Lock()
+_RAPTOR_GRAPH_CACHE: Dict[Tuple[Any, ...], Dict[str, Any]] = {}
+
+
+def _file_sig(path: str) -> Tuple[bool, float, int]:
+    try:
+        st = os.stat(path)
+        return (True, float(st.st_mtime), int(st.st_size))
+    except OSError:
+        return (False, 0.0, 0)
+
+
 class PuneGtfsRaptor:
     """In-memory multi-modal RAPTOR router lazily constructed from verified Pune GTFS data."""
 
@@ -105,13 +118,56 @@ class PuneGtfsRaptor:
         self.metro_calendar: Dict[str, Tuple[int, ...]] = {}
         self.calendar_window: Dict[str, Any] = {}
 
+    def _cache_key(self) -> Tuple[Any, ...]:
+        routes_p = os.path.join(self.root_dir, 'web', 'data', 'pmpml_routes.geojson')
+        if not os.path.exists(routes_p):
+            routes_p = os.path.join(self.root_dir, 'web', 'data', 'routes_lite.geojson')
+        return (
+            os.path.abspath(self.root_dir),
+            os.path.abspath(self.db_path),
+            _file_sig(self.db_path),
+            _file_sig(os.path.join(self.root_dir, 'data', 'bus.zip')),
+            _file_sig(os.path.join(self.root_dir, 'data', 'pune_metro_gtfs.zip')),
+            _file_sig(routes_p),
+            _file_sig(os.path.join(self.root_dir, 'web', 'data', 'metro_lines.geojson')),
+        )
+
     def ensure_built(self) -> None:
         if self._built:
             return
         with self._build_lock:
             if self._built:
                 return
+            key = self._cache_key()
+            with _RAPTOR_CACHE_LOCK:
+                cached = _RAPTOR_GRAPH_CACHE.get(key)
+            if cached is not None:
+                self.stops = cached['stops']
+                self.grid = cached['grid']
+                self.footpaths = cached['footpaths']
+                self.patterns = cached['patterns']
+                self.stop_routes = cached['stop_routes']
+                self.bus_geoms = cached['bus_geoms']
+                self.metro_geoms = cached['metro_geoms']
+                self.bus_calendar = cached['bus_calendar']
+                self.metro_calendar = cached['metro_calendar']
+                self.calendar_window = cached['calendar_window']
+                self._built = True
+                return
             self._load_all()
+            with _RAPTOR_CACHE_LOCK:
+                _RAPTOR_GRAPH_CACHE[key] = {
+                    'stops': self.stops,
+                    'grid': self.grid,
+                    'footpaths': self.footpaths,
+                    'patterns': self.patterns,
+                    'stop_routes': self.stop_routes,
+                    'bus_geoms': self.bus_geoms,
+                    'metro_geoms': self.metro_geoms,
+                    'bus_calendar': self.bus_calendar,
+                    'metro_calendar': self.metro_calendar,
+                    'calendar_window': self.calendar_window,
+                }
             self._built = True
 
     def _grid_cell(self, lat: float, lon: float) -> Tuple[int, int]:
@@ -130,7 +186,8 @@ class PuneGtfsRaptor:
             if not os.path.exists(p):
                 continue
             try:
-                gj = json.load(open(p, encoding='utf-8'))
+                with open(p, encoding='utf-8') as fh:
+                    gj = json.load(fh)
                 for feat in gj.get('features') or []:
                     props = feat.get('properties') or {}
                     geom = feat.get('geometry') or {}
@@ -150,7 +207,8 @@ class PuneGtfsRaptor:
         ml_path = os.path.join(self.root_dir, 'web', 'data', 'metro_lines.geojson')
         if os.path.exists(ml_path):
             try:
-                gj = json.load(open(ml_path, encoding='utf-8'))
+                with open(ml_path, encoding='utf-8') as fh:
+                    gj = json.load(fh)
                 for feat in gj.get('features') or []:
                     props = feat.get('properties') or {}
                     geom = feat.get('geometry') or {}
@@ -365,6 +423,18 @@ class PuneGtfsRaptor:
                 other = [x for x in self.footpaths[sid] if not x[3] and x[0] not in metro_sids][:18]
                 self.footpaths[sid] = explicit + other
 
+        # 5. Precompute per-stop departure arrays for O(log T) binary-search trip lookup
+        for pat in self.patterns:
+            trips = pat['trips']
+            cols: List[Tuple[Tuple[int, ...], Tuple[Tuple[str, Tuple[int, ...], Tuple[int, ...]], ...]]] = []
+            for pos in range(len(pat['stops'])):
+                paired = sorted(
+                    ((t[1][pos], idx, t) for idx, t in enumerate(trips)),
+                    key=lambda item: (item[0], item[1]),
+                )
+                cols.append((tuple(item[0] for item in paired), tuple(item[2] for item in paired)))
+            pat['dep_cols'] = cols
+
     def nearby_graph_stops(
         self,
         lat: float,
@@ -430,6 +500,13 @@ class PuneGtfsRaptor:
     ) -> Optional[Tuple[str, Tuple[int, ...], Tuple[int, ...]]]:
         """Find earliest chronological trip on pattern departing `stop_pos` within `[min_dep_sec, min_dep_sec + max_wait_sec]`."""
         cutoff = min_dep_sec + max_wait_sec
+        dep_cols = pat.get('dep_cols')
+        if dep_cols is not None and 0 <= stop_pos < len(dep_cols):
+            deps, ordered_trips = dep_cols[stop_pos]
+            idx = bisect.bisect_left(deps, min_dep_sec)
+            if idx < len(deps) and deps[idx] <= cutoff:
+                return ordered_trips[idx]
+            return None
         for trip in pat['trips']:
             dep = trip[1][stop_pos]
             if dep >= min_dep_sec:

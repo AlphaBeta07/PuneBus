@@ -974,8 +974,17 @@
 
   function addLayers() {
     if (map.getLayer('live-gl')) return;
-    map.addLayer(glLayer);
-    if (FX) FX.add('live-gl');
+    const retry = () => { if (on && !map.getLayer('live-gl')) addLayers(); };
+    if (!map.getStyle() && !map.getSource('routes')) {
+      map.once('styledata', retry);
+      return;
+    }
+    try {
+      map.addLayer(glLayer);
+      if (FX) FX.add('live-gl');
+    } catch (e) {
+      map.once('styledata', retry);
+    }
   }
   // clicks: the nearest drawn bus within reach of the tap
   function busAt(p) {
@@ -1056,7 +1065,8 @@
   }
   function ensureStops() {
     if (ROUTE_STOPS !== undefined) return Promise.resolve();
-    return dataJoin('route_stops.json').then(j => { if (ROUTE_STOPS === undefined) ROUTE_STOPS = j; })
+    const loader = window.__loadRouteStops ? window.__loadRouteStops() : dataJoin('route_stops.json');
+    return loader.then(j => { if (ROUTE_STOPS === undefined) ROUTE_STOPS = j; })
       .catch(() => {});
   }
   function start() {
@@ -1249,7 +1259,7 @@
     saveFilt(); pill(); update();
     if (cardStop) paintStopArrivals();
   });
-  setInterval(() => on && pill(), 15000);
+  const pillT = setInterval(() => on && pill(), 15000);
   window.addEventListener('resize', () => on && pill());
 
   /* ── cards ── */
@@ -1546,7 +1556,7 @@
     }
     if (scroll) { const n = rail.querySelector('li.next'); if (n) setTimeout(() => n.scrollIntoView({ block: 'center', behavior: 'smooth' }), 120); }
   }
-  setInterval(() => { if (cardBus && !document.hidden) railProgress(false); }, 5000);
+  const railT = setInterval(() => { if (cardBus && !document.hidden) railProgress(false); }, 5000);
 
   // which route-stop entries sit at this physical stop (stops are merged by location on the map)
   let STOP_GRID = null;
@@ -1896,6 +1906,8 @@
     clearInterval(pollT); pollT = null;
     clearInterval(watchT);
     clearInterval(miniT);
+    clearInterval(pillT);
+    clearInterval(railT);
     if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
     running = false;
     introActive = false;
@@ -1914,6 +1926,16 @@
     map.triggerRepaint();
   });
 
-  const boot = () => { if (on) start(); else pill(); };
-  if (map.loaded() && map.getSource('routes')) boot(); else map.once('idle', boot);
+  let booted = false;
+  const boot = () => {
+    if (booted) return;
+    booted = true;
+    if (on) start(); else pill();
+  };
+  if (map.getSource('routes') || map.isStyleLoaded()) boot();
+  else {
+    window.addEventListener('pune-map-style-ready', boot, { once: true });
+    map.once('idle', boot);
+    setTimeout(boot, 1800);
+  }
 })();

@@ -227,7 +227,8 @@ class PuneJourneyAssistant:
         inc_path = os.path.join(self.live_dir, "incidents.json")
         if os.path.exists(inc_path):
             try:
-                gj = json.load(open(inc_path, encoding="utf-8"))
+                with open(inc_path, encoding="utf-8") as fh:
+                    gj = json.load(fh)
                 for feat in (gj.get("features") or [])[:12]:
                     p = feat.get("properties") or {}
                     alerts.append({
@@ -283,6 +284,10 @@ class PuneJourneyAssistant:
     def _check_rate_limit(self, client_ip: str) -> None:
         now = time.time()
         with self._lock:
+            if len(self._rate_hits) > 256:
+                stale_ips = [ip_k for ip_k, dq in self._rate_hits.items() if not dq or now - dq[-1] > 60]
+                for ip_k in stale_ips:
+                    self._rate_hits.pop(ip_k, None)
             q = self._rate_hits[client_ip]
             while q and now - q[0] > 60:
                 q.popleft()
@@ -381,10 +386,42 @@ class PuneJourneyAssistant:
         orig_place = sess.get("origin") if intent.is_follow_up else None
         dest_place = sess.get("destination") if intent.is_follow_up else None
 
-        if intent.origin_text:
+        orig_raw_l = (intent.origin_text or "").strip().lower()
+        wants_gps_orig = orig_raw_l in ("my location", "my current location", "current location", "here", "near me")
+
+        if wants_gps_orig or (not intent.origin_text and not orig_place):
+            if user_location and user_location.get("lat") is not None and user_location.get("lon") is not None:
+                u_lat = float(user_location["lat"])
+                u_lon = float(user_location["lon"])
+                if not (18.0 <= u_lat <= 19.0 and 73.3 <= u_lon <= 74.6):
+                    return {
+                        "conversation_id": cid,
+                        "ai_status": "gemini" if parse_meta.get("ok") else "fallback_deterministic",
+                        "model": parse_meta.get("model"),
+                        "clarification_needed": "Your current GPS location is outside the Pune / PCMC service area. Please enter a Pune origin such as Swargate or Pune Railway Station.",
+                        "parsed_intent": intent.model_dump(),
+                        "origin": None,
+                        "destination": None,
+                        "live_status": live_st,
+                        "journeys": [],
+                        "recommendation": None,
+                    }
+                orig_place = {"name": "My Current Location", "lat": u_lat, "lon": u_lon, "kind": "GPS"}
+            elif wants_gps_orig:
+                return {
+                    "conversation_id": cid,
+                    "ai_status": "gemini" if parse_meta.get("ok") else "fallback_deterministic",
+                    "model": parse_meta.get("model"),
+                    "clarification_needed": "Location access is not available for your current position. Please allow GPS or enter a Pune origin such as Swargate or Pune Railway Station.",
+                    "parsed_intent": intent.model_dump(),
+                    "origin": None,
+                    "destination": None,
+                    "live_status": live_st,
+                    "journeys": [],
+                    "recommendation": None,
+                }
+        elif intent.origin_text:
             orig_place = self.resolve_location(intent.origin_text) or orig_place
-        elif user_location and user_location.get("lat") and user_location.get("lon") and not orig_place:
-            orig_place = {"name": "My Current Location", "lat": float(user_location["lat"]), "lon": float(user_location["lon"]), "kind": "GPS"}
 
         if intent.destination_text:
             dest_place = self.resolve_location(intent.destination_text) or dest_place

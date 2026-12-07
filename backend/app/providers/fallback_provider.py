@@ -33,7 +33,8 @@ class FallbackProvider(BaseLiveProvider):
             self.last_error = "No verified local snapshot cached"
             return None
         try:
-            data = json.load(open(self.vehicles_json_path, encoding="utf-8"))
+            with open(self.vehicles_json_path, encoding="utf-8") as fh:
+                data = json.load(fh)
         except Exception as exc:
             self.active = False
             self.last_error = f"Cache read error: {exc}"

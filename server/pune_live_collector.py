@@ -88,7 +88,8 @@ class PuneRouteMatcher:
         rs_p = os.path.join(data_dir, "route_stops.json")
         sd_p = os.path.join(data_dir, "stop_dist.json")
         if os.path.exists(rs_p):
-            self.route_stops = json.load(open(rs_p, encoding="utf-8"))
+            with open(rs_p, encoding="utf-8") as fh:
+                self.route_stops = json.load(fh)
             for code, entry in self.route_stops.items():
                 sn = str(entry.get("sn") or "").strip().upper()
                 self.by_sn[sn].append(code)
@@ -99,7 +100,8 @@ class PuneRouteMatcher:
                 self.ids[code] = [str(s[0]) for s in stops]
                 self.ll[code] = [(float(s[2]), float(s[3])) for s in stops]
         if os.path.exists(sd_p):
-            self.stop_dist = json.load(open(sd_p, encoding="utf-8"))
+            with open(sd_p, encoding="utf-8") as fh:
+                self.stop_dist = json.load(fh)
 
         # Load core GTFS zip directly for trip_id + calendar validation
         zpath = gtfs_zip_path or os.path.join(os.path.dirname(data_dir.rstrip("/\\")), "..", "data", "bus.zip")
@@ -441,7 +443,8 @@ class PuneLiveCollector:
         vp = os.path.join(self.live_dir, "vehicles.json")
         if os.path.exists(vp):
             try:
-                return json.load(open(vp, encoding="utf-8"))
+                with open(vp, encoding="utf-8") as fh:
+                    return json.load(fh)
             except Exception:
                 return None
         return None
@@ -676,6 +679,12 @@ class PuneLiveCollector:
             unknown_count, matched_live, rendered_count, rejected_bbox, rejected_stale, rejected_parse, feed_age_s,
         )
 
+        if len(self.last_obs) > 2500:
+            obs_cutoff = int(now) - 6 * 3600
+            stale_regs = [reg for reg, tup in self.last_obs.items() if tup[1] < obs_cutoff]
+            for reg in stale_regs:
+                self.last_obs.pop(reg, None)
+
         snap = {
             "t": max_fix_ts if active_rows else int(now),
             "upstream_t": max_fix_ts,
@@ -718,12 +727,25 @@ class PuneLiveCollector:
         return snap
 
     def _append_archive(self, obs_records: List[dict], speed_records: List[dict]) -> None:
-        day = dt.datetime.now(IST).strftime("%Y-%m-%d")
+        today = dt.datetime.now(IST).date()
+        day = today.strftime("%Y-%m-%d")
         for name, recs in (("obs", obs_records), ("speed", speed_records)):
             if recs:
                 p = os.path.join(self.archive_dir, f"{name}-{day}.jsonl")
                 with open(p, "a", encoding="utf-8") as fh:
                     fh.write("".join(json.dumps(r, separators=(",", ":")) + "\n" for r in recs))
+        cutoff_day = (today - dt.timedelta(days=14)).strftime("%Y-%m-%d")
+        try:
+            for fname in os.listdir(self.archive_dir):
+                if fname.endswith(".jsonl") and (fname.startswith("obs-") or fname.startswith("speed-")):
+                    fday = fname.split("-", 1)[1].split(".", 1)[0]
+                    if len(fday) == 10 and fday < cutoff_day:
+                        try:
+                            os.remove(os.path.join(self.archive_dir, fname))
+                        except OSError:
+                            pass
+        except OSError:
+            pass
 
     def poll_once(self, force: bool = False) -> Dict[str, Any]:
         with self._poll_lock:
@@ -747,6 +769,7 @@ class PuneLiveCollector:
                 )
                 return snap
 
+            stale_candidate: Optional[Dict[str, Any]] = None
             for prov in self.providers:
                 if not prov.is_configured():
                     continue
@@ -770,6 +793,13 @@ class PuneLiveCollector:
                     self.last_poll_at = time.time()
                     if self.last_status["status"] in ("online", "partial", "delayed"):
                         return snap
+                    if self.last_status["status"] == "stale" and stale_candidate is None:
+                        stale_candidate = {
+                            "snap": snap,
+                            "status": dict(self.last_status),
+                            "stale_rows": list(self._last_stale_rows),
+                            "stale_objs": list(self._last_stale_objects),
+                        }
                     # Keep stale/offline result cleanly if no alternative configured provider remains
                     if not any(p is not prov and p.is_configured() for p in self.providers):
                         return snap
@@ -780,6 +810,17 @@ class PuneLiveCollector:
                 res = self._normalize_and_enrich(fb, self.fallback_provider.name, write_disk=False)
                 self.last_poll_at = time.time()
                 return res
+
+            # If an earlier configured provider returned an honest stale feed, restore it rather than claiming offline
+            if stale_candidate is not None:
+                snap = stale_candidate["snap"]
+                self.last_snap = snap
+                self.last_status = stale_candidate["status"]
+                self._last_stale_rows = stale_candidate["stale_rows"]
+                self._last_stale_objects = stale_candidate["stale_objs"]
+                self._write_atomic("vehicles.json", {k: v for k, v in snap.items() if k != "vehicles"})
+                self.last_poll_at = time.time()
+                return snap
 
             # Preserve last known upstream error / timestamp when offline
             self._last_stale_rows = []

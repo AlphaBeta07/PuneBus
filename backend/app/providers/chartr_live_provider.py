@@ -12,6 +12,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 from backend.app.providers.base_provider import (
     BaseLiveProvider,
+    FRESH_FEED_S,
     VehicleObservation,
     classify_timestamp_freshness,
     parse_epoch_seconds,
@@ -217,8 +218,14 @@ class ChartrLiveProvider(BaseLiveProvider):
         self.last_raw_count = len(records)
         self.last_parse_errors = parse_errors
         self.last_updated_epoch = max_fix_ts
-        self.active = len(observations) > 0
-        self.last_error = None if self.active else "chartr_live_web returned 0 valid vehicle records"
+        age_s = (now - max_fix_ts) if max_fix_ts > 0 else None
+        self.active = bool(observations) and age_s is not None and age_s <= FRESH_FEED_S
+        if not observations:
+            self.last_error = "chartr_live_web returned 0 valid vehicle records"
+        elif age_s is None or age_s > FRESH_FEED_S:
+            self.last_error = f"chartr_live_web feed aged ({age_s}s > {FRESH_FEED_S}s)" if age_s is not None else "chartr_live_web missing vehicle fix timestamps"
+        else:
+            self.last_error = None
 
         logger.info(
             "chartr_live_web status=%s received=%d normalized=%d parse_errs=%d max_fix_ts=%d",

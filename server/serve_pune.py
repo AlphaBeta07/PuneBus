@@ -20,12 +20,14 @@ import datetime as dt
 import hashlib
 import json
 import logging
+import math
 import os
 import secrets
 import sqlite3
 import sys
 import threading
 import time
+import urllib.parse
 from contextlib import asynccontextmanager
 from typing import Any, Dict, List, Optional
 
@@ -56,6 +58,7 @@ from backend.app.ai.gemini_client import GeminiClient  # noqa: E402
 from backend.app.ai.journey_assistant import PuneJourneyAssistant  # noqa: E402
 
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
+LOGGER = logging.getLogger('punebus.server')
 REPORT_KINDS = {
     'seats': {'free': ['many', 'some', 'few'], 'standing': ['some', 'crowded', 'packed'], 'full': ['boarded', 'squeezed', 'left_behind']},
     'timing': {'on_time': [''], 'late': ['lt5', '5_15', '15_30', 'gt30'], 'early': ['lt5', '5_15', 'gt15'], 'no_show': ['15', '30', '60'], 'skipped': ['did_not_stop', 'full']},
@@ -98,6 +101,13 @@ class AiChatReq(BaseModel):
     query: str
     conversation_id: Optional[str] = None
     user_location: Optional[CoordPt] = None
+
+
+def _validate_coord(lat: float, lon: float, label: str = 'coordinates') -> None:
+    if not (math.isfinite(lat) and math.isfinite(lon)):
+        raise HTTPException(status_code=400, detail=f'Invalid non-finite {label}')
+    if lat < -90.0 or lat > 90.0 or lon < -180.0 or lon > 180.0:
+        raise HTTPException(status_code=400, detail=f'Out-of-range {label}')
 
 
 class _HealthAccessLogFilter(logging.Filter):
@@ -155,16 +165,25 @@ def create_app(offline_mode: Optional[bool] = None, enable_bg_poll: bool = True)
     def bg_loop() -> None:
         speed_tick = 0
         # Populate initial live feed asynchronously so container health checks never block on cold start
-        collector.poll_once(force=True)
+        try:
+            collector.poll_once(force=True)
+        except Exception as exc:
+            LOGGER.warning('Initial live poll failed: %s', exc)
         while not stop_event.wait(25.0):
-            collector.poll_once(force=False)
+            try:
+                collector.poll_once(force=False)
+            except Exception as exc:
+                LOGGER.warning('Background live poll failed: %s', exc)
             speed_tick += 1
             if speed_tick % 10 == 0:
-                pune_live_speeds.rebuild_speeds(
-                    ARCHIVE_DIR,
-                    os.path.join(DATA_DIR, 'route_stops.json'),
-                    os.path.join(LIVE_DIR, 'speeds.json'),
-                )
+                try:
+                    pune_live_speeds.rebuild_speeds(
+                        ARCHIVE_DIR,
+                        os.path.join(DATA_DIR, 'route_stops.json'),
+                        os.path.join(LIVE_DIR, 'speeds.json'),
+                    )
+                except Exception as exc:
+                    LOGGER.warning('Live speed rebuild failed: %s', exc)
 
     @asynccontextmanager
     async def lifespan(_app: FastAPI):
@@ -181,10 +200,12 @@ def create_app(offline_mode: Optional[bool] = None, enable_bg_poll: bool = True)
         if th is not None:
             th.join(timeout=2.0)
 
+    raw_origins = (os.getenv('PUNEBUS_ALLOWED_ORIGINS') or '*').strip()
+    allowed_origins = [o.strip() for o in raw_origins.split(',') if o.strip()] or ['*']
     app = FastAPI(title='PuneBus Adapted API', version='1.0.0', lifespan=lifespan)
     app.add_middleware(
         CORSMiddleware,
-        allow_origins=['*'],
+        allow_origins=allowed_origins,
         allow_methods=['GET', 'POST', 'HEAD', 'OPTIONS'],
         allow_headers=['*'],
     )
@@ -291,6 +312,10 @@ def create_app(offline_mode: Optional[bool] = None, enable_bg_poll: bool = True)
         ip = req.client.host if req.client else '127.0.0.1'
         now = time.time()
         with lock:
+            if len(rate_hits) > 256:
+                stale_ips = [ip_k for ip_k, dq in rate_hits.items() if not dq or now - dq[-1] > 3600]
+                for ip_k in stale_ips:
+                    rate_hits.pop(ip_k, None)
             q = rate_hits[ip]
             while q and now - q[0] > 3600:
                 q.popleft()
@@ -339,7 +364,8 @@ def create_app(offline_mode: Optional[bool] = None, enable_bg_poll: bool = True)
     def fares_overview():
         p = os.path.join(DATA_DIR, 'pmpml_fares_official.json')
         if os.path.exists(p):
-            j = json.load(open(p, encoding='utf-8'))
+            with open(p, encoding='utf-8') as fh:
+                j = json.load(fh)
             return {k: v for k, v in j.items() if k != 'routes'}
         return {
             'agency': 'PMPML', 'version': pune_fares.RULE_VERSION,
@@ -419,10 +445,13 @@ def create_app(offline_mode: Optional[bool] = None, enable_bg_poll: bool = True)
 
     @app.get('/api/places/nearby-stops')
     def nearby_stops(lat: float, lon: float, limit: int = Query(8, ge=1, le=20)):
+        _validate_coord(lat, lon, 'query coordinates')
         return places.nearby_stops(lat, lon, limit=limit)
 
     @app.post('/api/journey/plan')
     def journey_plan(req: JourneyPlanReq):
+        _validate_coord(req.origin.lat, req.origin.lon, 'origin coordinates')
+        _validate_coord(req.destination.lat, req.destination.lon, 'destination coordinates')
         return places.plan_journey(
             orig_lat=req.origin.lat, orig_lon=req.origin.lon,
             dest_lat=req.destination.lat, dest_lon=req.destination.lon,
@@ -477,6 +506,8 @@ def create_app(offline_mode: Optional[bool] = None, enable_bg_poll: bool = True)
     @app.post('/api/ai/chat')
     def ai_chat(req: AiChatReq, request: Request):
         ip = request.client.host if request.client else '127.0.0.1'
+        if req.user_location:
+            _validate_coord(req.user_location.lat, req.user_location.lon, 'user_location coordinates')
         uloc = {'lat': req.user_location.lat, 'lon': req.user_location.lon} if req.user_location else None
         try:
             res = ai_assistant.handle_chat(
@@ -493,6 +524,8 @@ def create_app(offline_mode: Optional[bool] = None, enable_bg_poll: bool = True)
 
     @app.get('/api/walk/route')
     def walk_route(from_lat: float, from_lon: float, to_lat: float, to_lon: float):
+        _validate_coord(from_lat, from_lon, 'origin coordinates')
+        _validate_coord(to_lat, to_lon, 'destination coordinates')
         return places.walk_info(from_lat, from_lon, to_lat, to_lon)
 
     # ── Backend-Safe Map Style, Satellite & Traffic Provider Configuration ──
@@ -507,7 +540,8 @@ def create_app(offline_mode: Optional[bool] = None, enable_bg_poll: bool = True)
         speeds_meta: Dict[str, Any] = {'available': False, 'source': None, 'age_seconds': None, 'live_segments': 0, 'historical_segments': 0, 'city_median_kmh': None}
         if os.path.exists(speeds_path):
             try:
-                sp = json.load(open(speeds_path, encoding='utf-8'))
+                with open(speeds_path, encoding='utf-8') as fh:
+                    sp = json.load(fh)
                 st = int(sp.get('t') or 0)
                 age_s = max(0, int(time.time() - st)) if st else None
                 segs = (sp.get('s') or {}).values()
@@ -555,10 +589,13 @@ def create_app(offline_mode: Optional[bool] = None, enable_bg_poll: bool = True)
     def map_traffic_status():
         return JSONResponse(_traffic_summary(), headers={'cache-control': 'no-store'})
 
+    def _validate_tile_xyz(z: int, x: int, y: int) -> None:
+        if z < 0 or z > 20 or x < 0 or y < 0 or x >= (1 << z) or y >= (1 << z):
+            raise HTTPException(status_code=400, detail='Invalid tile coordinates')
+
     def _proxy_tile(url_template: str, z: int, x: int, y: int) -> Response:
         import urllib.request
-        if z < 0 or z > 20 or x < 0 or y < 0:
-            raise HTTPException(status_code=400, detail='Invalid tile coordinates')
+        _validate_tile_xyz(z, x, y)
         target = url_template.format(z=z, x=x, y=y)
         try:
             req = urllib.request.Request(target, headers={'User-Agent': 'PuneBus/1.0'})
@@ -570,6 +607,7 @@ def create_app(offline_mode: Optional[bool] = None, enable_bg_poll: bool = True)
 
     @app.get('/api/tiles/satellite/{z}/{x}/{y}')
     def proxy_satellite_tile(z: int, x: int, y: int):
+        _validate_tile_xyz(z, x, y)
         mt_key = (os.getenv('MAPTILER_API_KEY') or '').strip()
         sat_env = (os.getenv('SATELLITE_TILE_URL') or '').strip()
         if mt_key:
@@ -580,10 +618,14 @@ def create_app(offline_mode: Optional[bool] = None, enable_bg_poll: bool = True)
 
     @app.get('/api/tiles/traffic/{z}/{x}/{y}')
     def proxy_traffic_tile(z: int, x: int, y: int):
+        _validate_tile_xyz(z, x, y)
         tomtom_key = (os.getenv('TOMTOM_API_KEY') or '').strip()
+        here_key = (os.getenv('HERE_API_KEY') or '').strip()
         custom_tf = (os.getenv('TRAFFIC_FLOW_TILE_URL') or '').strip()
         if tomtom_key:
             return _proxy_tile(f'https://api.tomtom.com/traffic/map/4/tile/flow/relative0/{{z}}/{{x}}/{{y}}.png?key={tomtom_key}', z, x, y)
+        if here_key:
+            return _proxy_tile(f'https://traffic.maps.hereapi.com/v3/flow/mc/{{z}}/{{x}}/{{y}}/png8?apiKey={here_key}', z, x, y)
         if custom_tf:
             return _proxy_tile(custom_tf, z, x, y)
         raise HTTPException(status_code=404, detail='No live road traffic provider configured')
@@ -591,16 +633,23 @@ def create_app(offline_mode: Optional[bool] = None, enable_bg_poll: bool = True)
     # ── Share / Deep-link helpers ──
     @app.get('/r/{sn}')
     def deep_route(sn: str, w: Optional[str] = None):
-        return RedirectResponse(url=f'/?route={sn}' + (f'&w={w}' if w else ''))
+        q_sn = urllib.parse.quote(sn, safe='')
+        q_w = urllib.parse.quote(w, safe='') if w else ''
+        return RedirectResponse(url=f'/?route={q_sn}' + (f'&w={q_w}' if q_w else ''))
 
     @app.get('/s/{coord}')
     def deep_stop(coord: str):
-        return RedirectResponse(url=f'/?stop={coord}')
+        return RedirectResponse(url=f'/?stop={urllib.parse.quote(coord, safe="")}')
 
     @app.get('/b/{reg}')
     @app.get('/pune-bus/{reg}')
     def deep_bus(reg: str):
-        return RedirectResponse(url=f'/?pune-bus={reg}')
+        return RedirectResponse(url=f'/?pune-bus={urllib.parse.quote(reg, safe="")}')
+
+    @app.get('/db')
+    @app.get('/db/')
+    def db_redirect():
+        return RedirectResponse(url='/#live', status_code=307)
 
     # Static mounts preserving mtc-bus-map's `../assets/busmap/` and `/` = `web/`
     app.mount('/assets', StaticFiles(directory=ASSETS_DIR), name='assets')

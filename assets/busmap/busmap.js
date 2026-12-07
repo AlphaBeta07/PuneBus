@@ -235,16 +235,24 @@ const BUSMAP = (() => {
       });
       map.on('pitchend', sync); sync();
     }
-    let locMarker = null;
+    let locMarker = null, locToastT = null;
+    const showToast = msg => {
+      let t = $('lv-toast');
+      if (!t) { t = document.createElement('div'); t.id = 'lv-toast'; document.body.appendChild(t); }
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(locToastT);
+      locToastT = setTimeout(() => t.classList.remove('show'), 2800);
+    };
     if ($('loc-btn')) $('loc-btn').addEventListener('click', () => {
-      if (!navigator.geolocation) { alert('Geolocation not supported.'); return; }
+      if (!navigator.geolocation) { showToast('Location is unavailable in this browser.'); return; }
       navigator.geolocation.getCurrentPosition(p => {
         const ll = [p.coords.longitude, p.coords.latitude];
         if (locMarker) locMarker.remove();
         const el = document.createElement('div'); el.style.cssText = 'width:18px;height:18px;border-radius:50%;background:#007aff;border:3px solid #fff;box-shadow:0 0 0 2px rgba(0,122,255,.4)';
         locMarker = new maplibregl.Marker({ element: el }).setLngLat(ll).addTo(map);
         map.flyTo({ center: ll, zoom: 15, duration: 800 });
-      }, err => alert(err.message), { enableHighAccuracy: true, timeout: 10000 });
+      }, err => showToast((err && err.message) ? `Location error: ${err.message}` : 'Unable to determine your location.'), { enableHighAccuracy: true, timeout: 10000 });
     });
     return { setSearch, settle };
   }

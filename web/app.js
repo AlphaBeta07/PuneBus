@@ -5,6 +5,11 @@ const DATA = 'data';
 const DATA_V = '20261129b';
 const dataJoin = name => fetch(`data/${name}?v=${DATA_V}`).then(r => r.ok ? r.json() : {}).catch(() => ({}));
 const $ = id => document.getElementById(id);
+const esc = t => String(t ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]);
+window.__loadRouteStops = window.__loadRouteStops || (() => {
+  let p = null;
+  return () => (p || (p = dataJoin('route_stops.json')));
+})();
 const parseRoutes = v => (Array.isArray(v) ? v
   : (() => { try { const j = JSON.parse(v); if (Array.isArray(j)) return j; } catch (e) {} return String(v || '').replace(/[[\]"']/g, '').split(',').map(s => s.trim()).filter(Boolean); })()
   ).map(String).map(s => s.trim()).filter(Boolean);
@@ -603,14 +608,14 @@ function selectRoute(name, workCode) {
   }
 
   $('card-title').innerHTML = `${tagHTML(name, e.category)}<span class="ttl">`
-    + `<span>${e.source || '?'}</span>`
-    + `<span><i class="ar">\u2192</i>${e.dest || '?'}</span></span>`;
+    + `<span>${esc(e.source || '?')}</span>`
+    + `<span><i class="ar">\u2192</i>${esc(e.dest || '?')}</span></span>`;
   const nw = (e.works || []).length;
   // count the working actually drawn, not the union of all of them — the union
   // said "110 stops" for a line showing 48, which is the sort of mismatch that
   // makes the whole card untrustworthy.
   const shown = e.nstops || stops.length;
-  $('card-sub').innerHTML = `${e.category || 'PMPML Route'} &middot; ${shown} stops`
+  $('card-sub').innerHTML = `${esc(e.category || 'PMPML Route')} &middot; ${shown} stops`
     + (nw > 1 ? ` &middot; ${nw} directions` : '') + (e.trips ? ` &middot; ${e.trips} trips/day` : '');
   $('card-body').innerHTML =
     `<div id="pb-route-fare"></div>` +
@@ -645,8 +650,8 @@ function renderWorkings(name, e) {
   const cur = e.code;
   const rows = works.map(w => {
     const p = w.properties;
-    return `<div class="it wk${p.code === cur ? ' on' : ''}" data-w="${p.code}">`
-      + `<span><i class="wkac" data-for="${p.code}"></i>${p.source} <span style="color:var(--muted)">→</span> ${p.destinatio}</span>`
+    return `<div class="it wk${p.code === cur ? ' on' : ''}" data-w="${esc(p.code)}">`
+      + `<span><i class="wkac" data-for="${esc(p.code)}"></i>${esc(p.source)} <span style="color:var(--muted)">→</span> ${esc(p.destinatio)}</span>`
       + `<span class="wkmeta">${p.nstops} stops${p.trips ? ` · ${p.trips}/day` : ''}</span></div>`;
   }).join('');
   $('card-body').insertAdjacentHTML('afterbegin',
@@ -821,12 +826,12 @@ function openStop(f) {
   const c = f.geometry.coordinates;
   selStopMarker = new maplibregl.Marker({ element: pinEl('#f01b48', 1), anchor: 'bottom' }).setLngLat(c).addTo(map);
   const rs = [...new Set(parseRoutes(f.properties['route name']))];
-  $('card-title').innerHTML = `<span class="ttl"><span>${f.properties['Stop Name'] || 'Stop'}</span></span>`;
+  $('card-title').innerHTML = `<span class="ttl"><span>${esc(f.properties['Stop Name'] || 'Stop')}</span></span>`;
   // several feed records for one physical stop are merged into this pin; show the
   // other names it goes by so a rider searching either spelling still recognises it
   const alt = f.properties.alt;
   $('card-sub').innerHTML = `Bus stop &middot; ${rs.length} route${rs.length === 1 ? '' : 's'}`
-    + (alt ? `<div style="margin-top:3px">also known as <b>${alt}</b></div>` : '');
+    + (alt ? `<div style="margin-top:3px">also known as <b>${esc(alt)}</b></div>` : '');
   $('card-body').innerHTML = `<div class="seclbl">Routes passing here</div>` +
     (rs.length ? `<div class="pillwrap">${rs.map(r => tagHTML(r, ROUTE_IDX[r] && ROUTE_IDX[r].category)).join('')}</div>` : '<span style="color:var(--muted)">No route info</span>');
   $('card-body').querySelectorAll('.service-tag').forEach((t, i) => t.addEventListener('click', () => selectRoute(rs[i])));
@@ -858,7 +863,6 @@ function openRoad(c, names) {
   if (selStopMarker) { selStopMarker.remove(); selStopMarker = null; }
   const rs = names.map(n => ROUTE_IDX[n]).filter(Boolean)
     .sort((a, b) => String(a.name).localeCompare(String(b.name), undefined, { numeric: true }));
-  const esc = t => String(t || '').replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]);
   $('card-title').innerHTML = `<span class="ttl"><span>Routes on this road</span></span>`;
   $('card-sub').innerHTML = `${rs.length} routes run here &middot; pick one to trace`;
   $('card-body').innerHTML = `<div class="seclbl">Shared corridor routes</div><div class="bm-road">`
@@ -925,8 +929,8 @@ $('q').addEventListener('input', () => {
   const sts = ((STOPS && STOPS.features) || []).filter(f =>
     ((f.properties['Stop Name'] || '') + ' ' + (f.properties.alt || '')).toLowerCase().includes(v)).slice(0, 16);
   let h = '';
-  if (rts.length) h += '<div class="grp">Routes</div>' + rts.map(e => `<div class="it" data-r="${e.name}">${tagHTML(e.name, e.category)}<span>${e.source || ''} → ${e.dest || ''}</span></div>`).join('');
-  if (sts.length) h += '<div class="grp">Stops</div>' + sts.map((f, i) => `<div class="it" data-s="${i}"><svg width="15" height="15" viewBox="0 0 24 24" style="color:var(--red);flex:0 0 auto" fill="currentColor"><path d="M12 2a8 8 0 0 0-8 8c0 5.4 8 12 8 12s8-6.6 8-12a8 8 0 0 0-8-8zm0 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg><span>${f.properties['Stop Name']}<div class="sub">${parseRoutes(f.properties['route name']).join(', ')}</div></span></div>`).join('');
+  if (rts.length) h += '<div class="grp">Routes</div>' + rts.map(e => `<div class="it" data-r="${esc(e.name)}">${tagHTML(e.name, e.category)}<span>${esc(e.source || '')} → ${esc(e.dest || '')}</span></div>`).join('');
+  if (sts.length) h += '<div class="grp">Stops</div>' + sts.map((f, i) => `<div class="it" data-s="${i}"><svg width="15" height="15" viewBox="0 0 24 24" style="color:var(--red);flex:0 0 auto" fill="currentColor"><path d="M12 2a8 8 0 0 0-8 8c0 5.4 8 12 8 12s8-6.6 8-12a8 8 0 0 0-8-8zm0 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg><span>${esc(f.properties['Stop Name'])}<div class="sub">${esc(parseRoutes(f.properties['route name']).join(', '))}</div></span></div>`).join('');
   $('results').innerHTML = h || '<div class="hint">Searching Pune places & stops…</div>';
   $('results').querySelectorAll('[data-r]').forEach(el => el.addEventListener('click', () => selectRoute(el.dataset.r)));
   $('results').querySelectorAll('[data-s]').forEach(el => el.addEventListener('click', () => openStop(sts[+el.dataset.s])));
@@ -934,8 +938,8 @@ $('q').addEventListener('input', () => {
 });
 function openMetroStation(f) {
   const c = f.geometry.coordinates, p = f.properties || {};
-  $('card-title').innerHTML = `<span class="ttl"><span class="pb-badge" style="background:${p.color || '#0284c7'};color:#fff;font-size:11px;padding:2px 7px;border-radius:6px;margin-right:6px">M ${p.code || ''}</span><span>${p.name}</span></span>`;
-  $('card-sub').innerHTML = `Pune Metro · ${p.line || 'Maha Metro'} · 06:00–23:00 daily (6–10 min)`;
+  $('card-title').innerHTML = `<span class="ttl"><span class="pb-badge" style="background:${esc(p.color || '#0284c7')};color:#fff;font-size:11px;padding:2px 7px;border-radius:6px;margin-right:6px">M ${esc(p.code || '')}</span><span>${esc(p.name)}</span></span>`;
+  $('card-sub').innerHTML = `Pune Metro · ${esc(p.line || 'Maha Metro')} · 06:00–23:00 daily (6–10 min)`;
   $('card-body').innerHTML =
     `<div class="pb-fare-box"><b>Maha Metro Operations</b><br>` +
     `<small style="color:var(--muted)">Peak (08:00–11:00, 16:00–20:00): every 6 min · Off-peak: every 10 min</small>` +

@@ -1416,7 +1416,9 @@
           const cf = $('pb-calc-form');
           if (!cf) return;
           if (cf.style.display !== 'none') { cf.style.display = 'none'; return; }
-          const rs = await fetch(`data/route_stops.json?v=20261130`).then(x => x.json()).catch(() => ({}));
+          const rs = window.__loadRouteStops
+            ? await window.__loadRouteStops()
+            : await fetch(`data/route_stops.json?v=20261129b`).then(x => x.json()).catch(() => ({}));
           const sList = (rs[e.code] && rs[e.code].d && rs[e.code].d[0] && rs[e.code].d[0].s) || [];
           if (sList.length < 2) { cf.style.display = 'block'; cf.innerHTML = '<div class="lv-note">Ordered stop list unavailable.</div>'; return; }
           const opts = sList.map((s, idx) => `<option value="${esc(s[0])}">${idx + 1}. ${esc(s[1])}</option>`).join('');

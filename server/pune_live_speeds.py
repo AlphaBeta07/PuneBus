@@ -42,7 +42,8 @@ def _iter_speed_records(archive_dir: str, days: int = DAYS_LOOKBACK):
 def rebuild_speeds(archive_dir: str, route_stops_path: str, out_path: str) -> Optional[Dict[str, Any]]:
     if not os.path.exists(route_stops_path):
         return None
-    rs = json.load(open(route_stops_path, encoding='utf-8'))
+    with open(route_stops_path, encoding='utf-8') as fh:
+        rs = json.load(fh)
     stop_ids = {code: [str(s[0]) for s in ((entry.get('d') or [{}])[0].get('s') or [])] for code, entry in rs.items()}
 
     now = time.time()

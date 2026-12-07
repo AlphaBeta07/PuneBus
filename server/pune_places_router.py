@@ -120,6 +120,13 @@ class PunePlacesRouter:
         self._geom_lock = threading.Lock()
         self._raptor = pune_gtfs_raptor.PuneGtfsRaptor(ROOT, self.db_path)
 
+    @staticmethod
+    def _set_bounded_cache(cache: Dict[str, Any], key: str, value: Any, max_entries: int = 1024) -> None:
+        if len(cache) >= max_entries:
+            oldest_key = next(iter(cache))
+            cache.pop(oldest_key, None)
+        cache[key] = value
+
     def _get_bus_route_geoms(self) -> Dict[str, List[List[float]]]:
         if self._bus_route_geoms is not None:
             return self._bus_route_geoms
@@ -132,7 +139,8 @@ class PunePlacesRouter:
                 if not os.path.exists(path):
                     continue
                 try:
-                    gj = json.load(open(path, encoding='utf-8'))
+                    with open(path, encoding='utf-8') as fh:
+                        gj = json.load(fh)
                     for feat in gj.get('features') or []:
                         props = feat.get('properties') or {}
                         geom = feat.get('geometry') or {}
@@ -161,7 +169,8 @@ class PunePlacesRouter:
             path = os.path.join(ROOT, 'web', 'data', 'metro_lines.geojson')
             if os.path.exists(path):
                 try:
-                    gj = json.load(open(path, encoding='utf-8'))
+                    with open(path, encoding='utf-8') as fh:
+                        gj = json.load(fh)
                     for feat in gj.get('features') or []:
                         props = feat.get('properties') or {}
                         geom = feat.get('geometry') or {}
@@ -218,7 +227,8 @@ class PunePlacesRouter:
         if not os.path.exists(path):
             return []
         try:
-            gj = json.load(open(path, encoding='utf-8'))
+            with open(path, encoding='utf-8') as fh:
+                gj = json.load(fh)
             out = []
             for f in gj.get('features') or []:
                 c = (f.get('geometry') or {}).get('coordinates') or []
@@ -394,7 +404,7 @@ class PunePlacesRouter:
                     pass
 
         out = results[:limit]
-        self._geo_cache[cache_k] = (now, out)
+        self._set_bounded_cache(self._geo_cache, cache_k, (now, out))
         return {'query': query, 'results': out}
 
     def walk_info(self, la1: float, lo1: float, la2: float, lo2: float, allow_osrm: bool = True) -> Dict[str, Any]:
@@ -416,7 +426,7 @@ class PunePlacesRouter:
         # 1. Local OSM Valhalla pedestrian graph
         val = otp_client.valhalla_walk(la1, lo1, la2, lo2, timeout=1.2)
         if val is not None:
-            self._walk_cache[ck] = (now, val)
+            self._set_bounded_cache(self._walk_cache, ck, (now, val))
             return val
 
         # 2. External OSRM foot fallback if allowed (with fast failure backoff & driving-loop guard)
@@ -438,7 +448,7 @@ class PunePlacesRouter:
                                     'walking_basis': 'osrm_foot',
                                     'coords': rts[0]['geometry']['coordinates'],
                                 }
-                                self._walk_cache[ck] = (now, res)
+                                self._set_bounded_cache(self._walk_cache, ck, (now, res))
                                 return res
                     elif r.status_code == 429 or r.status_code >= 500:
                         self._osrm_dead_until = time.time() + 20.0
@@ -453,7 +463,7 @@ class PunePlacesRouter:
             'note': 'Pedestrian street routing unavailable — shown using 1.28x straight-line estimate.',
             'coords': [[round(lo1, 6), round(la1, 6)], [round(lo2, 6), round(la2, 6)]],
         }
-        self._walk_cache[ck] = (now, res)
+        self._set_bounded_cache(self._walk_cache, ck, (now, res))
         return res
 
     def nearby_stops(self, lat: float, lon: float, radii_m: Tuple[int, ...] = (500, 1000, 2000), limit: int = 10) -> Dict[str, Any]:

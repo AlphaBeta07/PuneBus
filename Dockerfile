@@ -21,11 +21,18 @@ RUN python pipeline/adapt_pune_gtfs.py \
     --out /app/web/data \
     --db /app/data/pune_transit.db \
     --report /app/data/PUNE_GTFS_VALIDATION.md \
-    && mkdir -p /app/web/live /app/data/archive /app/data/reports
+    && mkdir -p /app/web/live /app/data/archive /app/data/reports \
+    && useradd --create-home --shell /bin/bash appuser \
+    && chown -R appuser:appuser /app
+
+USER appuser
 
 ENV PYTHONUNBUFFERED=1
 ENV PORT=8010
 EXPOSE 8010
+
+HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
+    CMD python -c "import os, urllib.request; urllib.request.urlopen(f'http://127.0.0.1:{os.environ.get(\"PORT\", \"8010\")}/health', timeout=3)" || exit 1
 
 # Single worker keeps the background live collector thread clean and non-duplicated
 CMD ["sh", "-c", "python server/serve_pune.py --host 0.0.0.0 --port ${PORT:-8010}"]

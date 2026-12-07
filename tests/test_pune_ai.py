@@ -296,3 +296,35 @@ def test_gemini_function_calling_smoke():
     if meta.get("ok"):
         assert any(t["tool"] == "calculate_verified_fare" and t["ok"] for t in trace)
         assert "30" in (txt or "")
+
+
+def test_audit_gemini_503_cooldown_and_out_of_pune_gps(offline_env):
+    """Verify GeminiClient places 503/timeout models in cooldown and out-of-Pune GPS returns clarification."""
+    from backend.app.ai.gemini_client import GeminiClient
+
+    cli = GeminiClient(
+        api_key="dummy-key-for-unit-test",
+        model="gemini-3.8-flash",
+        fallback_models=["gemini-3.7-flash", "gemini-3.5-flash-lite"],
+        timeout_ms=8000,
+    )
+    assert cli.timeout_ms == 8000
+    cli._record_model_failure("gemini-3.8-flash", RuntimeError("503 UNAVAILABLE"))
+    assert cli._model_candidates() == ["gemini-3.7-flash", "gemini-3.5-flash-lite"]
+    cli._record_model_failure("gemini-3.7-flash", TimeoutError("Request timed out"))
+    assert cli._model_candidates() == ["gemini-3.5-flash-lite"]
+
+    client = TestClient(serve_pune.app)
+    r_oop = client.post(
+        "/api/ai/chat",
+        json={
+            "query": "How do I go from my location to Swargate?",
+            "user_location": {"lat": 51.5074, "lon": -0.1278},
+        },
+    )
+    assert r_oop.status_code == 200
+    d_oop = r_oop.json()
+    assert d_oop.get("clarification_needed")
+    assert "outside" in d_oop["clarification_needed"].lower()
+    assert d_oop["journeys"] == []
+

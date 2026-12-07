@@ -902,3 +902,100 @@ def test_constraint_relaxation_labels_late_night_and_arrive_by():
     assert r_arr.status_code == 200
     assert r_arr.json().get('journeys')
 
+
+def test_audit_coordinate_validation_and_db_redirect():
+    """Verify invalid/NaN/out-of-range coordinates return 400 and legacy /db/ redirects to PuneBus."""
+    client = TestClient(serve_pune.create_app(offline_mode=True, enable_bg_poll=False))
+
+    assert client.get('/api/places/nearby-stops?lat=nan&lon=73.86').status_code == 400
+    assert client.get('/api/places/nearby-stops?lat=999&lon=999').status_code == 400
+    assert client.get('/api/walk/route?from_lat=nan&from_lon=73.86&to_lat=18.5&to_lon=73.86').status_code == 400
+    assert client.get('/api/walk/route?from_lat=99&from_lon=73.86&to_lat=18.5&to_lon=73.86').status_code == 400
+    assert client.get('/api/tiles/traffic/12/999999/1').status_code == 400
+
+    for path in ('/db', '/db/'):
+        r_db = client.get(path, follow_redirects=False)
+        assert r_db.status_code == 307
+        assert r_db.headers.get('location') == '/#live'
+
+    r_deep = client.get('/r/100?w=100%20test', follow_redirects=False)
+    assert r_deep.status_code == 307
+    assert '%20' in (r_deep.headers.get('location') or '')
+
+
+def test_audit_chartr_stale_and_collector_preservation():
+    """Verify ChartrLiveProvider marks stale feeds inactive and collector preserves honest stale status."""
+    from backend.app.providers.base_provider import BaseLiveProvider, VehicleObservation
+    from backend.app.providers.chartr_live_provider import ChartrLiveProvider
+
+    stale_ts = int(time.time()) - 7200
+    prov = ChartrLiveProvider(url='https://example.invalid/buses')
+    prov._fetch_raw_json = lambda: [
+        {
+            'id': 'MH12TR0001',
+            'route': '100 UP',
+            'lat': 18.5204,
+            'lon': 73.8567,
+            'speed': 15.0,
+            'bearing': 90,
+            'timestamp': stale_ts,
+        }
+    ]
+    res = prov.get_vehicle_positions()
+    assert res is not None and len(res['observations']) == 1
+    assert prov.active is False
+    assert prov.last_error and 'aged' in prov.last_error
+
+    class _SecondaryDownProvider(BaseLiveProvider):
+        name = 'secondary_down'
+        requires_auth = False
+
+        def is_configured(self) -> bool:
+            return True
+
+        def get_vehicle_positions(self):
+            self.active = False
+            self.last_error = 'HTTP 503'
+            return None
+
+        def get_trip_updates(self):
+            return None
+
+        def normalize_vehicle(self, raw_rec, now_epoch):
+            return None
+
+    with tempfile.TemporaryDirectory() as tmpdir:
+        live_d = os.path.join(tmpdir, 'live')
+        arch_d = os.path.join(tmpdir, 'archive')
+        os.makedirs(live_d, exist_ok=True)
+        os.makedirs(arch_d, exist_ok=True)
+        col = pune_live_collector.PuneLiveCollector(
+            data_dir=os.path.join(ROOT, 'web', 'data'),
+            live_dir=live_d,
+            archive_dir=arch_d,
+            offline_mode=False,
+        )
+        col.providers = [prov, _SecondaryDownProvider()]
+        snap = col.poll_once(force=True)
+        assert snap['status'] == 'stale'
+        assert col.last_status['status'] == 'stale'
+        assert col.last_status['stale_vehicles'] >= 1
+
+
+def test_audit_raptor_cache_and_binary_search():
+    """Verify thread-safe graph cache reuse across instances and bisect trip lookup parity."""
+    import pune_gtfs_raptor
+
+    db_p = os.path.join(ROOT, 'data', 'pune_transit.db')
+    r1 = pune_gtfs_raptor.PuneGtfsRaptor(ROOT, db_p)
+    r2 = pune_gtfs_raptor.PuneGtfsRaptor(ROOT, db_p)
+    r1.ensure_built()
+    r2.ensure_built()
+    assert r1.patterns is r2.patterns
+    assert r1.stops is r2.stops
+    sample_pat = next(p for p in r1.patterns if len(p['trips']) >= 4)
+    dep_sample = sample_pat['trips'][1][1][0]
+    found = r1._earliest_trip_at(sample_pat, 0, dep_sample)
+    assert found is not None and found[1][0] == dep_sample
+
+

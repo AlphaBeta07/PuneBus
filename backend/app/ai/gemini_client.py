@@ -28,7 +28,7 @@ class GeminiClient:
         model: Optional[str] = None,
         fallback_models: Optional[List[str]] = None,
         reports_dir: Optional[str] = None,
-        timeout_ms: int = 12000,
+        timeout_ms: int = 8000,
     ):
         self.api_key = (api_key if api_key is not None else os.environ.get("GEMINI_API_KEY", "")).strip()
         self.primary_model = (model or os.environ.get("GEMINI_MODEL", "gemini-3.8-flash")).strip()
@@ -86,12 +86,24 @@ class GeminiClient:
 
     def _record_model_failure(self, mdl: str, exc: Exception) -> None:
         s = str(exc)
+        s_low = s.lower()
         now = time.time()
         ttl = 0.0
         if "404" in s or "NOT_FOUND" in s:
             ttl = 3600.0
-        elif "429" in s or "RESOURCE_EXHAUSTED" in s or "quota" in s.lower():
+        elif "429" in s or "RESOURCE_EXHAUSTED" in s or "quota" in s_low:
             ttl = 180.0
+        elif (
+            "503" in s
+            or "502" in s
+            or "504" in s
+            or "500" in s
+            or "unavailable" in s_low
+            or "timeout" in s_low
+            or "timed out" in s_low
+            or "deadline" in s_low
+        ):
+            ttl = 120.0
         if ttl > 0.0:
             with self._lock:
                 self._model_cooldowns[mdl] = now + ttl

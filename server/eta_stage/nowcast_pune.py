@@ -48,7 +48,8 @@ class PuneNowcastModel:
     def reload(self) -> None:
         if self.model_path and os.path.exists(self.model_path):
             try:
-                m = json.load(open(self.model_path, encoding='utf-8'))
+                with open(self.model_path, encoding='utf-8') as fh:
+                    m = json.load(fh)
                 self.seg = m.get('seg') or {}
                 self.dwell_tbl = m.get('dwell') or {}
                 city = m.get('city') or {}
@@ -62,7 +63,8 @@ class PuneNowcastModel:
 
         if self.speeds_path and os.path.exists(self.speeds_path):
             try:
-                sp = json.load(open(self.speeds_path, encoding='utf-8'))
+                with open(self.speeds_path, encoding='utf-8') as fh:
+                    sp = json.load(fh)
                 now_kmh = (sp.get('city') or {}).get('now')
                 if isinstance(now_kmh, (int, float)) and now_kmh > 3:
                     self.city_now_mps = float(now_kmh) / 3.6
@@ -76,7 +78,8 @@ class PuneNowcastModel:
 
         if self.dwell_path and os.path.exists(self.dwell_path) and not self.dwell_tbl:
             try:
-                dw = json.load(open(self.dwell_path, encoding='utf-8'))
+                with open(self.dwell_path, encoding='utf-8') as fh:
+                    dw = json.load(fh)
                 for sid, sec in (dw.get('stop') or {}).items():
                     if isinstance(sec, (int, float)) and 0 <= sec <= 300:
                         self.dwell_tbl[str(sid)] = [MIN_N, self.city_p_stop, float(sec), []]
