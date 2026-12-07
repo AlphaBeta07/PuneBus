@@ -155,6 +155,15 @@ def create_app(offline_mode: Optional[bool] = None, enable_bg_poll: bool = True)
     rate_hits: Dict[str, collections.deque] = collections.defaultdict(collections.deque)
     lock = threading.Lock()
     stop_event = threading.Event()
+    wake_event = threading.Event()
+    activity_state = {'last_live': time.time()}
+
+    def mark_live_client() -> None:
+        now_t = time.time()
+        was_idle = (now_t - activity_state['last_live']) > 180.0
+        activity_state['last_live'] = now_t
+        if was_idle:
+            wake_event.set()
 
     def day_salt() -> str:
         d = dt.datetime.now(IST).date().isoformat()
@@ -169,7 +178,13 @@ def create_app(offline_mode: Optional[bool] = None, enable_bg_poll: bool = True)
             collector.poll_once(force=True)
         except Exception as exc:
             LOGGER.warning('Initial live poll failed: %s', exc)
-        while not stop_event.wait(25.0):
+        while not stop_event.is_set():
+            idle_s = time.time() - activity_state['last_live']
+            interval = 150.0 if idle_s > 180.0 else 25.0
+            wake_event.wait(interval)
+            wake_event.clear()
+            if stop_event.is_set():
+                break
             try:
                 collector.poll_once(force=False)
             except Exception as exc:
@@ -187,6 +202,7 @@ def create_app(offline_mode: Optional[bool] = None, enable_bg_poll: bool = True)
 
     @asynccontextmanager
     async def lifespan(_app: FastAPI):
+        _install_health_log_filter()
         if collector.offline_mode or not enable_bg_poll:
             vp = os.path.join(LIVE_DIR, 'vehicles.json')
             if not os.path.exists(vp) or collector.offline_mode:
@@ -197,6 +213,7 @@ def create_app(offline_mode: Optional[bool] = None, enable_bg_poll: bool = True)
             th.start()
         yield
         stop_event.set()
+        wake_event.set()
         if th is not None:
             th.join(timeout=2.0)
 
@@ -219,7 +236,7 @@ def create_app(offline_mode: Optional[bool] = None, enable_bg_poll: bool = True)
         return resp
 
     @app.api_route('/health', methods=['GET', 'HEAD'])
-    def health_root(request: Request):
+    async def health_root(request: Request):
         """Lightweight operational health check for Render & external uptime monitors."""
         headers = {'cache-control': 'no-store'}
         if request.method == 'HEAD':
@@ -235,7 +252,7 @@ def create_app(offline_mode: Optional[bool] = None, enable_bg_poll: bool = True)
         )
 
     @app.api_route('/ping', methods=['GET', 'HEAD'])
-    def ping(request: Request):
+    async def ping(request: Request):
         headers = {'cache-control': 'no-store'}
         if request.method == 'HEAD':
             return Response(status_code=200, headers=headers)
@@ -250,10 +267,12 @@ def create_app(offline_mode: Optional[bool] = None, enable_bg_poll: bool = True)
 
     @app.get('/api/live/status')
     def live_status():
+        mark_live_client()
         return JSONResponse(collector.last_status, headers={'cache-control': 'no-store'})
 
     @app.get('/api/live/vehicles')
     def live_vehicles(include_stale: bool = Query(False)):
+        mark_live_client()
         snap = collector.get_vehicles_payload(include_stale=include_stale)
         payload = {
             **snap,
@@ -264,6 +283,7 @@ def create_app(offline_mode: Optional[bool] = None, enable_bg_poll: bool = True)
 
     @app.get('/api/live/trip-updates')
     def live_trip_updates():
+        mark_live_client()
         tu = collector.last_trip_updates or {}
         items = tu.get('trip_updates') or []
         return JSONResponse({
@@ -279,12 +299,14 @@ def create_app(offline_mode: Optional[bool] = None, enable_bg_poll: bool = True)
 
     @app.post('/api/live/refresh')
     def live_refresh():
+        mark_live_client()
         snap = collector.poll_once(force=False)
         return {'status': collector.last_status, 'count': len(snap.get('v') or []), 't': snap.get('t')}
 
     # ── Rider Watch & Reports (mtc-bus-map report_api.py compatible) ──
     @app.post('/api/watch')
     async def api_watch(req: Request):
+        mark_live_client()
         body = await req.json()
         sn = ''.join(ch for ch in str((body or {}).get('sn') or '')[:24] if ch.isalnum() or ch in ' -_').strip()
         if not sn:
@@ -597,11 +619,17 @@ def create_app(offline_mode: Optional[bool] = None, enable_bg_poll: bool = True)
         import urllib.request
         _validate_tile_xyz(z, x, y)
         target = url_template.format(z=z, x=x, y=y)
+        max_bytes = 4 * 1024 * 1024
         try:
             req = urllib.request.Request(target, headers={'User-Agent': 'PuneBus/1.0'})
             with urllib.request.urlopen(req, timeout=8) as r:
                 ctype = r.headers.get('content-type') or 'image/jpeg'
-                return Response(content=r.read(), media_type=ctype, headers={'cache-control': 'public, max-age=3600'})
+                body = r.read(max_bytes + 1)
+                if len(body) > max_bytes:
+                    raise HTTPException(status_code=502, detail='Upstream tile payload too large')
+                return Response(content=body, media_type=ctype, headers={'cache-control': 'public, max-age=3600'})
+        except HTTPException:
+            raise
         except Exception:
             raise HTTPException(status_code=502, detail='Upstream tile fetch failed')
 
@@ -675,7 +703,7 @@ def main() -> int:
     args = ap.parse_args()
     _install_health_log_filter()
     application = app if bool(args.offline) == bool(app.state.collector.offline_mode) else create_app(offline_mode=args.offline)
-    uvicorn.run(application, host=args.host, port=args.port, log_level='warning')
+    uvicorn.run(application, host=args.host, port=args.port, log_level='warning', timeout_keep_alive=30)
     return 0
 
 

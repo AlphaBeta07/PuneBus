@@ -726,7 +726,7 @@ class PuneLiveCollector:
         )
         return snap
 
-    def _append_archive(self, obs_records: List[dict], speed_records: List[dict]) -> None:
+    def _append_archive(self, obs_records: List[dict], speed_records: List[dict], max_archive_mb: int = 128) -> None:
         today = dt.datetime.now(IST).date()
         day = today.strftime("%Y-%m-%d")
         for name, recs in (("obs", obs_records), ("speed", speed_records)):
@@ -735,15 +735,34 @@ class PuneLiveCollector:
                 with open(p, "a", encoding="utf-8") as fh:
                     fh.write("".join(json.dumps(r, separators=(",", ":")) + "\n" for r in recs))
         cutoff_day = (today - dt.timedelta(days=14)).strftime("%Y-%m-%d")
+        max_bytes = max(4, int(max_archive_mb)) * 1024 * 1024
         try:
+            remaining: List[Tuple[str, str, int]] = []
             for fname in os.listdir(self.archive_dir):
                 if fname.endswith(".jsonl") and (fname.startswith("obs-") or fname.startswith("speed-")):
+                    fpath = os.path.join(self.archive_dir, fname)
                     fday = fname.split("-", 1)[1].split(".", 1)[0]
                     if len(fday) == 10 and fday < cutoff_day:
                         try:
-                            os.remove(os.path.join(self.archive_dir, fname))
+                            os.remove(fpath)
                         except OSError:
                             pass
+                        continue
+                    try:
+                        remaining.append((fday, fpath, os.path.getsize(fpath)))
+                    except OSError:
+                        pass
+            total_bytes = sum(sz for _, _, sz in remaining)
+            if total_bytes > max_bytes:
+                # Evict oldest daily archive files first while always preserving today's active logs if possible
+                for fday, fpath, sz in sorted(remaining, key=lambda x: (x[0], 0 if os.path.basename(x[1]).startswith("obs-") else 1)):
+                    if total_bytes <= max_bytes or fday == day:
+                        continue
+                    try:
+                        os.remove(fpath)
+                        total_bytes -= sz
+                    except OSError:
+                        pass
         except OSError:
             pass
 

@@ -999,3 +999,39 @@ def test_audit_raptor_cache_and_binary_search():
     assert found is not None and found[1][0] == dep_sample
 
 
+def test_uptime_archive_cap_and_async_health():
+    """Verify archive disk cap prunes oldest daily logs while preserving active today logs and async /health."""
+    import inspect
+
+    with tempfile.TemporaryDirectory() as tmpdir:
+        live_d = os.path.join(tmpdir, 'live')
+        arch_d = os.path.join(tmpdir, 'archive')
+        os.makedirs(live_d, exist_ok=True)
+        os.makedirs(arch_d, exist_ok=True)
+        col = pune_live_collector.PuneLiveCollector(
+            data_dir=os.path.join(ROOT, 'web', 'data'),
+            live_dir=live_d,
+            archive_dir=arch_d,
+            offline_mode=True,
+        )
+        old_day = (pune_live_collector.dt.datetime.now(pune_live_collector.IST).date() - pune_live_collector.dt.timedelta(days=3)).strftime('%Y-%m-%d')
+        old_obs = os.path.join(arch_d, f'obs-{old_day}.jsonl')
+        with open(old_obs, 'wb') as fh:
+            fh.write(b'x' * (5 * 1024 * 1024))
+        col._append_archive([{'t': int(time.time()), 'reg': 'MH12TEST'}], [], max_archive_mb=4)
+        assert not os.path.exists(old_obs), 'Expected old oversized archive log to be evicted under max_archive_mb'
+        today_day = pune_live_collector.dt.datetime.now(pune_live_collector.IST).strftime('%Y-%m-%d')
+        assert os.path.exists(os.path.join(arch_d, f'obs-{today_day}.jsonl'))
+
+    app = serve_pune.create_app(offline_mode=True, enable_bg_poll=False)
+    health_route = next(r for r in app.routes if getattr(r, 'path', None) == '/health')
+    assert inspect.iscoroutinefunction(health_route.endpoint)
+    client = TestClient(app)
+    r = client.get('/health')
+    assert r.status_code == 200
+    assert r.json()['application'] == 'PuneBus'
+    assert r.json()['status'] == 'healthy'
+    assert r.json()['timestamp'].endswith('Z')
+
+
+
