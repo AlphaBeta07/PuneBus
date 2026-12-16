@@ -1,0 +1,26 @@
+# Default text normalization across Windows & Linux/Docker builds
+* text=auto eol=lf
+
+# Keep Windows shell scripts CRLF
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Explicit binary formats
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.avif binary
+*.ico binary
+*.pdf binary
+*.zip binary
+*.tar binary
+*.gz binary
+*.db binary
+*.pbf binary
+*.gph binary
+*.obj binary
+*.glb binary
+*.woff binary
+*.woff2 binary

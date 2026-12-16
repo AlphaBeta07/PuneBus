@@ -106,15 +106,15 @@ Observed transport counts during live page inspection:
 2. **CORS Policy:** Direct `GET`/`OPTIONS` requests with third-party `Origin` headers return **`Access-Control-Allow-Origin: null`** (omitted; `OPTIONS` returns `204` with `Allow: GET, HEAD, OPTIONS`). Direct browser XHR from third-party origins fails CORS, so **all consumption goes through PuneBus's Python backend**.
 3. **Edge Caching:** Observed `X-Cache: Miss from cloudfront` and `Cache-Control: null` — dynamic live JSON passes through uncached per request.
 4. **Permissions & Safeguards:** `robots.txt` returns `HTTP 404` and no public third-party SLA documentation is published on `pmpml-live-web.chartr.in`. To remain conservative and polite:
-   - PuneBus fetches `/api/buses` exclusively via [`ChartrLiveProvider`](file:///d:/PuneBus/pune-adaptation/backend/app/providers/chartr_live_provider.py) on the backend with an explicit `User-Agent: PuneBus/1.0 (+local-multimodal-planner)`.
+   - PuneBus fetches `/api/buses` exclusively via [`ChartrLiveProvider`](../backend/app/providers/chartr_live_provider.py) on the backend with an explicit `User-Agent: PuneBus/1.0 (+local-multimodal-planner)`.
    - Requests are throttled (`PUNEBUS_CHARTR_LIVE_MIN_POLL_S`, default `10s`, slower than Chartr's own `~5–6s` browser polling) with automatic exponential backoff (`15s` up to `300s`) on HTTP 429/5xx errors.
-   - Operator/partner feeds retain priority: [`ApliPMPMLProvider`](file:///d:/PuneBus/pune-adaptation/backend/app/providers/aplipmpml_provider.py) (`PUNEBUS_GTFS_RT_VEHICLE_URL`) and [`ChartrProvider`](file:///d:/PuneBus/pune-adaptation/backend/app/providers/chartr_provider.py) sit ahead of `ChartrLiveProvider` in `PuneLiveCollector.providers`, and `PUNEBUS_DISABLE_CHARTR_LIVE=1` disables this adapter cleanly if official credentials become active.
+   - Operator/partner feeds retain priority: [`ApliPMPMLProvider`](../backend/app/providers/aplipmpml_provider.py) (`PUNEBUS_GTFS_RT_VEHICLE_URL`) and [`ChartrProvider`](../backend/app/providers/chartr_provider.py) sit ahead of `ChartrLiveProvider` in `PuneLiveCollector.providers`, and `PUNEBUS_DISABLE_CHARTR_LIVE=1` disables this adapter cleanly if official credentials become active.
 
 ---
 
 ## 7. Integration Feasibility & Implementation Status
 
-**Feasible & Implemented.** [`ChartrLiveProvider`](file:///d:/PuneBus/pune-adaptation/backend/app/providers/chartr_live_provider.py) is integrated into [`PuneLiveCollector`](file:///d:/PuneBus/pune-adaptation/server/pune_live_collector.py):
+**Feasible & Implemented.** [`ChartrLiveProvider`](../backend/app/providers/chartr_live_provider.py) is integrated into [`PuneLiveCollector`](../server/pune_live_collector.py):
 
 - Parses string `lat`/`lon`, bearing (`orientation`), `ac`, `near_depot`, `route_id`, `route`, and integer epoch `timestamp`.
 - Enforces Pune bounding-box validation and independent per-vehicle freshness classification (`FRESH <= 180s`, `DELAYED <= 1800s`, `STALE > 1800s`, `UNKNOWN` on missing timestamp — never substituting `time.time()`).

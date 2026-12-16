@@ -1,12 +1,33 @@
+# Environment & local secrets
 .env
+.env.*
+!.env.example
 *.local
+
+# Python / Virtualenvs / Test caches
+.venv/
+venv/
 __pycache__/
 *.pyc
+*.pyo
 .pytest_cache/
+
+# OS & Temp files
+.DS_Store
+Thumbs.db
+*.tmp
+*.log
+*.bak
+
+# Runtime generated transit databases, archives & live snapshots
 data/*.db
+data/*.db-wal
+data/*.db-shm
 data/archive/*
 data/reports/*
 web/live/*
 web/bus3d/
 server/chalo_routes.json
+
+# Large regional OSM extracts (>100 MB GitHub limit)
 routing/osm/western-zone-latest.osm.pbf

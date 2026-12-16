@@ -15,7 +15,12 @@ venv/
 tests/
 routing/
 docs/
+.github/
+README.md
+CONTRIBUTING.md
+SECURITY.md
 AUDIT_REPORT.md
+MAP_PERFORMANCE_REPORT.md
 PRODUCTION_READINESS_REPORT.md
 data/archive/*
 data/reports/*

@@ -1,10 +1,9 @@
 # PuneBus — Complete End-to-End Functionality, Data & Accuracy Audit Report
 
-> Canonical audit report mirrored from [docs/PUNEBUS_COMPLETE_AUDIT.md](file:///d:/PuneBus/docs/PUNEBUS_COMPLETE_AUDIT.md).
+> See also the post-remediation verification matrix in [`../PRODUCTION_READINESS_REPORT.md`](../PRODUCTION_READINESS_REPORT.md).
 
 **Audit Date:** 2026-12-01 (00:19–00:46 IST)  
-**Target Environment:** `http://127.0.0.1:8080` (`server/serve_pune.py`, OpenTripPlanner 2.11 `:18080`, Valhalla 3.9.3 `:18002`)  
-**Evidence Artifacts:** [`reports/punebus-audit/`](file:///d:/PuneBus/reports/punebus-audit/) (`audit_gtfs_metro.json`, `audit_live_functional.json`, `audit_browser_pwa_security.json`, and screenshots `01`–`06` + `vp_*`)
+**Target Environment:** Local FastAPI (`server/serve_pune.py`), OpenTripPlanner 2.11 (`:18080`), Valhalla (`:18002`)
 
 ---
 
@@ -31,4 +30,4 @@
 
 ## B–L. Detailed Results Summary
 
-See [docs/PUNEBUS_COMPLETE_AUDIT.md](file:///d:/PuneBus/docs/PUNEBUS_COMPLETE_AUDIT.md) for the complete section-by-section breakdown (GTFS metrics, live provider comparisons, movement velocities, 6 OD corridors, 7 mode combos, Fare & Metro checks, Gemini AI latency/quota notes, P0–P6 bug fixes, and links to all `23 passed` tests and [`reports/punebus-audit/`](file:///d:/PuneBus/reports/punebus-audit/) screenshots).
+See [`../PRODUCTION_READINESS_REPORT.md`](../PRODUCTION_READINESS_REPORT.md) and [`../AUDIT_REPORT.md`](../AUDIT_REPORT.md) for the subsequent remediation changelog, Docker container verification, and regression test evidence.

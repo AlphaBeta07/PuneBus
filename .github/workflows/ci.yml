@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    env:
+      PYTHONUNBUFFERED: "1"
+      PUNEBUS_OFFLINE: "1"
+      PUNEBUS_DISABLE_GEMINI: "1"
+      PUNEBUS_DISABLE_OTP: "1"
+      PUNEBUS_DISABLE_VALHALLA: "1"
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt pytest
+
+      - name: Build GTFS artifacts & SQLite database
+        run: |
+          mkdir -p web/live data/archive data/reports
+          python pipeline/adapt_pune_gtfs.py \
+            --gtfs data/bus.zip \
+            --metro web/data/metro_lines.geojson \
+            --out web/data \
+            --db data/pune_transit.db \
+            --report data/PUNE_GTFS_VALIDATION.md
+
+      - name: Compile Python packages
+        run: python -m compileall -q backend pipeline server tests
+
+      - name: Verify frontend JavaScript syntax
+        run: |
+          for f in web/*.js assets/busmap/*.js; do
+            node --check "$f"
+          done
+
+      - name: Run deterministic offline pytest suite
+        run: |
+          pytest -v tests/test_pune_adaptation.py tests/test_pune_ai.py \
+            -k "not chartr_live_provider_normalization_and_live_probe and not real_provider_probe and not live_gemini and not gemini_function_calling_smoke"
