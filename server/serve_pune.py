@@ -33,6 +33,7 @@ from typing import Any, Dict, List, Optional
 
 from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import JSONResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
@@ -226,6 +227,7 @@ def create_app(offline_mode: Optional[bool] = None, enable_bg_poll: bool = True)
         allow_methods=['GET', 'POST', 'HEAD', 'OPTIONS'],
         allow_headers=['*'],
     )
+    app.add_middleware(GZipMiddleware, minimum_size=1024, compresslevel=5)
 
     @app.middleware('http')
     async def security_headers_middleware(request: Request, call_next):
@@ -233,6 +235,8 @@ def create_app(offline_mode: Optional[bool] = None, enable_bg_poll: bool = True)
         resp.headers.setdefault('X-Content-Type-Options', 'nosniff')
         resp.headers.setdefault('Referrer-Policy', 'strict-origin-when-cross-origin')
         resp.headers.setdefault('X-Frame-Options', 'SAMEORIGIN')
+        if request.url.path.startswith(('/data/', '/web/data/', '/assets/')):
+            resp.headers.setdefault('Cache-Control', 'public, max-age=3600')
         return resp
 
     @app.api_route('/health', methods=['GET', 'HEAD'])
@@ -706,6 +710,7 @@ def main() -> int:
     uvicorn.run(application, host=args.host, port=args.port, log_level='warning', timeout_keep_alive=30)
     return 0
 
+print("Server Running: http://localhost:8080/")
 
 if __name__ == '__main__':
     raise SystemExit(main())

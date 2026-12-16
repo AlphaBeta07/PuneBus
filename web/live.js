@@ -65,14 +65,15 @@
   let follow = false;                     // the map keeps the open bus in the middle (Follow this bus)
   let focusSn = null;                      // a route picked from search or the map: its buses stay in colour
   const LINE_GEO = new Map(), GEO = new Map(), TRACK = new Map();
-  // every working's road has arrived (app.js routesFull): buses that ran on stop-to-stop lines take the road
+  let geoEpoch = 0;
+  // Full geometry upgrade arrives asynchronously: bump epoch so visible tracks upgrade gently
+  // within per-frame budget without causing a single-frame spike across 1,400 vehicles.
   document.addEventListener('routes-full', () => {
-    CODE_FEAT = null; LINE_GEO.clear(); GEO.clear();
-    for (const tr of TRACK.values()) { tr.ready = false; tr.introReady = false; }
+    CODE_FEAT = null; LINE_GEO.clear(); GEO.clear(); geoEpoch++;
     if (cardBus && TRACK.has(cardBus)) showBusRoute(TRACK.get(cardBus).v[1]);
   });
   document.addEventListener('routes-ready', () => {
-    CODE_FEAT = null; LINE_GEO.clear(); GEO.clear();
+    CODE_FEAT = null; LINE_GEO.clear(); GEO.clear(); geoEpoch++;
     for (const tr of TRACK.values()) { tr.ready = false; tr.introReady = false; }
     startIntroIfReady();
   });
@@ -323,16 +324,23 @@
   const PEOPLE = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>';
   const CROWD_COL = ['#2fa35a', '#e0a100', '#d6402b'];
 
-  /* ── WebGL layer ── */
+  const ST_KEYS = {
+    std: Array.from({ length: 16 }, (_, d) => `std:${d}:1`),
+    ac:  Array.from({ length: 16 }, (_, d) => `ac:${d}:1`),
+  };
+
+  /* ── WebGL layer (WebGL2 instanced sprites + GPU route label atlas + pooled shadows) ── */
   const VS = `
     attribute vec2 a_pos; attribute vec2 a_off; attribute vec2 a_uv; attribute float a_rot; attribute vec4 a_col; attribute float a_gray;
-    uniform mat4 u_matrix; uniform vec2 u_view; uniform float u_bearing;
+    uniform mat4 u_matrix; uniform vec2 u_view; uniform float u_bearing; uniform float u_sprScale;
     varying vec2 v_uv; varying vec4 v_col; varying float v_gray;
     void main() {
       vec4 p = u_matrix * vec4(a_pos, 0.0, 1.0);
-      float r = radians(a_rot) - u_bearing * step(-500.0, a_rot);
-      if (a_rot < -500.0) r = 0.0;
-      vec2 o = vec2(a_off.x * cos(r) - a_off.y * sin(r), a_off.x * sin(r) + a_off.y * cos(r));
+      float r = a_rot < -500.0 ? 0.0 : (radians(a_rot) - u_bearing);
+      float cr = cos(r), sr = sin(r);
+      float scl = a_rot < -1500.0 ? 1.0 : u_sprScale;
+      vec2 a = a_off * scl;
+      vec2 o = vec2(a.x * cr - a.y * sr, a.x * sr + a.y * cr);
       p.xy += vec2(o.x, -o.y) * 2.0 / u_view * p.w;
       gl_Position = p; v_uv = a_uv; v_col = a_col; v_gray = a_gray;
     }`;
@@ -340,39 +348,148 @@
     precision mediump float; uniform sampler2D u_tex; varying vec2 v_uv; varying vec4 v_col; varying float v_gray;
     void main() {
       vec4 c = texture2D(u_tex, v_uv) * v_col;
-      // a bus that is not the one picked: pale grey, faded (premultiplied alpha). Lifted toward white
-      // so a rendered bus and its shadow read as a light silhouette, not a dark smudge
       float l = dot(c.rgb, vec3(0.299, 0.587, 0.114));
       gl_FragColor = mix(c, vec4(vec3(l * 0.5 + 0.42 * c.a), c.a) * 0.5, v_gray);
     }`;
-  const STRIDE = 12;                       // pos2 off2 uv2 rot1 col4 gray1
-  let vbuf = new Float32Array(STRIDE * 6 * 4096), nverts = 0, ref = [0.5, 0.5], UV = null, SEGS = [];
+  const VS_INST = `
+    attribute vec2 a_corner;
+    attribute vec2 i_pos; attribute vec4 i_geom; attribute vec4 i_uv; attribute float i_rot; attribute vec4 i_col; attribute float i_gray;
+    uniform mat4 u_matrix; uniform vec2 u_view; uniform float u_bearing; uniform float u_sprScale;
+    varying vec2 v_uv; varying vec4 v_col; varying float v_gray;
+    void main() {
+      vec4 p = u_matrix * vec4(i_pos, 0.0, 1.0);
+      float scl = i_rot < -1500.0 ? 1.0 : u_sprScale;
+      vec2 lp = vec2(i_geom.x + a_corner.x * i_geom.z, i_geom.y + a_corner.y * i_geom.w) * scl;
+      float r = i_rot < -500.0 ? 0.0 : (radians(i_rot) - u_bearing);
+      float cr = cos(r), sr = sin(r);
+      vec2 o = vec2(lp.x * cr - lp.y * sr, lp.x * sr + lp.y * cr);
+      p.xy += vec2(o.x, -o.y) * 2.0 / u_view * p.w;
+      gl_Position = p;
+      v_uv = mix(i_uv.xy, i_uv.zw, a_corner + 0.5);
+      v_col = i_col;
+      v_gray = i_gray;
+    }`;
+  const STRIDE = 12;                       // triangle shadow vertices: pos2 off2 uv2 rot1 col4 gray1
+  const STRIDE_INST = 16;                  // instanced sprites: pos2 geom4(dx,dy,w,h) uv4 rot1 col4 gray1
+  let vbuf = new Float32Array(STRIDE * 3 * 2048), nverts = 0;
+  let ibuf = new Float32Array(STRIDE_INST * 2048), ninst = 0;
+  let lbuf = new Float32Array(STRIDE_INST * 512), nlinst = 0;
+  let ref = [0.5, 0.5], UV = null, SEGS_TRI = [], bufScale = 1, lastUpdateZ = 10.8, anyMoving = false;
+  let USE_INSTANCED = false;
+  const _mat = new Float32Array(16);
   const hex = h => [parseInt(h.slice(1, 3), 16) / 255, parseInt(h.slice(3, 5), 16) / 255, parseInt(h.slice(5, 7), 16) / 255];
   const COLS = {};
   const mercX = lng => (lng + 180) / 360;
   const mercY = lat => (180 - (180 / Math.PI) * Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360))) / 360;
 
+  function quadLbl(mx, my, w, h, uv, a, dy, dx, gray) {
+    if ((nlinst + 1) * STRIDE_INST > lbuf.length) {
+      const nb = new Float32Array(lbuf.length * 2); nb.set(lbuf); lbuf = nb;
+    }
+    const o = nlinst++ * STRIDE_INST;
+    lbuf[o] = mx; lbuf[o + 1] = my;
+    lbuf[o + 2] = dx; lbuf[o + 3] = dy; lbuf[o + 4] = w; lbuf[o + 5] = h;
+    lbuf[o + 6] = uv[0]; lbuf[o + 7] = uv[1]; lbuf[o + 8] = uv[2]; lbuf[o + 9] = uv[3];
+    lbuf[o + 10] = -2000; lbuf[o + 11] = a; lbuf[o + 12] = a; lbuf[o + 13] = a; lbuf[o + 14] = a; lbuf[o + 15] = gray;
+  }
+
   function quad(mx, my, w, h, uv, rot, r, g, b, a, dy = 0, dx = 0, gray = 0) {
+    if (USE_INSTANCED) {
+      if ((ninst + 1) * STRIDE_INST > ibuf.length) {
+        const nb = new Float32Array(ibuf.length * 2); nb.set(ibuf); ibuf = nb;
+      }
+      const o = ninst++ * STRIDE_INST;
+      ibuf[o] = mx; ibuf[o + 1] = my;
+      ibuf[o + 2] = dx; ibuf[o + 3] = dy; ibuf[o + 4] = w; ibuf[o + 5] = h;
+      ibuf[o + 6] = uv[0]; ibuf[o + 7] = uv[1]; ibuf[o + 8] = uv[2]; ibuf[o + 9] = uv[3];
+      ibuf[o + 10] = rot; ibuf[o + 11] = r * a; ibuf[o + 12] = g * a; ibuf[o + 13] = b * a; ibuf[o + 14] = a; ibuf[o + 15] = gray;
+      return;
+    }
     if ((nverts + 6) * STRIDE > vbuf.length) { const nb = new Float32Array(vbuf.length * 2); nb.set(vbuf); vbuf = nb; }
     const x0 = -w / 2 + dx, x1 = w / 2 + dx, y0 = -h / 2 + dy, y1 = h / 2 + dy;
-    const P = [[x0, y0, uv[0], uv[1]], [x1, y0, uv[2], uv[1]], [x1, y1, uv[2], uv[3]], [x0, y0, uv[0], uv[1]], [x1, y1, uv[2], uv[3]], [x0, y1, uv[0], uv[3]]];
-    for (const [ox, oy, u, v] of P) {
+    const cr = r * a, cg = g * a, cb = b * a, u0 = uv[0], v0 = uv[1], u1 = uv[2], v1 = uv[3];
+    const write = (ox, oy, u, v) => {
       const o = nverts++ * STRIDE;
       vbuf[o] = mx; vbuf[o + 1] = my; vbuf[o + 2] = ox; vbuf[o + 3] = oy; vbuf[o + 4] = u; vbuf[o + 5] = v;
-      vbuf[o + 6] = rot; vbuf[o + 7] = r * a; vbuf[o + 8] = g * a; vbuf[o + 9] = b * a; vbuf[o + 10] = a; vbuf[o + 11] = gray;
-    }
+      vbuf[o + 6] = rot; vbuf[o + 7] = cr; vbuf[o + 8] = cg; vbuf[o + 9] = cb; vbuf[o + 10] = a; vbuf[o + 11] = gray;
+    };
+    write(x0, y0, u0, v0); write(x1, y0, u1, v0); write(x1, y1, u1, v1);
+    write(x0, y0, u0, v0); write(x1, y1, u1, v1); write(x0, y1, u0, v1);
   }
 
   // any triangle, offsets in screen px from (mx, my) (y down), one flat colour: the cast shadows
-  function tri3(mx, my, P, uv, a) {
+  function triPts(mx, my, x0, y0, x1, y1, x2, y2, u, v, a) {
     if ((nverts + 3) * STRIDE > vbuf.length) { const nb = new Float32Array(vbuf.length * 2); nb.set(vbuf); vbuf = nb; }
-    const u = (uv[0] + uv[2]) / 2, v = (uv[1] + uv[3]) / 2;
-    for (const [ox, oy] of P) {
-      const o = nverts++ * STRIDE;
-      vbuf[o] = mx; vbuf[o + 1] = my; vbuf[o + 2] = ox; vbuf[o + 3] = oy; vbuf[o + 4] = u; vbuf[o + 5] = v;
-      vbuf[o + 6] = -1000; vbuf[o + 7] = 0; vbuf[o + 8] = 0; vbuf[o + 9] = 0; vbuf[o + 10] = a; vbuf[o + 11] = 0;
-    }
+    let o = nverts * STRIDE;
+    vbuf[o] = mx; vbuf[o + 1] = my; vbuf[o + 2] = x0; vbuf[o + 3] = y0; vbuf[o + 4] = u; vbuf[o + 5] = v;
+    vbuf[o + 6] = -1000; vbuf[o + 7] = 0; vbuf[o + 8] = 0; vbuf[o + 9] = 0; vbuf[o + 10] = a; vbuf[o + 11] = 0;
+    o += STRIDE;
+    vbuf[o] = mx; vbuf[o + 1] = my; vbuf[o + 2] = x1; vbuf[o + 3] = y1; vbuf[o + 4] = u; vbuf[o + 5] = v;
+    vbuf[o + 6] = -1000; vbuf[o + 7] = 0; vbuf[o + 8] = 0; vbuf[o + 9] = 0; vbuf[o + 10] = a; vbuf[o + 11] = 0;
+    o += STRIDE;
+    vbuf[o] = mx; vbuf[o + 1] = my; vbuf[o + 2] = x2; vbuf[o + 3] = y2; vbuf[o + 4] = u; vbuf[o + 5] = v;
+    vbuf[o + 6] = -1000; vbuf[o + 7] = 0; vbuf[o + 8] = 0; vbuf[o + 9] = 0; vbuf[o + 10] = a; vbuf[o + 11] = 0;
+    nverts += 3;
   }
+
+  /* Dynamic GPU route-label atlas: renders crisp bold labels with halo once per unique text+colour,
+     uploading only dirty cells (160x28 px at 2x scale) so moving buses at street zoom create zero DOM churn. */
+  const LBL_CW = 160, LBL_CH = 28, LBL_COLS = 6, LBL_ROWS = 36, LBL_MAX = LBL_COLS * LBL_ROWS;
+  const LBL_W = LBL_CW * LBL_COLS, LBL_H = LBL_CH * LBL_ROWS;
+  const labelAtlas = {
+    tex: null, cellCv: null, cellCtx: null, map: new Map(), nextSlot: 0, dark: false,
+    ensure(gl) {
+      if (this.tex) return true;
+      this.cellCv = document.createElement('canvas');
+      this.cellCv.width = LBL_CW; this.cellCv.height = LBL_CH;
+      this.cellCtx = this.cellCv.getContext('2d');
+      this.tex = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, this.tex);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, LBL_W, LBL_H, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      this.dark = document.body.classList.contains('bm-dark');
+      return true;
+    },
+    getUV(gl, text, colHex, allowCreate = true) {
+      const darkNow = document.body.classList.contains('bm-dark');
+      if (darkNow !== this.dark) { this.dark = darkNow; this.map.clear(); this.nextSlot = 0; }
+      const k = text + '|' + colHex;
+      let uv = this.map.get(k);
+      if (uv || !allowCreate) return uv || null;
+      if (!gl) return null;
+      this.ensure(gl);
+      const slot = this.nextSlot % LBL_MAX;
+      this.nextSlot++;
+      if (this.map.size >= LBL_MAX) {
+        const oldest = this.map.keys().next().value;
+        if (oldest !== undefined) this.map.delete(oldest);
+      }
+      const colIdx = slot % LBL_COLS, rowIdx = (slot / LBL_COLS) | 0;
+      const g = this.cellCtx;
+      g.clearRect(0, 0, LBL_CW, LBL_CH);
+      g.font = '700 21px "Noto Sans", system-ui, sans-serif';
+      g.textAlign = 'center';
+      g.textBaseline = 'middle';
+      g.lineJoin = 'round';
+      g.lineWidth = 5;
+      g.strokeStyle = this.dark ? '#111111' : '#ffffff';
+      g.strokeText(text, LBL_CW / 2, LBL_CH / 2 + 0.5, LBL_CW - 8);
+      g.fillStyle = colHex;
+      g.fillText(text, LBL_CW / 2, LBL_CH / 2 + 0.5, LBL_CW - 8);
+      gl.bindTexture(gl.TEXTURE_2D, this.tex);
+      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+      gl.texSubImage2D(gl.TEXTURE_2D, 0, colIdx * LBL_CW, rowIdx * LBL_CH, gl.RGBA, gl.UNSIGNED_BYTE, this.cellCv);
+      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+      const u0 = (colIdx * LBL_CW + 0.5) / LBL_W, v0 = (rowIdx * LBL_CH + 0.5) / LBL_H;
+      const u1 = ((colIdx + 1) * LBL_CW - 0.5) / LBL_W, v1 = ((rowIdx + 1) * LBL_CH - 0.5) / LBL_H;
+      uv = [u0, v0, u1, v1];
+      this.map.set(k, uv);
+      return uv;
+    },
+  };
 
   /* Where the sun is (azimuth clockwise from north, elevation, degrees) at a moment and place:
      the usual low-precision solar formulae, good to a fraction of a degree, plenty for a shadow. */
@@ -409,38 +526,76 @@
      stays under every bus, night or day. The sprites themselves are lit from overhead (no side
      is the sunny one) so this shadow is the only cue. */
   const COS_T = Math.cos(50 * RAD);
-  const _H = [];
-  function hull(pts) {                       // monotone chain, pts [[x, y], ...] -> convex hull
-    pts.sort((p, q) => p[0] - q[0] || p[1] - q[1]);
-    const cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
-    const lo = [], up = [];
-    for (const p of pts) { while (lo.length > 1 && cr(lo[lo.length - 2], lo[lo.length - 1], p) <= 0) lo.pop(); lo.push(p); }
-    for (let i = pts.length - 1; i >= 0; i--) { const p = pts[i]; while (up.length > 1 && cr(up[up.length - 2], up[up.length - 1], p) <= 0) up.pop(); up.push(p); }
-    return lo.slice(0, -1).concat(up.slice(0, -1));
-  }
-  function shadow(mx, my, h, dims, pxm, bearing, sun, a, uv) {
-    const [L, W0, Ht] = dims, W = W0 - 0.35;   // the model's width includes its mirrors
-    // ground (east, north) metres -> screen px offsets from the anchor, y down
-    const B = bearing * RAD, cb = Math.cos(B), sb = Math.sin(B);
-    const scr = (e, n) => [(e * cb - n * sb) * pxm, -(e * sb + n * cb) * COS_T * pxm];
-    const hr = h * RAD, ax = [Math.sin(hr), Math.cos(hr)], cx = [Math.cos(hr), -Math.sin(hr)];
-    const [az, el] = sun;
-    const lit = el > 2 ? Math.min(1, (el - 2) / 10) : 0;   // fades in after sunrise, out before sunset
-    const len = lit ? Math.min(Ht / Math.tan(Math.max(el, 4) * RAD), Ht * 3.2) : 0;
-    const sx = -Math.sin(az * RAD) * len, sy = -Math.cos(az * RAD) * len;   // away from the sun
-    const layers = lit ? [[0.45, 0.11 * lit], [0.1, 0.11 * lit], [-0.3, 0.11 * lit]] : [];
-    layers.push([0.25, 0.09]);                                             // contact shadow, always
-    for (let k = 0; k < layers.length; k++) {
-      const [grow, al] = layers[k], cast = k < layers.length - 1;
-      const hl = L / 2 + grow, hw = W / 2 + grow;
-      _H.length = 0;
-      for (const [u, w] of [[hl, hw], [hl, -hw], [-hl, -hw], [-hl, hw]]) {
-        const e = ax[0] * u + cx[0] * w, n = ax[1] * u + cx[1] * w;
-        _H.push(scr(e, n));
-        if (cast) _H.push(scr(e + sx, n + sy));
+  const _hx = new Float64Array(16), _hy = new Float64Array(16);
+  const _ord = new Int32Array(16), _lo = new Int32Array(16), _up = new Int32Array(16);
+  const _hullIdx = new Int32Array(16);
+  const _sCorners = [[1, 1], [1, -1], [-1, -1], [-1, 1]];
+  function hullN(nPts) {
+    for (let i = 0; i < nPts; i++) _ord[i] = i;
+    // insertion sort (nPts <= 8) — zero closures or allocations
+    for (let i = 1; i < nPts; i++) {
+      const k = _ord[i], kx = _hx[k], ky = _hy[k];
+      let j = i - 1;
+      while (j >= 0 && (_hx[_ord[j]] > kx || (_hx[_ord[j]] === kx && _hy[_ord[j]] > ky))) {
+        _ord[j + 1] = _ord[j]; j--;
       }
-      const P = hull(_H);
-      for (let i = 1; i + 1 < P.length; i++) tri3(mx, my, [P[0], P[i], P[i + 1]], uv, al * a);
+      _ord[j + 1] = k;
+    }
+    const cross = (o, a, b) => (_hx[a] - _hx[o]) * (_hy[b] - _hy[o]) - (_hy[a] - _hy[o]) * (_hx[b] - _hx[o]);
+    let ln = 0, un = 0;
+    for (let i = 0; i < nPts; i++) {
+      const p = _ord[i];
+      while (ln > 1 && cross(_lo[ln - 2], _lo[ln - 1], p) <= 0) ln--;
+      _lo[ln++] = p;
+    }
+    for (let i = nPts - 1; i >= 0; i--) {
+      const p = _ord[i];
+      while (un > 1 && cross(_up[un - 2], _up[un - 1], p) <= 0) un--;
+      _up[un++] = p;
+    }
+    let hn = 0;
+    for (let i = 0; i < ln - 1; i++) _hullIdx[hn++] = _lo[i];
+    for (let i = 0; i < un - 1; i++) _hullIdx[hn++] = _up[i];
+    return hn;
+  }
+  const _SH_FULL = [[0.45, 0.11], [0.1, 0.11], [-0.3, 0.11], [0.25, 0.09]];
+  const _SH_FAST = [[0.2, 0.24], [0.25, 0.09]];
+  function shadow(mx, my, h, dims, pxm, bearing, sun, a, uv, fastMode) {
+    const L = dims[0], W = dims[1] - 0.35, Ht = dims[2];
+    const B = bearing * RAD, cb = Math.cos(B), sb = Math.sin(B);
+    const hr = h * RAD, ax0 = Math.sin(hr), ax1 = Math.cos(hr), cx0 = Math.cos(hr), cx1 = -Math.sin(hr);
+    const az = sun[0], el = sun[1];
+    const lit = el > 2 ? Math.min(1, (el - 2) / 10) : 0;
+    const len = lit ? Math.min(Ht / Math.tan(Math.max(el, 4) * RAD), Ht * 3.2) : 0;
+    const sx = -Math.sin(az * RAD) * len, sy = -Math.cos(az * RAD) * len;
+    const su = (uv[0] + uv[2]) * 0.5, sv = (uv[1] + uv[3]) * 0.5;
+    const layers = lit ? (fastMode ? _SH_FAST : _SH_FULL) : null;
+    const count = layers ? layers.length : 1;
+    for (let k = 0; k < count; k++) {
+      const cast = layers ? k < count - 1 : false;
+      const grow = layers ? layers[k][0] : 0.25;
+      const al = layers ? (cast ? layers[k][1] * lit : layers[k][1]) : 0.09;
+      const hl = L * 0.5 + grow, hw = W * 0.5 + grow;
+      let np = 0;
+      for (let c = 0; c < 4; c++) {
+        const u = _sCorners[c][0] * hl, w = _sCorners[c][1] * hw;
+        const e = ax0 * u + cx0 * w, n = ax1 * u + cx1 * w;
+        _hx[np] = (e * cb - n * sb) * pxm;
+        _hy[np] = -(e * sb + n * cb) * COS_T * pxm;
+        np++;
+        if (cast) {
+          const e2 = e + sx, n2 = n + sy;
+          _hx[np] = (e2 * cb - n2 * sb) * pxm;
+          _hy[np] = -(e2 * sb + n2 * cb) * COS_T * pxm;
+          np++;
+        }
+      }
+      const hn = hullN(np), p0 = _hullIdx[0];
+      const x0 = _hx[p0], y0 = _hy[p0], aa = al * a;
+      for (let i = 1; i + 1 < hn; i++) {
+        const pi = _hullIdx[i], pj = _hullIdx[i + 1];
+        triPts(mx, my, x0, y0, _hx[pi], _hy[pi], _hx[pj], _hy[pj], su, sv, aa);
+      }
     }
   }
   let DIMS = {};
@@ -503,17 +658,76 @@
       const pr = gl.createProgram();
       gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr);
       this.pr = pr; this.buf = gl.createBuffer();
+      this.bufCap = vbuf.byteLength;
+      gl.bindBuffer(gl.ARRAY_BUFFER, this.buf);
+      gl.bufferData(gl.ARRAY_BUFFER, this.bufCap, gl.DYNAMIC_DRAW);
       this.loc = {};
       for (const a of ['a_pos', 'a_off', 'a_uv', 'a_rot', 'a_col', 'a_gray']) this.loc[a] = gl.getAttribLocation(pr, a);
-      for (const u of ['u_matrix', 'u_view', 'u_bearing', 'u_tex']) this.loc[u] = gl.getUniformLocation(pr, u);
-      const at = BUSISO.atlas(MOBILE ? 1.0 : 1.25, MOBILE ? 2048 : 4096); UV = at.uv;
+      for (const u of ['u_matrix', 'u_view', 'u_bearing', 'u_sprScale', 'u_tex']) this.loc[u] = gl.getUniformLocation(pr, u);
+
+      const isGL2 = typeof WebGL2RenderingContext !== 'undefined' && gl instanceof WebGL2RenderingContext;
+      USE_INSTANCED = isGL2;
+      if (isGL2) {
+        this.vaoTri = gl.createVertexArray();
+        gl.bindVertexArray(this.vaoTri);
+        gl.bindBuffer(gl.ARRAY_BUFFER, this.buf);
+        const F = 4, l = this.loc;
+        const attrT = (n, sz, off) => { if (l[n] >= 0) { gl.enableVertexAttribArray(l[n]); gl.vertexAttribPointer(l[n], sz, gl.FLOAT, false, STRIDE * F, off * F); } };
+        attrT('a_pos', 2, 0); attrT('a_off', 2, 2); attrT('a_uv', 2, 4); attrT('a_rot', 1, 6); attrT('a_col', 4, 7); attrT('a_gray', 1, 11);
+
+        const prI = gl.createProgram();
+        gl.attachShader(prI, sh(gl.VERTEX_SHADER, VS_INST)); gl.attachShader(prI, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(prI);
+        this.prInst = prI;
+        this.locInst = {};
+        for (const a of ['a_corner', 'i_pos', 'i_geom', 'i_uv', 'i_rot', 'i_col', 'i_gray']) this.locInst[a] = gl.getAttribLocation(prI, a);
+        for (const u of ['u_matrix', 'u_view', 'u_bearing', 'u_sprScale', 'u_tex']) this.locInst[u] = gl.getUniformLocation(prI, u);
+
+        this.quadBuf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, this.quadBuf);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5]), gl.STATIC_DRAW);
+
+        const initInstVAO = buf => {
+          const vao = gl.createVertexArray();
+          gl.bindVertexArray(vao);
+          const li = this.locInst;
+          gl.bindBuffer(gl.ARRAY_BUFFER, this.quadBuf);
+          gl.enableVertexAttribArray(li.a_corner);
+          gl.vertexAttribPointer(li.a_corner, 2, gl.FLOAT, false, 8, 0);
+          gl.vertexAttribDivisor(li.a_corner, 0);
+          gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+          const attrI = (n, sz, off) => {
+            if (li[n] >= 0) {
+              gl.enableVertexAttribArray(li[n]);
+              gl.vertexAttribPointer(li[n], sz, gl.FLOAT, false, STRIDE_INST * F, off * F);
+              gl.vertexAttribDivisor(li[n], 1);
+            }
+          };
+          attrI('i_pos', 2, 0); attrI('i_geom', 4, 2); attrI('i_uv', 4, 6); attrI('i_rot', 1, 10); attrI('i_col', 4, 11); attrI('i_gray', 1, 15);
+          gl.bindVertexArray(null);
+          return vao;
+        };
+
+        this.instBuf = gl.createBuffer();
+        this.instCap = ibuf.byteLength;
+        gl.bindBuffer(gl.ARRAY_BUFFER, this.instBuf);
+        gl.bufferData(gl.ARRAY_BUFFER, this.instCap, gl.DYNAMIC_DRAW);
+        this.vaoInst = initInstVAO(this.instBuf);
+
+        this.lblBuf = gl.createBuffer();
+        this.lblCap = lbuf.byteLength;
+        gl.bindBuffer(gl.ARRAY_BUFFER, this.lblBuf);
+        gl.bufferData(gl.ARRAY_BUFFER, this.lblCap, gl.DYNAMIC_DRAW);
+        this.vaoLabels = initInstVAO(this.lblBuf);
+      }
+      gl.bindBuffer(gl.ARRAY_BUFFER, null);
+
+      const at = BUSISO.atlas(MOBILE ? 1.0 : 1.25, MOBILE ? 2048 : 4096, { crowds: [1] }); UV = at.uv;
       this.gl = gl; this.iso = at;
       this.tex = gl.createTexture();
       this.upload(at.canvas);
       this.dirty = true;
       load3D(this);
     },
-    // a WebGL2 context (MapLibre 4) mipmaps any size: no shimmer when a big sprite is drawn small
     texture(src) { const t = this.gl.createTexture(); this.upload(src, t); return t; },
     upload(src, tex = this.tex) {
       const gl = this.gl, mip = typeof WebGL2RenderingContext !== 'undefined' && gl instanceof WebGL2RenderingContext;
@@ -528,26 +742,87 @@
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
     },
     render(gl, matrix) {
-      if (!on || !nverts) return;
-      const l = this.loc;
-      gl.useProgram(this.pr);
-      gl.bindBuffer(gl.ARRAY_BUFFER, this.buf);
-      if (this.dirty) { gl.bufferData(gl.ARRAY_BUFFER, vbuf.subarray(0, nverts * STRIDE), gl.DYNAMIC_DRAW); this.dirty = false; }
-      const F = 4;
-      const attr = (n, size, off) => { gl.enableVertexAttribArray(l[n]); gl.vertexAttribPointer(l[n], size, gl.FLOAT, false, STRIDE * F, off * F); };
-      attr('a_pos', 2, 0); attr('a_off', 2, 2); attr('a_uv', 2, 4); attr('a_rot', 1, 6); attr('a_col', 4, 7); attr('a_gray', 1, 11);
-      // positions are relative to `ref` for float precision; fold the offset into the matrix
-      const M = Array.from(matrix), rx = ref[0], ry = ref[1];
-      M[12] = matrix[0] * rx + matrix[4] * ry + matrix[12]; M[13] = matrix[1] * rx + matrix[5] * ry + matrix[13];
-      M[14] = matrix[2] * rx + matrix[6] * ry + matrix[14]; M[15] = matrix[3] * rx + matrix[7] * ry + matrix[15];
-      gl.uniformMatrix4fv(l.u_matrix, false, new Float32Array(M));
+      if (!on || (!nverts && !ninst && !nlinst)) return;
+      for (let i = 0; i < 16; i++) _mat[i] = matrix[i];
+      const rx = ref[0], ry = ref[1];
+      _mat[12] = matrix[0] * rx + matrix[4] * ry + matrix[12]; _mat[13] = matrix[1] * rx + matrix[5] * ry + matrix[13];
+      _mat[14] = matrix[2] * rx + matrix[6] * ry + matrix[14]; _mat[15] = matrix[3] * rx + matrix[7] * ry + matrix[15];
       const cv = map.getCanvas();
-      gl.uniform2f(l.u_view, cv.clientWidth, cv.clientHeight);
-      gl.uniform1f(l.u_bearing, map.getBearing() * Math.PI / 180);
-      gl.activeTexture(gl.TEXTURE0); gl.uniform1i(l.u_tex, 0);
+      const vw = cv.clientWidth || 1, vh = cv.clientHeight || 1;
+      const bearingRad = map.getBearing() * RAD;
+      const sprScale = bufScale ? Math.max(0.45, Math.min(2.2, BUSMAP.busScale(map.getZoom()) / bufScale)) : 1.0;
+
+      gl.activeTexture(gl.TEXTURE0);
       gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-      // runs of vertices, each with its texture: the sheet, or a model's close-up sheet
-      for (const [tex, a, n] of SEGS) { gl.bindTexture(gl.TEXTURE_2D, tex || this.tex); gl.drawArrays(gl.TRIANGLES, a, n); }
+
+      // Pass 1: Triangle pass (cast shadows at z >= 13, or all sprites on WebGL1 fallback)
+      if (nverts > 0) {
+        const l = this.loc;
+        gl.useProgram(this.pr);
+        gl.bindBuffer(gl.ARRAY_BUFFER, this.buf);
+        if (this.dirty) {
+          const needBytes = nverts * STRIDE * 4;
+          if (needBytes > this.bufCap) {
+            this.bufCap = Math.max(needBytes, this.bufCap * 2);
+            gl.bufferData(gl.ARRAY_BUFFER, this.bufCap, gl.DYNAMIC_DRAW);
+          }
+          gl.bufferSubData(gl.ARRAY_BUFFER, 0, vbuf.subarray(0, nverts * STRIDE));
+        }
+        if (this.vaoTri) gl.bindVertexArray(this.vaoTri);
+        else {
+          const F = 4, attr = (n, size, off) => { gl.enableVertexAttribArray(l[n]); gl.vertexAttribPointer(l[n], size, gl.FLOAT, false, STRIDE * F, off * F); };
+          attr('a_pos', 2, 0); attr('a_off', 2, 2); attr('a_uv', 2, 4); attr('a_rot', 1, 6); attr('a_col', 4, 7); attr('a_gray', 1, 11);
+        }
+        gl.uniformMatrix4fv(l.u_matrix, false, _mat);
+        gl.uniform2f(l.u_view, vw, vh);
+        gl.uniform1f(l.u_bearing, bearingRad);
+        gl.uniform1f(l.u_sprScale, sprScale);
+        gl.uniform1i(l.u_tex, 0);
+        for (const [tex, a, n] of SEGS_TRI) { gl.bindTexture(gl.TEXTURE_2D, tex || this.tex); gl.drawArrays(gl.TRIANGLES, a, n); }
+        if (this.vaoTri) gl.bindVertexArray(null);
+      }
+
+      // Pass 2: WebGL2 hardware-instanced sprites + dedicated label VAO (zero per-frame pointer rebinds)
+      if (USE_INSTANCED && (ninst > 0 || nlinst > 0)) {
+        const li = this.locInst;
+        gl.useProgram(this.prInst);
+        gl.uniformMatrix4fv(li.u_matrix, false, _mat);
+        gl.uniform2f(li.u_view, vw, vh);
+        gl.uniform1f(li.u_bearing, bearingRad);
+        gl.uniform1f(li.u_sprScale, sprScale);
+        gl.uniform1i(li.u_tex, 0);
+        if (ninst > 0) {
+          if (this.dirty) {
+            gl.bindBuffer(gl.ARRAY_BUFFER, this.instBuf);
+            const needI = ninst * STRIDE_INST * 4;
+            if (needI > this.instCap) {
+              this.instCap = Math.max(needI, this.instCap * 2);
+              gl.bufferData(gl.ARRAY_BUFFER, this.instCap, gl.DYNAMIC_DRAW);
+            }
+            gl.bufferSubData(gl.ARRAY_BUFFER, 0, ibuf.subarray(0, ninst * STRIDE_INST));
+          }
+          gl.bindTexture(gl.TEXTURE_2D, this.tex);
+          gl.bindVertexArray(this.vaoInst);
+          gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, ninst);
+        }
+        if (nlinst > 0 && labelAtlas.tex) {
+          if (this.dirty) {
+            gl.bindBuffer(gl.ARRAY_BUFFER, this.lblBuf);
+            const needL = nlinst * STRIDE_INST * 4;
+            if (needL > this.lblCap) {
+              this.lblCap = Math.max(needL, this.lblCap * 2);
+              gl.bufferData(gl.ARRAY_BUFFER, this.lblCap, gl.DYNAMIC_DRAW);
+            }
+            gl.bufferSubData(gl.ARRAY_BUFFER, 0, lbuf.subarray(0, nlinst * STRIDE_INST));
+          }
+          gl.bindTexture(gl.TEXTURE_2D, labelAtlas.tex);
+          gl.bindVertexArray(this.vaoLabels);
+          gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, nlinst);
+        }
+        gl.bindVertexArray(null);
+      }
+
+      this.dirty = false;
     },
   };
   // the picked bus: rings when zoomed out, light leaving its outline zoomed in (assets/busmap/selfx.js),
@@ -681,16 +956,34 @@
     return startIntroNow('replay');
   }
 
-  /* ── per-update: positions of buses in view -> vertex buffer ── */
+  /* ── per-update: positions of buses in view -> vertex / instance buffers ── */
   const lerp = (z, pts) => { if (z <= pts[0][0]) return pts[0][1]; for (let i = 1; i < pts.length; i++) if (z <= pts[i][0]) { const [z0, a] = pts[i - 1], [z1, b] = pts[i]; return a + (b - a) * (z - z0) / (z1 - z0); } return pts[pts.length - 1][1]; };
-  const fl0 = v => v[6] || '';
   let VIS = [];                            // [reg, lng, lat, halfSize] of what was drawn, for clicks and labels
+  let isZooming = false, isMoving = false, postZoomT = 0;
+  const settleUpdate = () => {
+    if (map.isMoving() || map.isZooming()) return;
+    isZooming = false; isMoving = false;
+    if (running) {
+      if (postZoomT) clearTimeout(postZoomT);
+      postZoomT = setTimeout(() => { postZoomT = 0; if (!isZooming && !isMoving && running && !map.isMoving() && !map.isZooming()) update(); }, 150);
+    }
+  };
+  map.on('zoomstart', () => { isZooming = true; isMoving = true; if (postZoomT) { clearTimeout(postZoomT); postZoomT = 0; } });
+  map.on('movestart', () => { isMoving = true; if (postZoomT) { clearTimeout(postZoomT); postZoomT = 0; } });
+  map.on('zoomend', settleUpdate);
+  map.on('moveend', () => {
+    if (!map.isZooming()) isZooming = false;
+    if (!map.isMoving()) isMoving = false;
+    settleUpdate();
+  });
   const P3 = [0, 0, 0];
+  const _glows = [], _buses = [], _marks = [], _snows = [], _zzs = [], _raw = [], _gpuLabels = [];
   function update() {
     if (!on || !FEED || !UV) return;
-    if (feedDown()) { introActive = false; nverts = 0; VIS = []; if (FX) FX.set(null); map.triggerRepaint(); labels(); return; }
+    if (feedDown()) { introActive = false; nverts = 0; ninst = 0; nlinst = 0; SEGS_TRI = []; VIS = []; anyMoving = false; if (FX) FX.set(null); map.triggerRepaint(); labels(); return; }
     const t = now(), z = map.getZoom(), b = map.getBounds();
     const calmNow = isCalm();
+    const movingNow = isZooming || isMoving || (map.isMoving && map.isMoving()) || (map.isZooming && map.isZooming());
     if (introActive && calmNow) finishIntro(t);
     const introElapsed = introActive ? Math.max(0, performance.now() - introStartPerf) : 0;
     const introRawU = introActive ? Math.min(1, introElapsed / INTRO_MS) : 1;
@@ -698,37 +991,41 @@
     const introAlpha = introActive ? Math.min(1, Math.max(0.15, introElapsed / 260)) : 1;
     if (introActive) introRouteCount = 0;
 
-    const padX = (b.getEast() - b.getWest()) * 0.2 + 0.01, padY = (b.getNorth() - b.getSouth()) * 0.2 + 0.01;
+    const padFrac = z >= 13 ? 0.08 : 0.14;
+    const padX = (b.getEast() - b.getWest()) * padFrac + 0.004, padY = (b.getNorth() - b.getSouth()) * padFrac + 0.004;
     const W = b.getWest() - padX, E = b.getEast() + padX, S_ = b.getSouth() - padY, N = b.getNorth() + padY;
     const city = z < 11.5, bearing = map.getBearing();
-    // 3D sprites: CW x CH logical px, anchored where the wheels meet the road
-    const s = BUSMAP.busScale(z);           // one size curve for every network's buses (busmap.js)
+    const s = BUSMAP.busScale(z);
+    bufScale = s; lastUpdateZ = z;
     const [CW, CH] = BUSISO.CELL, [, AY] = BUSISO.ANCHOR;
     const bw = CW * s, bh = CH * s, lift = -(AY - CH / 2) * s;
     const glowR = 12 * 9 * s * 1.35;
     const snowZ = z >= 12.5, snowPx = lerp(z, [[12.5, 10], [15, 14], [18, 18]]);
-    const hourNow = new Date(Date.now() + 19800000).getUTCHours();
     const pulseT = calmNow ? 0 : t * 2.4;
-    // a bus is picked: the buses on its route stay in colour (a rider wants to see where the others are)
     const selTr = selReg && TRACK.get(selReg), selSn = selTr ? snOf(selTr.v[1]) : null;
-    // zoomed out a 3D bus is a speck that is hard to find: buses are discs in their service colour with a
-    // heading arrow up to MK0, the 3D models from MK1, the two crossfading in between
     const MK0 = 12.6, MK1 = 13.6, mk = UV.disc ? Math.max(0, Math.min(1, (MK1 - z) / (MK1 - MK0))) : 0;
-    const mR = lerp(z, [[9, 3.5], [11, 5], [12.6, 7], [13.6, 8]]), marks = [];
+    const mR = lerp(z, [[9, 3.5], [11, 5], [12.6, 7], [13.6, 8]]);
     ref = [mercX((b.getWest() + b.getEast()) / 2), mercY((b.getNorth() + b.getSouth()) / 2)];
-    const glows = [], buses = [], snows = [], zzs = [], RAW = [];
-    let pick = null;
-    VIS = [];
+    _glows.length = 0; _buses.length = 0; _marks.length = 0; _snows.length = 0; _zzs.length = 0; _raw.length = 0; _gpuLabels.length = 0;
+    let pick = null, movingVis = 0;
+    VIS.length = 0;
+
+    // Prevent main-thread freeze when crossing z=11.5 or applying full routes: build at most 3.0ms/frame
+    const trackStartMs = performance.now();
+    const maxTracksPerTick = (movingNow || MOBILE) ? 10 : 28;
+    let tracksBuilt = 0;
+    const wantLbl = USE_INSTANCED && z >= 14 && !calmNow;
+    const lblCap = MOBILE ? 120 : 260;
+
     for (const [reg, tr] of TRACK) {
       const v = tr.v;
-      // cull on the fix first (cheap); a bus moves a few km at most between polls
       const cx0 = tr.home ? tr.home[0] : v[3], cy0 = tr.home ? tr.home[1] : v[2];
-      if (reg !== selReg && (cx0 < W - 0.05 || cx0 > E + 0.05 || cy0 < S_ - 0.05 || cy0 > N + 0.05)) continue;
+      if (reg !== selReg && (cx0 < W - 0.03 || cx0 > E + 0.03 || cy0 < S_ - 0.03 || cy0 > N + 0.03)) continue;
       if (reg !== selReg && !passes(v[6])) continue;
       const fl = v[6] || '';
-      const waiting = fl.includes('u');      // waiting for next trip
-      const ghost = fl.includes('n');        // no trip / unmatched route
-      const frozen = fl.includes('s');       // stale or delayed fix: strictly frozen
+      const waiting = fl.includes('u');
+      const ghost = fl.includes('n');
+      const frozen = fl.includes('s');
       const depot = fl.includes('p');
       const prevD = tr.lastD;
 
@@ -749,112 +1046,144 @@
       }
 
       if (!animatedRoute) {
-        if (city && !tr.ready) {
-          // city view: the GPS fix as-is — no route geometry built, nothing to animate
+        if (tr.geoVer !== geoEpoch && !movingNow && tracksBuilt < maxTracksPerTick && performance.now() - trackStartMs < 3.0) {
+          tr.ready = false; tr.geoVer = geoEpoch;
+        }
+        if ((city && !tr.ready) || (!tr.ready && (movingNow || tracksBuilt >= maxTracksPerTick || performance.now() - trackStartMs >= 3.0))) {
           glide(tr, t, P3); tr.shown = [P3[0], P3[1]];
           if (!frozen && !waiting) tr.moving = t;
-        } else posOf(tr, t, P3);
+        } else {
+          if (!tr.ready) { makeTrack(tr); tr.geoVer = geoEpoch; tracksBuilt++; }
+          posOf(tr, t, P3);
+        }
       }
 
       const lng0 = P3[0], lat0 = P3[1], h = P3[2];
       if (reg !== selReg && (lng0 < W || lng0 > E || lat0 < S_ || lat0 > N)) continue;
-      if (tr.lastD != null && prevD != null && tr.lastD - prevD > 0.05) tr.moving = t; // moved since last update
+      if (tr.lastD != null && prevD != null && tr.lastD - prevD > 0.05) tr.moving = t;
       const rx = mercX(lng0) - ref[0], ry = mercY(lat0) - ref[1];
-      RAW.push([tr, rx, ry, h]);
-      // drawn where it is, nudged aside if it would sit on top of another bus (separate())
+      _raw.push([tr, rx, ry, h]);
       const mx = rx + (tr.ox || 0), my = ry + (tr.oy || 0);
       const lng = lng0 + (tr.ox || 0) * 360, lat = lat0 - (tr.oy || 0) * 360 * Math.cos(lat0 * Math.PI / 180);
-      const st = stOf(fl), lv = ST[st].lv, col = COLS[st] || (COLS[st] = hex(ST[st].col));
-      const isMoving = !frozen && !waiting && !ghost && t - (tr.moving || 0) < 3, sel = reg === selReg;
-      // a bus or a route is picked: other routes go black and white (a picked bus's own route stays in colour)
+      const st = stOf(fl), col = COLS[st] || (COLS[st] = hex(ST[st].col));
+      const isMoving = !frozen && !waiting && !ghost && (animatedRoute || t - (tr.moving || 0) < 3), sel = reg === selReg;
+      if (isMoving || tr.from) movingVis++;
       const gray = selReg ? (sel || snOf(v[1]) === selSn ? 0 : 1) : focusSn ? (snOf(v[1]) === focusSn ? 0 : 1) : 0;
-      if (isMoving && !sel && !gray) {     // the picked bus has its own light (selfx.js)
+      if (isMoving && !sel && !gray) {
         const ph = (reg.charCodeAt(1) * 7 + reg.charCodeAt(reg.length - 1) * 13) % 628 / 100;
-        glows.push([mx, my, glowR, col, (0.30 + 0.14 * Math.sin(pulseT + ph)) * (z < 12 ? 0.6 : 1) * introAlpha]);
+        _glows.push([mx, my, glowR, col, (0.30 + 0.14 * Math.sin(pulseT + ph)) * (z < 12 ? 0.6 : 1) * introAlpha]);
       }
       const dir = Math.round((((h - bearing) % 360 + 360) % 360) / 22.5) % 16;
-      const cr = crowdOf(v[1], hourNow), lvl = cr ? cr.level : 1;
-      // parked at a terminus (or waiting for its next trip): drawn faded, labelled "parked", and
-      // at street zoom it sleeps - a standing bus at the end of its route is not on its way to you
-      // MTC lists a bus under its next trip early, sometimes while it still finishes the last one:
-      // only a bus that has also stood still for 90 s counts as parked
       const still = t - (tr.moving || 0) > 90;
       let sleep = waiting && still;
       if (!sleep && still) {
-        const stList = stopsOf(v[1]);
-        if (stList && stList.length > 1) {
-          const cx = K * Math.cos(lat * Math.PI / 180), far = s_ => Math.hypot((s_[3] - lng) * cx, (s_[2] - lat) * K);
-          sleep = Math.min(far(stList[0]), far(stList[stList.length - 1])) < 400;
+        if (tr._sleepAt && t - tr._sleepAt < 5) {
+          sleep = tr._sleepVal;
+        } else {
+          const stList = stopsOf(v[1]);
+          if (stList && stList.length > 1) {
+            const cx = K * Math.cos(lat * Math.PI / 180), far = s_ => Math.hypot((s_[3] - lng) * cx, (s_[2] - lat) * K);
+            sleep = Math.min(far(stList[0]), far(stList[stList.length - 1])) < 400;
+          }
+          tr._sleepAt = t; tr._sleepVal = sleep;
         }
       }
-      // flag p: the collector found it standing in a depot (or at a terminus away from its next stop) for 5 min:
-      // not in service, whatever MTC's trip data says (J1383 / J1041 on A51 in Chrompet depot, 16 Nov)
       tr.depot = depot;
       tr.parked = (sleep || tr.depot) && !ghost;
-      // the archive's 3D models once their atlas has loaded (UV3D), the drawn ones until then
-      const key = UV3D ? `${ST[st].m}:${dir}` : `${lv}:${dir}:${lvl}`;
-      // a ghost keeps its livery, see-through, unless something else is picked
+      const key = ST_KEYS[st][dir];
       const ba = (sel ? 1 : ghost ? (gray ? 0.6 : 0.42) : sleep ? 0.5 : 1) * introAlpha;
-      if (mk > 0) marks.push([mx, my, col, gray, ba * mk, h, sel ? 1 : 0, (frozen || sleep || tr.depot || ghost || waiting) ? 0 : 1]);
-      if (mk < 1) buses.push([mx, my, key, gray, ba * (1 - mk), dir * 22.5 + bearing, sel ? 1 : 0]);   // the heading the sprite shows
-      if (z >= 13 && mk < 0.5 && sleep && !ghost && !gray) zzs.push([mx, my, (reg.charCodeAt(reg.length - 1) % 10) / 10]);
-      // above the bus: a snowflake for AC, a wheelchair for a ramp, side by side when both
+      if (mk > 0) _marks.push([mx, my, col, gray, ba * mk, h, sel ? 1 : 0, (frozen || sleep || tr.depot || ghost || waiting) ? 0 : 1]);
+      if (mk < 1) _buses.push([mx, my, key, gray, ba * (1 - mk), dir * 22.5 + bearing, sel ? 1 : 0]);
+      if (!movingNow && z >= 13 && mk < 0.5 && sleep && !ghost && !gray && _zzs.length < 40) _zzs.push([mx, my, (reg.charCodeAt(reg.length - 1) % 10) / 10]);
       if (snowZ && mk < 0.5) {
         const bs = [fl.includes('a') && UV.snow, fl.includes('l') && UV.acc].filter(Boolean);
-        bs.forEach((u, i) => snows.push([mx, my, -(AY * s + snowPx * 0.55), gray, u, (i - (bs.length - 1) / 2) * snowPx * 1.1]));
+        bs.forEach((u, i) => _snows.push([mx, my, -(AY * s + snowPx * 0.55), gray, u, (i - (bs.length - 1) / 2) * snowPx * 1.1]));
+      }
+      if ((wantLbl || (z >= 14 && _gpuLabels.length < lblCap)) && _gpuLabels.length < lblCap && USE_INSTANCED) {
+        const rawLbl = busSn(tr) + (depot ? ' · in depot' : tr.parked ? (waiting ? ' · waiting' : ' · parked') : '');
+        const txt = rawLbl.length > 22 ? rawLbl.slice(0, 21) + '…' : rawLbl;
+        const cHex = gray || tr.parked ? '#8a8a8a' : ST[st].col;
+        _gpuLabels.push([mx, my, txt, cHex, gray ? 0.75 : 1, gray]);
       }
       VIS.push([reg, lng, lat, Math.max(14, 12 * 9 * s * 0.45), gray]);
       if (sel) pick = { id: reg, lng, lat, col, rect: UV[key] || [0, 0, 0, 0], bw, bh, lift, mk, discR: mR * 1.35 + 1.75, z };
     }
+    anyMoving = movingVis > 0;
     if (introActive && introRawU >= 1) {
       finishIntro(t);
     }
-    separate(RAW, z, bw);
+    if (!movingNow) separate(_raw, z, bw);
     if (FX) FX.set(pick);
-    nverts = 0; SEGS = [];
-    const seg = tex => { const L = SEGS[SEGS.length - 1]; if (L && L[0] === tex) return; if (L) L[2] = nverts - L[1]; SEGS.push([tex, nverts, 0]); };
-    seg(null);
-    for (const [mx, my, r, c, a] of glows) quad(mx, my, r, r, UV.glow, -1000, c[0], c[1], c[2], a);
-    // shadows on the road, under every bus, from the sun as it is now (street zooms, the 3D buses)
-    if (UV.px && z >= 13) {
+
+    nverts = 0; ninst = 0; nlinst = 0; SEGS_TRI = [];
+    const glCtx = glLayer.gl;
+    // Shadows go to triangle pass (nverts / SEGS_TRI) — skipped while zoomed or pinned in high motion to avoid 8k vertex churn
+    if (!movingNow && UV.px && z >= 13 && _buses.length) {
+      SEGS_TRI.push([null, 0, 0]);
       const sun = sunNow(), pxm = 9 * s, fade = Math.min(1, z - 13);
-      for (const [mx, my, key, g, a, h] of buses) shadow(mx, my, h, DIMS[key.split(':')[0]] || DIM0, pxm, bearing, sun, fade * (g ? 0.4 : 1) * a * a, UV.px);
+      const fastShadow = MOBILE || _buses.length > 100;
+      for (const [mx, my, key, g, a, h] of _buses) shadow(mx, my, h, DIMS[key.split(':')[0]] || DIM0, pxm, bearing, sun, fade * (g ? 0.4 : 1) * a * a, UV.px, fastShadow);
+      SEGS_TRI[0][2] = nverts;
     }
-    // back to front: farther (higher on screen) first; the picked buses over the greyed ones.
-    // Close up, each model in view from its own sheet (loadHi), drawn over the rest
-    buses.sort((p, q) => (q[3] - p[3]) || (p[6] - q[6]) || (p[1] - q[1]));   // the picked bus over everything
-    const hiOn = UV3D && z >= HI_Z, hiQ = {};
-    for (const bq of buses) {
-      const [mx, my, key, g, a] = bq, m = hiOn && key.split(':')[0];
-      if (m) { loadHi(m); if (HI[m] && typeof HI[m] === 'object') { (hiQ[m] || (hiQ[m] = [])).push(bq); continue; } }
-      quad(mx, my, bw, bh, UV[key], -1000, a, a, a, a, lift, 0, g);   // premultiplied: fade all four
-    }
-    for (const m in hiQ) {
-      seg(HI[m]);
-      for (const [mx, my, key, g, a] of hiQ[m]) quad(mx, my, bw, bh, hiUV(+key.split(':')[1]), -1000, a, a, a, a, lift, 0, g);
-    }
-    seg(null);
-    if (marks.length) {
-      marks.sort((p, q) => (q[3] - p[3]) || (p[6] - q[6]) || (p[1] - q[1]));
-      for (const [mx, my, c, g, a, h, sl, run] of marks) {
-        const R = mR * (sl ? 1.35 : 1);
-        quad(mx, my, 2 * R + 3.5, 2 * R + 3.5, UV.disc, -1000, 1, 1, 1, a, 0, 0, g);          // white rim
-        quad(mx, my, 2 * R, 2 * R, UV.disc, -1000, c[0], c[1], c[2], a, 0, 0, g);              // service colour
-        // the heading arrow, just ahead of the disc; a standing bus (parked, depot, no trip) gets none
-        if (run) quad(mx, my, R * 1.5, R * 1.5, UV.arrow, h, c[0] * 0.8, c[1] * 0.8, c[2] * 0.8, a, -(R + R * 0.62), 0, g);
+
+    if (!USE_INSTANCED) {
+      if (nverts > 0 || (_glows.length + _buses.length + _marks.length + _snows.length + _zzs.length)) SEGS_TRI.push([null, nverts, 0]);
+      for (const [mx, my, r, c, a] of _glows) quad(mx, my, r, r, UV.glow, -1000, c[0], c[1], c[2], a);
+      _buses.sort((p, q) => (q[3] - p[3]) || (p[6] - q[6]) || (p[1] - q[1]));
+      for (const bq of _buses) {
+        const [mx, my, key, g, a] = bq;
+        quad(mx, my, bw, bh, UV[key], -1000, a, a, a, a, lift, 0, g);
+      }
+      if (_marks.length) {
+        _marks.sort((p, q) => (q[3] - p[3]) || (p[6] - q[6]) || (p[1] - q[1]));
+        for (const [mx, my, c, g, a, h, sl, run] of _marks) {
+          const R = mR * (sl ? 1.35 : 1);
+          quad(mx, my, 2 * R + 3.5, 2 * R + 3.5, UV.disc, -1000, 1, 1, 1, a, 0, 0, g);
+          quad(mx, my, 2 * R, 2 * R, UV.disc, -1000, c[0], c[1], c[2], a, 0, 0, g);
+          if (run) quad(mx, my, R * 1.5, R * 1.5, UV.arrow, h, c[0] * 0.8, c[1] * 0.8, c[2] * 0.8, a, -(R + R * 0.62), 0, g);
+        }
+      }
+      for (const [mx, my, dy, g, u, dx] of _snows) quad(mx, my, snowPx, snowPx, u, -1000, 1, 1, 1, 1, dy, dx, g);
+      if (UV.zzz) for (const [mx, my, ph0] of _zzs) for (let k = 0; k < 3; k++) {
+        const ph = ((CALM ? 0.5 : t * 0.45) + k / 3 + ph0) % 1, sz = (10 + 10 * ph) * Math.max(1, s * 1.8);
+        quad(mx, my, sz, sz, UV.zzz, -1000, 1, 1, 1, Math.sin(Math.PI * ph) * 0.95, -(AY * s + 4 + 26 * ph), 6 + 12 * ph);
+      }
+      if (SEGS_TRI.length) SEGS_TRI[SEGS_TRI.length - 1][2] = nverts - SEGS_TRI[SEGS_TRI.length - 1][1];
+    } else {
+      for (const [mx, my, r, c, a] of _glows) quad(mx, my, r, r, UV.glow, -1000, c[0], c[1], c[2], a);
+      _buses.sort((p, q) => (q[3] - p[3]) || (p[6] - q[6]) || (p[1] - q[1]));
+      for (const bq of _buses) {
+        const [mx, my, key, g, a] = bq;
+        quad(mx, my, bw, bh, UV[key], -1000, a, a, a, a, lift, 0, g);
+      }
+      if (_marks.length) {
+        _marks.sort((p, q) => (q[3] - p[3]) || (p[6] - q[6]) || (p[1] - q[1]));
+        for (const [mx, my, c, g, a, h, sl, run] of _marks) {
+          const R = mR * (sl ? 1.35 : 1);
+          quad(mx, my, 2 * R + 3.5, 2 * R + 3.5, UV.disc, -1000, 1, 1, 1, a, 0, 0, g);
+          quad(mx, my, 2 * R, 2 * R, UV.disc, -1000, c[0], c[1], c[2], a, 0, 0, g);
+          if (run) quad(mx, my, R * 1.5, R * 1.5, UV.arrow, h, c[0] * 0.8, c[1] * 0.8, c[2] * 0.8, a, -(R + R * 0.62), 0, g);
+        }
+      }
+      for (const [mx, my, dy, g, u, dx] of _snows) quad(mx, my, snowPx, snowPx, u, -2000, 1, 1, 1, 1, dy, dx, g);
+      if (UV.zzz) for (const [mx, my, ph0] of _zzs) for (let k = 0; k < 3; k++) {
+        const ph = ((CALM ? 0.5 : t * 0.45) + k / 3 + ph0) % 1, sz = (10 + 10 * ph) * Math.max(1, s * 1.8);
+        quad(mx, my, sz, sz, UV.zzz, -2000, 1, 1, 1, Math.sin(Math.PI * ph) * 0.95, -(AY * s + 4 + 26 * ph), 6 + 12 * ph);
+      }
+      if (_gpuLabels.length && glCtx) {
+        labelAtlas.ensure(glCtx);
+        // Never block active zoom/pan frames with canvas rasterization + gl.texSubImage2D; reuse cached labels only
+        const allowCreate = !movingNow;
+        for (const [mx, my, txt, cHex, alpha, gray] of _gpuLabels) {
+          const luv = labelAtlas.getUV(glCtx, txt, cHex, allowCreate);
+          if (luv) quadLbl(mx, my, LBL_CW * 0.5, LBL_CH * 0.5, luv, alpha, 19, 0, gray);
+        }
       }
     }
-    for (const [mx, my, dy, g, u, dx] of snows) quad(mx, my, snowPx, snowPx, u, -1000, 1, 1, 1, 1, dy, dx, g);
-    // three z's drifting up and fading, out of phase with each other and other buses
-    if (UV.zzz) for (const [mx, my, ph0] of zzs) for (let k = 0; k < 3; k++) {
-      const ph = ((CALM ? 0.5 : t * 0.45) + k / 3 + ph0) % 1, sz = (10 + 10 * ph) * Math.max(1, s * 1.8);
-      quad(mx, my, sz, sz, UV.zzz, -1000, 1, 1, 1, Math.sin(Math.PI * ph) * 0.95, -(AY * s + 4 + 26 * ph), 6 + 12 * ph);
-    }
-    SEGS[SEGS.length - 1][2] = nverts - SEGS[SEGS.length - 1][1];
+
     glLayer.dirty = true;
     map.triggerRepaint();
-    labels();
-    // Follow this bus: keep it in the middle (moveend below skips the move this makes)
+    if (!USE_INSTANCED) labels();
     if (follow && selReg) {
       const e = VIS.find(x => x[0] === selReg), c = map.getCenter();
       if (e && (Math.abs(c.lng - e[1]) > 1e-6 || Math.abs(c.lat - e[2]) > 1e-6)) { following = true; map.setCenter([e[1], e[2]]); following = false; }
@@ -923,6 +1252,7 @@
   const LBL = new Map();
   let lblBox = null;
   function labels() {
+    if (USE_INSTANCED) return;
     if (!lblBox) {
       lblBox = document.createElement('div'); lblBox.className = 'lv-lbls';
       map.getCanvasContainer().appendChild(lblBox);
@@ -943,12 +1273,13 @@
     placeLabels();
   }
   function placeLabels() {
+    if (USE_INSTANCED) return;
     for (const el of LBL.values()) {
       const q = map.project(el._ll);
       el.style.transform = `translate(${Math.round(q.x)}px, ${Math.round(q.y)}px) translate(-50%, 14px)`;
     }
   }
-  map.on('move', () => { if (LBL.size) placeLabels(); });
+  map.on('move', () => { if (!USE_INSTANCED && LBL.size) placeLabels(); });
 
   /* Pace: how often bus positions are recomputed. The map itself redraws on
      every pan or zoom regardless; this is only the animation clock. */
@@ -957,20 +1288,28 @@
     if (isCalm()) return 3000;
     if (introActive) return MOBILE ? 20 : 16;
     if (SAVE) return 3000;
+    if (isZooming || isMoving) return 180;
     if (z < 11) return 2000;
-    if (z < 13) return MOBILE ? 500 : 250;
-    return MOBILE ? 50 : 33;
+    if (!anyMoving && !selReg) return MOBILE ? 240 : 180;
+    if (z < 13) return MOBILE ? 450 : 250;
+    return MOBILE ? 65 : 33;
   }
   let lastU = 0;
   function loop(ts) {
     if (!running) return;
     rafId = requestAnimationFrame(loop);
     if (document.hidden || !FEED) return;
+    const movingNow = isZooming || isMoving;
+    if (movingNow && !introActive) {
+      const z = map.getZoom();
+      // Only refresh CPU buffers mid-zoom at the single disc<->3D transition (z=13.1); GPU u_sprScale handles smooth zooming everywhere else
+      const crossedSwitch = (lastUpdateZ < 13.1 && z >= 13.1) || (lastUpdateZ >= 13.1 && z < 13.1);
+      if (!isZooming || !crossedSwitch) return;
+    }
     if (ts - lastU < interval()) return;
     lastU = ts;
     update();
   }
-  map.on('moveend', () => { if (running && !following) update(); });
 
   function addLayers() {
     if (map.getLayer('live-gl')) return;
@@ -998,11 +1337,18 @@
   }
   window.liveBusAt = p => !!busAt(p);
   map.on('click', e => { const r = busAt(e.point); if (r) openBus(r); });
+  const HOVER_LAYERS = ['stops', 'stop-icons', 'stop-clusters', 'termini-pins', 'metro-stations', 'routes', 'route-labels'];
   let hoverT = 0;
   map.on('mousemove', e => {
-    if (performance.now() - hoverT < 80) return; hoverT = performance.now();
+    if (isZooming || (map.isMoving && map.isMoving())) return;
+    if (performance.now() - hoverT < 90) return; hoverT = performance.now();
     if (busAt(e.point)) map.getCanvas().style.cursor = 'pointer';
-    else if (map.getCanvas().style.cursor === 'pointer' && !map.queryRenderedFeatures(e.point).length) map.getCanvas().style.cursor = '';
+    else if (map.getCanvas().style.cursor === 'pointer') {
+      const activeLyrs = HOVER_LAYERS.filter(id => map.getLayer(id));
+      if (!activeLyrs.length || !map.queryRenderedFeatures(e.point, { layers: activeLyrs }).length) {
+        map.getCanvas().style.cursor = '';
+      }
+    }
   });
   // "c:<name>": a bus the collector could not place on one of our workings (a service
   // Chennai One does not carry, e.g. Chennai Ula) — shown under the operator's route name
@@ -1086,7 +1432,7 @@
   function stop() {
     clearInterval(pollT); pollT = null; running = false; introActive = false;
     if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
-    nverts = 0; VIS = []; if (FX) FX.set(null); map.triggerRepaint(); labels();
+    nverts = 0; ninst = 0; SEGS_TRI = []; SEGS_INST = []; VIS = []; if (FX) FX.set(null); map.triggerRepaint(); labels();
     pill();
     if (cardStop) paintStopArrivals();
   }
@@ -1356,7 +1702,15 @@
   }
   // trace the bus's own working on the map, the way tapping a route does
   function showBusRoute(code) {
-    const f = codeFeat(code); if (!f || !map.getSource('sel')) return;
+    let f = codeFeat(code);
+    const hasCoords = f && f.geometry && (f.geometry.type === 'MultiLineString' ? f.geometry.coordinates.length : (f.geometry.coordinates || []).length);
+    if (!hasCoords && window.__PUNE_APP__ && window.__PUNE_APP__.ensureFullRoutes) {
+      window.__PUNE_APP__.ensureFullRoutes().then(() => {
+        CODE_FEAT = null;
+        if (cardBus && TRACK.has(cardBus) && TRACK.get(cardBus).v[1] === code) showBusRoute(code);
+      });
+    }
+    if (!hasCoords || !map.getSource('sel')) return;
     const sn = snOf(code);
     selMarkers.forEach(m => m.remove()); selMarkers = [];
     map.getSource('sel').setData({ type: 'FeatureCollection', features: [{ type: 'Feature', geometry: f.geometry, properties: { ...f.properties, color: f.properties.color || hashColor(sn) } }] });

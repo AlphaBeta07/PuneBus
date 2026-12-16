@@ -62,17 +62,20 @@ const SELFX = (() => {
 
   function create(map, opts) {
     const buf = new Float32Array(STRIDE * 6 * 16);
-    let n = 0, cur = null, shown = null, t0 = 0, tOff = 0, on = true, rect = SQ, pending = false;
+    const _mat = new Float32Array(16);
+    let n = 0, cur = null, shown = null, t0 = 0, tOff = 0, on = true, rect = SQ, pendingTimer = null;
     function quad(w, h, uv, col, a, add, mode, dy = 0) {
       if (a <= 0.002 || (n + 6) * STRIDE > buf.length) return;
       const x0 = -w / 2, x1 = w / 2, y0 = -h / 2 + dy, y1 = h / 2 + dy;
-      const P = [[x0, y0, uv[0], uv[1]], [x1, y0, uv[2], uv[1]], [x1, y1, uv[2], uv[3]], [x0, y0, uv[0], uv[1]], [x1, y1, uv[2], uv[3]], [x0, y1, uv[0], uv[3]]];
-      for (const [ox, oy, u, v] of P) {
+      const u0 = uv[0], v0 = uv[1], u1 = uv[2], v1 = uv[3];
+      const cr = col[0] * a, cg = col[1] * a, cb = col[2] * a, ca = a * (1 - add);
+      const write = (ox, oy, u, v) => {
         const o = n++ * STRIDE;
         buf[o] = 0; buf[o + 1] = 0; buf[o + 2] = ox; buf[o + 3] = oy; buf[o + 4] = u; buf[o + 5] = v;
-        // premultiplied; `add` lowers the alpha that darkens what is under it, so the light adds rather than covers
-        buf[o + 6] = col[0] * a; buf[o + 7] = col[1] * a; buf[o + 8] = col[2] * a; buf[o + 9] = a * (1 - add); buf[o + 10] = mode;
-      }
+        buf[o + 6] = cr; buf[o + 7] = cg; buf[o + 8] = cb; buf[o + 9] = ca; buf[o + 10] = mode;
+      };
+      write(x0, y0, u0, v0); write(x1, y0, u1, v0); write(x1, y1, u1, v1);
+      write(x0, y0, u0, v0); write(x1, y1, u1, v1); write(x0, y1, u0, v1);
     }
     const ring = (r, px, col, a, dy) => { const H = r / 0.8; quad(2 * H, 2 * H, SQ, col, a, 0.25, 2 + clamp(px / H, 0.004, 0.9), dy); };
     // the bus's outline, k times its size, padded so the blur and the swell have room inside the quad
@@ -129,6 +132,17 @@ const SELFX = (() => {
         this.pr = pr; this.buf = gl.createBuffer(); this.loc = {};
         for (const a of ['a_pos', 'a_off', 'a_uv', 'a_col', 'a_mode']) this.loc[a] = gl.getAttribLocation(pr, a);
         for (const u of ['u_matrix', 'u_view', 'u_tex', 'u_rect', 'u_tap']) this.loc[u] = gl.getUniformLocation(pr, u);
+        gl.bindBuffer(gl.ARRAY_BUFFER, this.buf);
+        gl.bufferData(gl.ARRAY_BUFFER, buf.byteLength, gl.DYNAMIC_DRAW);
+        if (typeof WebGL2RenderingContext !== 'undefined' && gl instanceof WebGL2RenderingContext) {
+          this.vao = gl.createVertexArray();
+          gl.bindVertexArray(this.vao);
+          const F = 4, l = this.loc;
+          const attr = (k, size, off) => { if (l[k] >= 0) { gl.enableVertexAttribArray(l[k]); gl.vertexAttribPointer(l[k], size, gl.FLOAT, false, STRIDE * F, off * F); } };
+          attr('a_pos', 2, 0); attr('a_off', 2, 2); attr('a_uv', 2, 4); attr('a_col', 4, 6); attr('a_mode', 1, 10);
+          gl.bindVertexArray(null);
+        }
+        gl.bindBuffer(gl.ARRAY_BUFFER, null);
       },
       render(gl, matrix) {
         if (!on || !shown) return;
@@ -138,14 +152,18 @@ const SELFX = (() => {
         const l = this.loc;
         gl.useProgram(this.pr);
         gl.bindBuffer(gl.ARRAY_BUFFER, this.buf);
-        gl.bufferData(gl.ARRAY_BUFFER, buf.subarray(0, n * STRIDE), gl.DYNAMIC_DRAW);
-        const F = 4, attr = (k, size, off) => { gl.enableVertexAttribArray(l[k]); gl.vertexAttribPointer(l[k], size, gl.FLOAT, false, STRIDE * F, off * F); };
-        attr('a_pos', 2, 0); attr('a_off', 2, 2); attr('a_uv', 2, 4); attr('a_col', 4, 6); attr('a_mode', 1, 10);
+        gl.bufferSubData(gl.ARRAY_BUFFER, 0, buf.subarray(0, n * STRIDE));
+        if (this.vao) gl.bindVertexArray(this.vao);
+        else {
+          const F = 4, attr = (k, size, off) => { gl.enableVertexAttribArray(l[k]); gl.vertexAttribPointer(l[k], size, gl.FLOAT, false, STRIDE * F, off * F); };
+          attr('a_pos', 2, 0); attr('a_off', 2, 2); attr('a_uv', 2, 4); attr('a_col', 4, 6); attr('a_mode', 1, 10);
+        }
         // the one point we draw is the origin: fold its position into the matrix (full float precision)
-        const M = Array.from(matrix), rx = mercX(shown.lng), ry = mercY(shown.lat);
-        M[12] = matrix[0] * rx + matrix[4] * ry + matrix[12]; M[13] = matrix[1] * rx + matrix[5] * ry + matrix[13];
-        M[14] = matrix[2] * rx + matrix[6] * ry + matrix[14]; M[15] = matrix[3] * rx + matrix[7] * ry + matrix[15];
-        gl.uniformMatrix4fv(l.u_matrix, false, new Float32Array(M));
+        for (let i = 0; i < 16; i++) _mat[i] = matrix[i];
+        const rx = mercX(shown.lng), ry = mercY(shown.lat);
+        _mat[12] = matrix[0] * rx + matrix[4] * ry + matrix[12]; _mat[13] = matrix[1] * rx + matrix[5] * ry + matrix[13];
+        _mat[14] = matrix[2] * rx + matrix[6] * ry + matrix[14]; _mat[15] = matrix[3] * rx + matrix[7] * ry + matrix[15];
+        gl.uniformMatrix4fv(l.u_matrix, false, _mat);
         const cv = map.getCanvas();
         gl.uniform2f(l.u_view, cv.clientWidth, cv.clientHeight);
         gl.uniform4f(l.u_rect, Math.min(rect[0], rect[2]), Math.min(rect[1], rect[3]), Math.max(rect[0], rect[2]), Math.max(rect[1], rect[3]));
@@ -153,16 +171,21 @@ const SELFX = (() => {
         gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex); gl.uniform1i(l.u_tex, 0);
         gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
         gl.drawArrays(gl.TRIANGLES, 0, n);
-        for (const k of ['a_pos', 'a_off', 'a_uv', 'a_col', 'a_mode']) gl.disableVertexAttribArray(l[k]);
+        if (this.vao) gl.bindVertexArray(null);
+        else for (const k of ['a_pos', 'a_off', 'a_uv', 'a_col', 'a_mode']) gl.disableVertexAttribArray(l[k]);
         tick();
       },
     };
-    // while something is drawn, the next frame is asked for at once (a phone: ~30 a second, to stay cool)
+    // Throttle pulse repaints cleanly (~25fps desktop, ~18fps mobile) and skip while hidden or actively panning/zooming (MapLibre already repaints those frames)
     function tick() {
+      if (document.hidden || !shown) return;
       if (CALM && cur && performance.now() / 1000 - t0 > 0.4) return;
-      if (!MOBILE) { map.triggerRepaint(); return; }
-      if (pending) return; pending = true;
-      setTimeout(() => { pending = false; map.triggerRepaint(); }, 33);
+      if (map.isMoving && map.isMoving()) return;
+      if (pendingTimer) return;
+      pendingTimer = setTimeout(() => {
+        pendingTimer = null;
+        if (!document.hidden && shown && !(map.isMoving && map.isMoving())) map.triggerRepaint();
+      }, MOBILE ? 55 : 40);
     }
     function set(s) {
       const now = performance.now() / 1000;

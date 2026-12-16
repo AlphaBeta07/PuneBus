@@ -429,8 +429,8 @@ const BUSMAP = (() => {
     if (!touch || apple || (mem >= 6 && cores >= 8)) return 'high';
     return 'mid';
   })();
-  // device pixels drawn per screen point: every one is GPU work. 1.25 on a basic phone, 1.75 on the rest, up to 2.5 where it can
-  const pixelRatio = () => Math.min(window.devicePixelRatio || 1, TIER === 'low' ? 1.25 : TIER === 'mid' ? 1.75 : 2.5);
+  const IS_TOUCH = matchMedia('(pointer: coarse)').matches;
+  const pixelRatio = () => Math.min(window.devicePixelRatio || 1, TIER === 'low' ? 1.0 : (IS_TOUCH ? (TIER === 'mid' ? 1.25 : 1.35) : (TIER === 'mid' ? 1.5 : 1.75)));
 
   return { BUS_SIZE, quietAttribution, busScale, lerp, hashColor, pinEl, fitPad, warm, dark, chrome, railHTML, dayShape, sunHours, hoursClock, json, TIER, pixelRatio };
 })();

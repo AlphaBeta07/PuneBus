@@ -880,8 +880,12 @@
         });
     }
     if (typeof MutationObserver !== 'undefined') {
+      let lastBodyLayoutKey = document.body.className.replace(/\bpb-map-busy\b/g, '').trim();
       layoutMutObs = new MutationObserver(muts => {
         if (muts.every(m => m.target === document.body && m.attributeName === 'class')) {
+          const nextKey = document.body.className.replace(/\bpb-map-busy\b/g, '').trim();
+          if (nextKey === lastBodyLayoutKey) return;
+          lastBodyLayoutKey = nextKey;
           scheduleLayoutSync();
         } else if (muts.some(m => m.target !== document.body)) {
           scheduleLayoutSync();

@@ -115,7 +115,7 @@
   function addLayers() {
     if (!map || !map.getStyle()) return;
     if (!map.getSource('traffic')) {
-      map.addSource('traffic', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+      map.addSource('traffic', { type: 'geojson', data: { type: 'FeatureCollection', features: [] }, maxzoom: 14, tolerance: 2.0, buffer: 16 });
     }
     const before = map.getLayer('live-gl-fx') ? 'live-gl-fx'
       : (map.getLayer('live-gl') ? 'live-gl'
@@ -123,14 +123,14 @@
     if (!map.getLayer('traffic-case')) {
       map.addLayer({
         id: 'traffic-case', type: 'line', source: 'traffic',
-        layout: { 'line-cap': 'round', 'line-join': 'round' },
+        layout: { 'line-cap': 'butt', 'line-join': 'miter' },
         paint: { 'line-color': '#ffffff', 'line-width': ['interpolate', ['linear'], ['zoom'], 10, 3.2, 14, 7.2, 17, 12], 'line-opacity': 0.9 },
       }, before);
     }
     if (!map.getLayer('traffic')) {
       map.addLayer({
         id: 'traffic', type: 'line', source: 'traffic',
-        layout: { 'line-cap': 'round', 'line-join': 'round' },
+        layout: { 'line-cap': 'butt', 'line-join': 'miter' },
         paint: { 'line-color': colourExpr(), 'line-width': ['interpolate', ['linear'], ['zoom'], 10, 2.0, 14, 4.6, 17, 8] },
       }, before);
     }
@@ -154,11 +154,22 @@
     }
   }
 
-  window.trafficAt = p => on && map.getLayer('traffic') && map.queryRenderedFeatures([[p.x - 4, p.y - 4], [p.x + 4, p.y + 4]], { layers: ['traffic'] }).length > 0;
+  window.trafficAt = p => {
+    if (!on || (map.isMoving && map.isMoving()) || !map.getLayer('traffic')) return false;
+    return map.queryRenderedFeatures([[p.x - 4, p.y - 4], [p.x + 4, p.y + 4]], { layers: ['traffic'] }).length > 0;
+  };
 
+  let pendingDraw = false;
   function draw() {
     paintCard();
     if (!on || !GEO || !SPD || !map.getSource('traffic')) return;
+    if ((map.isZooming && map.isZooming()) || (map.isMoving && map.isMoving())) {
+      if (!pendingDraw) {
+        pendingDraw = true;
+        map.once('moveend', () => { pendingDraw = false; draw(); });
+      }
+      return;
+    }
     const feats = [];
     for (const f of GEO.features) {
       const r = SPD.s[f.properties.k]; if (!r) continue;
@@ -184,7 +195,9 @@
     ['traffic', 'traffic-case'].forEach(id => map.getLayer(id) && map.setLayoutProperty(id, 'visibility', 'visible'));
     if (map.getLayer('routes')) map.setPaintProperty('routes', 'line-opacity', 0.20);
     paintCard();
-    const g = GEO ? Promise.resolve() : fetch(`data/seg_geo.json?v=${DATA_V}`).then(r => r.json()).then(j => { GEO = j; });
+    const g = GEO ? Promise.resolve() : fetch(`data/opt/seg_geo_map.json?v=${DATA_V}`)
+      .then(r => (r.ok ? r.json() : fetch(`data/seg_geo.json?v=${DATA_V}`).then(x => x.json())))
+      .then(j => { GEO = j; });
     Promise.all([g, loadSpeeds()]).then(draw);
     clearInterval(refreshT);
     refreshT = setInterval(loadSpeeds, 5 * 60000);

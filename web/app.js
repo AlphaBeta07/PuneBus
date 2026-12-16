@@ -24,6 +24,8 @@ const map = new maplibregl.Map({
   style: 'https://tiles.openfreemap.org/styles/positron',
   center: [73.84, 18.56], zoom: 10.8, maxZoom: 18, attributionControl: false,
   fadeDuration: 0,
+  cancelPendingTileRequestsWhileZooming: true,
+  refreshExpiredTiles: false,
   pixelRatio: BUSMAP.pixelRatio(),
 });
 window.map = map;
@@ -31,33 +33,36 @@ map.addControl(new maplibregl.AttributionControl({ compact: true, customAttribut
 BUSMAP.quietAttribution(map);
 map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'bottom-right');
 
-let ROUTE_IDX = {}, STOPS = null, terminiMarkers = [], selMarkers = [], selStopMarker = null;
+// Track active zoom/drag transitions so CSS compositor blurs and heavy secondary work suspend until motion settles
+let _busyT = 0;
+const _markBusy = () => {
+  if (_busyT) { clearTimeout(_busyT); _busyT = 0; }
+  document.body.classList.add('pb-map-busy');
+};
+const _clearBusy = () => {
+  if (map.isMoving() || map.isZooming()) return;
+  if (_busyT) clearTimeout(_busyT);
+  _busyT = setTimeout(() => {
+    _busyT = 0;
+    if (!map.isMoving() && !map.isZooming()) document.body.classList.remove('pb-map-busy');
+  }, 200);
+};
+map.on('movestart', _markBusy);
+map.on('zoomstart', _markBusy);
+map.on('moveend', _clearBusy);
+map.on('zoomend', _clearBusy);
+
+let ROUTE_IDX = {}, STOPS = null, STOPS_MAP_FC = null, terminiMarkers = [], selMarkers = [], selStopMarker = null;
 let TERMINI_FC = null;
-const TERMINI_VISIBLE = new Set();
 function renderTermini() {
-  if (!TERMINI_FC) return;
-  if (map.getZoom() < 11) { hideTermini(); return; }
-  const b = map.getBounds(), keep = new Set();
-  let made = 0;
-  for (const f of TERMINI_FC.features) {
-    const c = f.geometry.coordinates;
-    if (c[0] < b.getWest() || c[0] > b.getEast() || c[1] < b.getSouth() || c[1] > b.getNorth()) continue;
-    const key = c.join(',');
-    keep.add(key);
-    if (TERMINI_VISIBLE.has(key)) continue;
-    if (made >= 120) continue;               // cap DOM pins per view
-    made++;
-    TERMINI_VISIBLE.add(key);
-    const m = new maplibregl.Marker({ element: pinEl('#00454d', 0.85), anchor: 'bottom' }).setLngLat(c).addTo(map);
-    m.getElement().addEventListener('click', ev => { ev.stopPropagation(); openTerminus(f); });
-    terminiMarkers.push({ key, m });
+  if (TERMINI_FC && map.getSource('termini')) {
+    map.getSource('termini').setData(enabled.termini ? TERMINI_FC : { type: 'FeatureCollection', features: [] });
   }
-  terminiMarkers = terminiMarkers.filter(o => {
-    if (keep.has(o.key)) return true;
-    o.m.remove(); return false;
-  });
 }
-function hideTermini() { terminiMarkers.forEach(o => o.m.remove()); terminiMarkers = []; TERMINI_VISIBLE.clear(); }
+function hideTermini() {
+  terminiMarkers.forEach(o => o.m.remove()); terminiMarkers = [];
+  if (map.getSource('termini')) map.getSource('termini').setData({ type: 'FeatureCollection', features: [] });
+}
 let selectedRoute = null, dataReady = false;
 const enabled = { routes: true, labels: true, stops: true, metro: true, termini: true };
 
@@ -75,7 +80,57 @@ function orderedStops(name) {
   return out;
 }
 
-let METRO_FC = null, METRO_STATIONS_FC = null, STOP_SIDES_FC = null;
+let METRO_FC = null, METRO_STATIONS_FC = null, STOP_SIDES_FC = null, STOP_SIDES_MAP_FC = null, ROUTES_MAP_FC = null;
+let STOP_SIDES_GRID = null, _sidesSyncT = 0, _sidesShownCount = 0, _lastSidesKey = '';
+function buildStopSidesGrid(feats) {
+  const g = new Map();
+  const STEP = 0.02;
+  for (let i = 0; i < feats.length; i++) {
+    const c = feats[i].geometry && feats[i].geometry.coordinates;
+    if (!c) continue;
+    const gx = Math.floor(c[0] / STEP), gy = Math.floor(c[1] / STEP);
+    const k = gx + ',' + gy;
+    let bucket = g.get(k);
+    if (!bucket) { bucket = []; g.set(k, bucket); }
+    bucket.push(feats[i]);
+  }
+  return g;
+}
+function updateVisibleStopSides(force = false) {
+  const src = map.getSource('stop-sides');
+  if (!src || !STOP_SIDES_GRID) return;
+  const z = map.getZoom();
+  if (z < 14.6 || !enabled.stops) {
+    if (_sidesShownCount > 0) {
+      src.setData({ type: 'FeatureCollection', features: [] });
+      _sidesShownCount = 0;
+      _lastSidesKey = '';
+    }
+    return;
+  }
+  const b = map.getBounds();
+  const pad = 0.006;
+  const w = b.getWest() - pad, e = b.getEast() + pad, s = b.getSouth() - pad, n = b.getNorth() + pad;
+  const STEP = 0.02;
+  const gx0 = Math.floor(w / STEP), gx1 = Math.floor(e / STEP);
+  const gy0 = Math.floor(s / STEP), gy1 = Math.floor(n / STEP);
+  const key = `${gx0}:${gx1}:${gy0}:${gy1}`;
+  if (!force && key === _lastSidesKey && _sidesShownCount > 0) return;
+  _lastSidesKey = key;
+  const visible = [];
+  for (let gx = gx0; gx <= gx1; gx++) {
+    for (let gy = gy0; gy <= gy1; gy++) {
+      const bucket = STOP_SIDES_GRID.get(gx + ',' + gy);
+      if (!bucket) continue;
+      for (let i = 0; i < bucket.length; i++) {
+        const c = bucket[i].geometry.coordinates;
+        if (c[0] >= w && c[0] <= e && c[1] >= s && c[1] <= n) visible.push(bucket[i]);
+      }
+    }
+  }
+  _sidesShownCount = visible.length;
+  src.setData({ type: 'FeatureCollection', features: visible });
+}
 let dataBooted = false, interactionsBound = false, pendingCam = null;
 let activeSel = { kind: null, feats: [], many: false };
 let currentMapStyle = (() => {
@@ -257,12 +312,13 @@ map.on('style.load', () => {
   const isTransit = currentMapStyle === 'transit';
   const haloCol = isSat ? '#0f172a' : '#ffffff';
 
-  if (!map.getSource('routes')) map.addSource('routes', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
-  if (!map.getSource('metro')) map.addSource('metro', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
-  if (!map.getSource('metro-stations')) map.addSource('metro-stations', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
-  if (!map.getSource('stops')) map.addSource('stops', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
-  if (!map.getSource('stop-sides')) map.addSource('stop-sides', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
-  if (!map.getSource('sel')) map.addSource('sel', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+  if (!map.getSource('routes')) map.addSource('routes', { type: 'geojson', data: { type: 'FeatureCollection', features: [] }, maxzoom: 13, tolerance: 3.0, buffer: 8 });
+  if (!map.getSource('metro')) map.addSource('metro', { type: 'geojson', data: { type: 'FeatureCollection', features: [] }, maxzoom: 15, tolerance: 0.5, buffer: 24 });
+  if (!map.getSource('metro-stations')) map.addSource('metro-stations', { type: 'geojson', data: { type: 'FeatureCollection', features: [] }, maxzoom: 15 });
+  if (!map.getSource('stops')) map.addSource('stops', { type: 'geojson', data: { type: 'FeatureCollection', features: [] }, maxzoom: 15, tolerance: 0.5, buffer: 32, cluster: true, clusterMaxZoom: 13, clusterRadius: 42 });
+  if (!map.getSource('stop-sides')) map.addSource('stop-sides', { type: 'geojson', data: { type: 'FeatureCollection', features: [] }, maxzoom: 16, tolerance: 0.4, buffer: 16 });
+  if (!map.getSource('termini')) map.addSource('termini', { type: 'geojson', data: { type: 'FeatureCollection', features: [] }, maxzoom: 14, tolerance: 0.5, buffer: 16 });
+  if (!map.getSource('sel')) map.addSource('sel', { type: 'geojson', data: { type: 'FeatureCollection', features: [] }, maxzoom: 17, tolerance: 0.25 });
 
   if (!map.getLayer('metro-casing')) {
     map.addLayer({ id: 'metro-casing', type: 'line', source: 'metro',
@@ -299,7 +355,7 @@ map.on('style.load', () => {
   if (!map.getLayer('routes')) {
     map.addLayer({ id: 'routes', type: 'line', source: 'routes',
       filter: ['==', ['get', 'main'], 1],
-      layout: { 'line-cap': 'round', 'line-join': 'round' },
+      layout: { 'line-cap': 'butt', 'line-join': 'miter' },
       paint: { 'line-color': ['get', 'color'],
         'line-width': ['interpolate', ['linear'], ['zoom'], 10, isTransit ? 1.3 : 0.9, 13, isTransit ? 2.2 : 1.8, 15, isTransit ? 2.9 : 2.5, 17, 3.4],
         'line-opacity': defaultRoutesOpacity() } });
@@ -313,16 +369,47 @@ map.on('style.load', () => {
       paint: { 'line-color': ['get', 'color'], 'line-width': 4.5, 'line-opacity': 0.98 } });
   }
   if (!map.getLayer('route-labels')) {
-    map.addLayer({ id: 'route-labels', type: 'symbol', source: 'routes', minzoom: isTransit ? 12.6 : 13.2,
+    map.addLayer({ id: 'route-labels', type: 'symbol', source: 'routes', minzoom: isTransit ? 13.5 : 14.2,
       filter: ['==', ['get', 'main'], 1],
       layout: { 'symbol-placement': 'line', 'text-field': ['case', ['>', ['length', ['get', 'sn']], 14], ['concat', ['slice', ['get', 'sn'], 0, 13], '…'], ['get', 'sn']], 'text-size': 11,
-        'text-font': ['Noto Sans Bold'], 'symbol-spacing': 260, 'text-allow-overlap': false, 'text-padding': 6 },
+        'text-font': ['Noto Sans Bold'], 'symbol-spacing': 520, 'symbol-avoid-edges': true, 'text-allow-overlap': false, 'text-optional': true, 'text-padding': 14 },
       paint: { 'text-color': isSat ? '#f8fafc' : ['get', 'color'], 'text-halo-color': haloCol, 'text-halo-width': 1.8 } });
   }
+  if (!map.getLayer('stop-clusters')) {
+    map.addLayer({ id: 'stop-clusters', type: 'circle', source: 'stops', minzoom: isTransit ? 11.4 : 12, maxzoom: 13.8,
+      filter: ['has', 'point_count'],
+      paint: { 'circle-radius': ['step', ['get', 'point_count'], 9, 10, 12, 30, 15],
+        'circle-color': 'rgba(233, 30, 77, 0.86)', 'circle-stroke-color': '#fff', 'circle-stroke-width': 1.8 } });
+  }
+  if (!map.getLayer('stop-cluster-count')) {
+    map.addLayer({ id: 'stop-cluster-count', type: 'symbol', source: 'stops', minzoom: isTransit ? 11.4 : 12, maxzoom: 13.8,
+      filter: ['has', 'point_count'],
+      layout: { 'text-field': ['get', 'point_count_abbreviated'], 'text-size': 10.5, 'text-font': ['Noto Sans Bold'], 'text-allow-overlap': true, 'text-ignore-placement': true },
+      paint: { 'text-color': '#ffffff' } });
+  }
   if (!map.getLayer('stops')) {
-    map.addLayer({ id: 'stops', type: 'circle', source: 'stops', minzoom: isTransit ? 11.4 : 12, maxzoom: 15.5,
-      paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 12, isTransit ? 2.2 : 1.6, 14, 3.2, 16, 5],
-        'circle-color': '#E91E4D', 'circle-stroke-color': '#fff', 'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 12, 0.5, 15, 1.3] } });
+    map.addLayer({ id: 'stops', type: 'circle', source: 'stops', minzoom: isTransit ? 12.2 : 13.0, maxzoom: 15.5,
+      filter: ['!', ['has', 'point_count']],
+      paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 12.5, isTransit ? 2.4 : 1.9, 14, 3.2, 16, 5],
+        'circle-color': '#E91E4D', 'circle-stroke-color': '#fff', 'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 12.5, 0.6, 15, 1.3] } });
+  }
+  if (!map.hasImage('terminus-pin')) {
+    const W = 44, H = 54, cv = document.createElement('canvas');
+    cv.width = W; cv.height = H;
+    const g = cv.getContext('2d');
+    g.scale(W / 26, H / 32);
+    const p1 = new Path2D('M2.85 20.79a12.76 12.76 0 1 1 19.8 0l-.03.03c-.24.29-.49.57-.75.84l-9.12 10.19-9.12-10.2c-.26-.26-.51-.54-.75-.83l-.03-.03z');
+    g.fillStyle = '#fff'; g.fill(p1);
+    const p2 = new Path2D('M5.39 19.14a9.75 9.75 0 1 1 14.72 0l-7.36 8.9-7.36-8.9z');
+    g.fillStyle = '#00454d'; g.fill(p2);
+    const p3 = new Path2D('M17.5 8.52c-.15-.66-.6-.92-1.29-1.19-.66-.26-2.27-.57-3.46-.58-1.19 0-2.8.32-3.47.58-.68.26-1.13.53-1.27 1.19l-.51 3.67v5.05h.88v.79c0 .96 1.51.96 1.51 0v-.8h5.72v.8c0 .96 1.51.96 1.51 0v-.8H18v-5.05l-.51-3.66zm-6.91-.33h4.32c.43 0 .43.6 0 .6H10.6a.3.3 0 0 1 0-.59zm-1.46 7.47c-.4 0-.72-.3-.72-.69 0-.37.32-.67.71-.67.4 0 .73.3.73.67 0 .38-.33.68-.73.68h.01zm3.57-2.69H9.12c-.38 0-.46-.25-.42-.5l.4-2.66c.05-.33.17-.54.62-.54h6.04c.46 0 .57.21.63.54l.4 2.66c.04.25-.04.5-.41.5H12.7zm3.67 2.68c-.4 0-.73-.3-.73-.68 0-.37.33-.67.73-.67.4 0 .72.3.74.67 0 .38-.33.68-.73.68h-.01z');
+    g.fillStyle = '#fff'; g.fill(p3);
+    map.addImage('terminus-pin', g.getImageData(0, 0, W, H), { pixelRatio: 2 });
+  }
+  if (!map.getLayer('termini-pins')) {
+    map.addLayer({ id: 'termini-pins', type: 'symbol', source: 'termini', minzoom: 11.5,
+      layout: { 'icon-image': 'terminus-pin', 'icon-size': ['interpolate', ['linear'], ['zoom'], 11.5, 0.78, 15, 0.92],
+        'icon-anchor': 'bottom', 'icon-allow-overlap': true, 'icon-ignore-placement': true } });
   }
   if (!map.hasImage('stop-sq')) {
     const S = 44, cv = document.createElement('canvas'); cv.width = cv.height = S;
@@ -372,11 +459,12 @@ map.on('style.load', () => {
   }
 
   // Re-populate GeoJSON sources immediately from cached memory when switching styles
-  if (ROUTES_SHOWN && map.getSource('routes')) map.getSource('routes').setData(ROUTES_SHOWN);
+  if (ROUTES_MAP_FC && map.getSource('routes')) map.getSource('routes').setData(ROUTES_MAP_FC);
   if (METRO_FC && map.getSource('metro')) map.getSource('metro').setData(METRO_FC);
   if (METRO_STATIONS_FC && map.getSource('metro-stations')) map.getSource('metro-stations').setData(METRO_STATIONS_FC);
-  if (STOPS && map.getSource('stops')) map.getSource('stops').setData(STOPS);
-  if (STOP_SIDES_FC && map.getSource('stop-sides')) map.getSource('stop-sides').setData(STOP_SIDES_FC);
+  if (STOPS_MAP_FC && map.getSource('stops')) map.getSource('stops').setData(STOPS_MAP_FC);
+  if (STOP_SIDES_GRID && map.getSource('stop-sides')) updateVisibleStopSides(true);
+  if (TERMINI_FC && map.getSource('termini')) map.getSource('termini').setData(TERMINI_FC);
 
   // Restore active selection (route / stop / terminus fan)
   if (selectedRoute && ROUTE_IDX[selectedRoute] && map.getSource('sel')) {
@@ -396,17 +484,22 @@ map.on('style.load', () => {
   }
 
   // Re-apply user layer visibility toggles
-  const LAYER_IDS_LOCAL = { routes: ['routes'], labels: ['route-labels'], stops: ['stops', 'stop-icons', 'stop-labels'], metro: ['metro-casing', 'metro', 'metro-stations', 'metro-labels'], termini: [] };
+  const LAYER_IDS_LOCAL = { routes: ['routes'], labels: ['route-labels'], stops: ['stop-clusters', 'stop-cluster-count', 'stops', 'stop-icons', 'stop-labels'], metro: ['metro-casing', 'metro', 'metro-stations', 'metro-labels'], termini: ['termini-pins'] };
   Object.entries(enabled).forEach(([key, onVal]) => {
-    if (key === 'termini') return;
     (LAYER_IDS_LOCAL[key] || []).forEach(id => map.getLayer(id) && map.setLayoutProperty(id, 'visibility', onVal ? 'visible' : 'none'));
   });
 
   if (!interactionsBound) {
     interactionsBound = true;
-    const ptr = id => { map.on('mouseenter', id, () => map.getCanvas().style.cursor = 'pointer'); map.on('mouseleave', id, () => map.getCanvas().style.cursor = ''); };
+    const ptr = id => { map.on('mouseenter', id, () => { if (!map.isMoving()) map.getCanvas().style.cursor = 'pointer'; }); map.on('mouseleave', id, () => { map.getCanvas().style.cursor = ''; }); };
     const underBus = e => (window.liveBusAt && window.liveBusAt(e.point)) || (window.trafficAt && window.trafficAt(e.point));
     const REACH = matchMedia('(pointer: coarse)').matches ? 18 : 10;
+    const resolveStop = f => {
+      const p = f && f.properties;
+      if (p && p._si != null && STOP_SIDES_FC && STOP_SIDES_FC.features[p._si]) return STOP_SIDES_FC.features[p._si];
+      if (p && p._i != null && STOPS && STOPS.features[p._i]) return STOPS.features[p._i];
+      return f;
+    };
     const stopNear = p => {
       const ids = ['stops', 'stop-icons'].filter(id => map.getLayer(id));
       if (!ids.length) return null;
@@ -416,12 +509,29 @@ map.on('style.load', () => {
         const q = map.project(f.geometry.coordinates), d = Math.hypot(q.x - p.x, q.y - p.y);
         if (d < bd) { bd = d; best = f; }
       }
-      return best;
+      return best ? resolveStop(best) : null;
     };
+    map.on('click', 'stop-clusters', e => {
+      const fs = map.queryRenderedFeatures(e.point, { layers: ['stop-clusters'] });
+      if (!fs.length) return;
+      const cid = fs[0].properties.cluster_id, src = map.getSource('stops');
+      if (src && src.getClusterExpansionZoom) {
+        src.getClusterExpansionZoom(cid).then(z => {
+          map.easeTo({ center: fs[0].geometry.coordinates, zoom: Math.max(z, 13.2), duration: 450 });
+        }).catch(() => {});
+      }
+    });
+    map.on('click', 'termini-pins', e => {
+      if (underBus(e)) return;
+      const f = e.features && e.features[0];
+      if (f) openTerminus(f);
+    });
     map.on('click', e => { if (underBus(e)) return; const f = stopNear(e.point); if (f) openStop(f); });
-    ptr('stops'); ptr('stop-icons');
+    ptr('stops'); ptr('stop-icons'); ptr('stop-clusters'); ptr('termini-pins');
     map.on('click', e => {
       if (underBus(e) || stopNear(e.point)) return;
+      if (map.getLayer('termini-pins') && map.queryRenderedFeatures(e.point, { layers: ['termini-pins'] }).length) return;
+      if (map.getLayer('stop-clusters') && map.queryRenderedFeatures(e.point, { layers: ['stop-clusters'] }).length) return;
       const ms = map.getLayer('metro-stations')
         ? map.queryRenderedFeatures([[e.point.x - 10, e.point.y - 10], [e.point.x + 10, e.point.y + 10]], { layers: ['metro-stations'] })[0]
         : null;
@@ -443,14 +553,35 @@ map.on('style.load', () => {
     });
     ptr('metro-stations'); ptr('routes'); ptr('route-labels');
     let sidesAsked = false;
-    const sides = () => {
-      if (sidesAsked || map.getZoom() < 15) return;
-      sidesAsked = true;
-      fetch(`data/bus_stop_sides.geojson?v=${DATA_V}s1`).then(r => r.ok ? r.json() : null).then(fc => {
-        if (fc) { STOP_SIDES_FC = fc; if (map.getSource('stop-sides')) map.getSource('stop-sides').setData(fc); }
-      }).catch(() => { sidesAsked = false; });
+    const scheduleSides = () => {
+      if (_sidesSyncT) clearTimeout(_sidesSyncT);
+      _sidesSyncT = setTimeout(() => {
+        _sidesSyncT = 0;
+        if (map.isMoving() || map.isZooming()) return;
+        if (STOP_SIDES_GRID) {
+          updateVisibleStopSides();
+          return;
+        }
+        if (sidesAsked || map.getZoom() < 14.8) return;
+        sidesAsked = true;
+        fetch(`data/opt/bus_stop_sides_map.geojson?v=${DATA_V}s1`)
+          .then(r => (r.ok ? r.json() : fetch(`data/bus_stop_sides.geojson?v=${DATA_V}s1`).then(x => x.ok ? x.json() : null)))
+          .then(fc => {
+            if (!fc || !Array.isArray(fc.features)) return;
+            STOP_SIDES_FC = fc;
+            const slim = fc.features.map((f, i) => ({
+              type: 'Feature',
+              geometry: f.geometry,
+              properties: { _si: i, 'Stop Name': (f.properties && f.properties['Stop Name']) || '' },
+            }));
+            STOP_SIDES_MAP_FC = { type: 'FeatureCollection', features: slim };
+            STOP_SIDES_GRID = buildStopSidesGrid(slim);
+            if (!map.isMoving() && !map.isZooming()) updateVisibleStopSides(true);
+            else map.once('moveend', () => updateVisibleStopSides(true));
+          }).catch(() => { sidesAsked = false; });
+      }, 360);
     };
-    map.on('zoomend', sides); map.once('idle', sides);
+    map.on('moveend', scheduleSides); map.once('idle', scheduleSides);
   }
 
   if (!dataBooted) {
@@ -472,57 +603,73 @@ map.on('style.load', () => {
 const LOWEND = (navigator.deviceMemory || 4) <= 2 || !!(navigator.connection || {}).saveData;
 let ROUTES_SHOWN = null, ROUTES_FULL = null, routesFullDone = false;
 function routesLite() {
-  return dataJoin('routes_lite.geojson').then(fc => {
-    if (!(fc && fc.features && fc.features.length)) { routesFullDone = true; return dataJoin('pmpml_routes.geojson'); }
-    map.once('idle', () => setTimeout(() => { if (!LOWEND) routesFull(); }, 1200));
-    map.on('zoomend', () => { if (map.getZoom() >= 14) routesFull(); });
-    return fc;
+  return Promise.all([
+    fetch(`data/opt/routes_map.geojson?v=${DATA_V}`).then(r => (r.ok ? r.json() : null)).catch(() => null),
+    fetch(`data/opt/routes_meta.json?v=${DATA_V}`).then(r => (r.ok ? r.json() : null)).catch(() => null),
+  ]).then(([mapFc, metaRows]) => {
+    if (mapFc && Array.isArray(mapFc.features) && mapFc.features.length && Array.isArray(metaRows) && metaRows.length) {
+      const byCode = new Map(mapFc.features.map(f => [String(f.properties && f.properties.code), f]));
+      const merged = metaRows.map(m => {
+        const mf = byCode.get(String(m.code));
+        return {
+          type: 'Feature',
+          properties: m,
+          geometry: mf ? mf.geometry : { type: 'LineString', coordinates: [] },
+        };
+      });
+      ROUTES_MAP_FC = mapFc;
+      return { type: 'FeatureCollection', features: merged };
+    }
+    return dataJoin('routes_lite.geojson').then(fc => {
+      if (!(fc && fc.features && fc.features.length)) { routesFullDone = true; return dataJoin('pmpml_routes.geojson'); }
+      return fc;
+    });
   });
 }
 function routesFull() {
   if (routesFullDone) return Promise.resolve();
-  return ROUTES_FULL || (ROUTES_FULL = dataJoin('pmpml_routes.geojson').then(full => {
-    if (!full || !full.features || !ROUTES_SHOWN) return;
-    const key = p => (p.route_name || '') + '|' + (p.code || '');
-    const shown = new Map(ROUTES_SHOWN.features.map(f => [key(f.properties), f]));
-    for (const f of full.features) {
-      const s = shown.get(key(f.properties));
-      if (s) s.geometry = f.geometry;
-      else ROUTES_SHOWN.features.push(f);         // published after the lite file was made: drawn, if not yet searchable
-    }
-    routesFullDone = true;
-    Object.values(ROUTE_IDX).forEach(e => e.feats && e.feats[0] && useWorking(e, e.feats[0]));
-    if (map.getSource('routes')) map.getSource('routes').setData(ROUTES_SHOWN);
-    if (selectedRoute && ROUTE_IDX[selectedRoute] && map.getSource('sel')) map.getSource('sel').setData({ type: 'FeatureCollection', features: ROUTE_IDX[selectedRoute].feats });
-    document.dispatchEvent(new Event('routes-full'));
-  }));
+  return ROUTES_FULL || (ROUTES_FULL = fetch(`data/opt/routes_all_map.geojson?v=${DATA_V}`)
+    .then(r => (r.ok ? r.json() : dataJoin('pmpml_routes.geojson')))
+    .catch(() => dataJoin('pmpml_routes.geojson'))
+    .then(full => {
+      if (!full || !full.features || !ROUTES_SHOWN) return;
+      const key = p => (p.route_name || '') + '|' + (p.code || '');
+      const shown = new Map(ROUTES_SHOWN.features.map(f => [key(f.properties), f]));
+      for (const f of full.features) {
+        const s = shown.get(key(f.properties));
+        if (s) s.geometry = f.geometry;
+        else ROUTES_SHOWN.features.push(f);
+      }
+      routesFullDone = true;
+      Object.values(ROUTE_IDX).forEach(e => e.feats && e.feats[0] && useWorking(e, e.feats[0]));
+      // Keep MapLibre 'routes' source on slim main==1 geometries; update 'sel' if user selected a route.
+      if (selectedRoute && ROUTE_IDX[selectedRoute] && map.getSource('sel')) {
+        map.getSource('sel').setData({ type: 'FeatureCollection', features: ROUTE_IDX[selectedRoute].feats });
+      }
+      document.dispatchEvent(new Event('routes-full'));
+    }));
 }
 
 /* ── load + index data ── */
 function loadData() {
   routesLite().then(fc => {
     ROUTES_SHOWN = fc;
-    /* One entry per SERVICE NUMBER, not per working.
-       CUMTA publishes scheduled workings, not routes: 4,283 workings under only
-       1,099 service numbers. 18A alone has 16 — both directions of the full
-       Royapuram–Kilambakkam run plus short-turns to Tambaram West, Keelkattalai,
-       Saidapet, Cement Road and Vallalar Nagar, between 1 and 34 trips a day.
-       Listing those as sixteen "routes" is wrong; Moovit shows one 18A. So group
-       by `sn` and keep the workings inside. */
+    const mainFeats = [];
     fc.features.forEach(f => {
       const p = f.properties, sn = p.sn || p.route_name; if (!sn) return;
       p.color = hashColor(sn);
       const e = ROUTE_IDX[sn] || (ROUTE_IDX[sn] = { name: sn, sn, category: p.category, color: p.color, coords: [], feats: [], works: [] });
       e.works.push(f);
-      const g = f.geometry; const cs = g.type === 'MultiLineString' ? g.coordinates.flat() : g.coordinates;
-      e.coords.push(...cs);
+      const g = f.geometry; const cs = g && g.coordinates ? (g.type === 'MultiLineString' ? g.coordinates.flat() : g.coordinates) : [];
+      if (cs.length) e.coords.push(...cs);
+      if (p.main === 1 && cs.length) {
+        mainFeats.push({
+          type: 'Feature',
+          geometry: g,
+          properties: { sn: p.sn || sn, route_name: p.route_name, code: p.code, color: p.color, main: 1 },
+        });
+      }
     });
-    /* Show exactly ONE working at a time.
-       Drawing a working together with its return leg looks like the route loops:
-       21G's two directions are 49.0 km and 43.9 km, so 5 km of them runs on
-       different streets, and superimposed that reads as knots around the
-       terminus rather than an out-and-back. The card lists every working and
-       switches between them, which is also how busrouter.sg does it. */
     Object.values(ROUTE_IDX).forEach(e => {
       e.works.sort((a, b) => (b.properties.nstops || 0) - (a.properties.nstops || 0)
                           || (b.properties.trips || 0) - (a.properties.trips || 0));
@@ -530,20 +677,44 @@ function loadData() {
       useWorking(e, e.works[0]);
       e.works[0].properties.main = 1;
     });
-    map.getSource('routes').setData(fc);
+    if (ROUTES_MAP_FC && ROUTES_MAP_FC.features) {
+      ROUTES_MAP_FC.features.forEach(f => {
+        const p = f.properties;
+        p.color = hashColor(p.sn || p.route_name);
+      });
+    } else {
+      ROUTES_MAP_FC = { type: 'FeatureCollection', features: mainFeats };
+    }
+    map.getSource('routes').setData(ROUTES_MAP_FC);
     animateRouteReveal();
     document.dispatchEvent(new Event('routes-ready'));
   });
   fetch(`${DATA}/metro_lines.geojson?v=${DATA_V}`).then(r => r.json()).then(fc => { METRO_FC = fc; if (map.getSource('metro')) map.getSource('metro').setData(fc); });
   fetch(`${DATA}/metro_stations.geojson?v=${DATA_V}`).then(r => r.json()).then(fc => { METRO_STATIONS_FC = fc; if (map.getSource('metro-stations')) map.getSource('metro-stations').setData(fc); }).catch(() => {});
   dataJoin('bus_termini.geojson').then(fc => {
-    TERMINI_FC = fc;                          // lazy viewport-based pin rendering
-    map.on('moveend', renderTermini);
+    TERMINI_FC = fc;
     renderTermini();
   });
-  dataJoin('bus_stops.geojson').then(fc => {
-    STOPS = fc; map.getSource('stops').setData(fc); dataReady = true; $('loading').classList.add('done');
-  });
+  fetch(`data/opt/bus_stops_map.geojson?v=${DATA_V}`)
+    .then(r => (r.ok ? r.json() : dataJoin('bus_stops.geojson')))
+    .then(fc => {
+      STOPS = fc;
+      STOPS_MAP_FC = {
+        type: 'FeatureCollection',
+        features: (fc.features || []).map((f, i) => ({
+          type: 'Feature',
+          geometry: f.geometry,
+          properties: { _i: i, 'Stop Name': (f.properties && f.properties['Stop Name']) || '' },
+        })),
+      };
+      map.getSource('stops').setData(STOPS_MAP_FC);
+      dataReady = true;
+      const ld = $('loading');
+      if (ld) {
+        ld.classList.add('done');
+        setTimeout(() => { if (ld.classList.contains('done')) ld.style.display = 'none'; }, 380);
+      }
+    });
 }
 
 /* Point a service at one of its workings: the drawn feature, the coordinates
@@ -963,6 +1134,7 @@ window.__PUNE_APP__ = {
   setMapStyle,
   defaultRoutesOpacity,
   replayRouteReveal: animateRouteReveal,
+  ensureFullRoutes: routesFull,
   selectRoute: (...a) => selectRoute(...a),
   openStop: (...a) => openStop(...a),
   clearSelection: (...a) => clearSelection(...a),
@@ -980,10 +1152,9 @@ addEventListener('resize', () => { try { map.resize(); } catch (e) {} });
 
 /* ── layer toggles ── */
 const lm = $('layer-menu');
-const LAYER_IDS = { routes: ['routes'], labels: ['route-labels'], stops: ['stops', 'stop-icons', 'stop-labels'], metro: ['metro-casing', 'metro', 'metro-stations', 'metro-labels'], termini: [] };
+const LAYER_IDS = { routes: ['routes'], labels: ['route-labels'], stops: ['stop-clusters', 'stop-cluster-count', 'stops', 'stop-icons', 'stop-labels'], metro: ['metro-casing', 'metro', 'metro-stations', 'metro-labels'], termini: ['termini-pins'] };
 lm.querySelectorAll('button[data-lyr]').forEach(b => b.addEventListener('click', () => {
   const key = b.dataset.lyr; const on = b.classList.toggle('on'); enabled[key] = on;
-  if (key === 'termini') { terminiMarkers.forEach(o => o.m.getElement().style.display = on ? '' : 'none'); return; }
   LAYER_IDS[key].forEach(id => map.getLayer(id) && map.setLayoutProperty(id, 'visibility', on ? 'visible' : 'none'));
 }));
 

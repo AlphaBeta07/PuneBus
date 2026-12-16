@@ -262,14 +262,15 @@ const BUSISO = (() => {
   /* Atlas for the WebGL layer: cells of CW x CH logical px at `scale`, keyed
      `${livery}:${dir}:${crowd}` (dir 0..15 = heading dir*22.5° from screen-up),
      plus 'glow' and 'snow'. Returns {canvas, uv, cell: [CW, CH], anchor: [AX, AY]}. */
-  function atlas(scale = 1.25, maxW = 4096) {
+  function atlas(scale = 1.25, maxW = 4096, opts = {}) {
     const keys = Object.keys(BUSART.L), cw = Math.round(CW * scale), ch = Math.round(CH * scale);
-    const cols = Math.floor(maxW / cw), n = keys.length * 16 * 3 + 7, rows = Math.ceil(n / cols);
+    const crowds = Array.isArray(opts.crowds) && opts.crowds.length ? opts.crowds : [0, 1, 2];
+    const cols = Math.floor(maxW / cw), n = keys.length * 16 * crowds.length + 7, rows = Math.ceil(n / cols);
     const c = document.createElement('canvas'); c.width = cols * cw; c.height = rows * ch;
     const g = c.getContext('2d'), uv = {};
     let i = 0;
     const cell = key => { const x = (i % cols) * cw, y = Math.floor(i / cols) * ch; i++; uv[key] = [x / c.width, y / c.height, (x + cw) / c.width, (y + ch) / c.height]; return [x, y]; };
-    for (const lv of keys) for (let crowd = 0; crowd < 3; crowd++) {
+    for (const lv of keys) for (const crowd of crowds) {
       const T = textures(lv, crowd);
       for (let d = 0; d < 16; d++) {
         const [x, y] = cell(`${lv}:${d}:${crowd}`);

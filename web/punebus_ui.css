@@ -2226,6 +2226,41 @@ body.bm-dark .pb-xfer-banner { color: #FCD34D; }
   text-overflow: ellipsis;
 }
 
+body.pb-map-busy .pb-header,
+body.pb-map-busy #pb-header,
+body.pb-map-busy #pb-bnav,
+body.pb-map-busy #card,
+body.pb-map-busy #panel,
+body.pb-map-busy #live-pill,
+body.pb-map-busy #lv-strip .key,
+body.pb-map-busy #lv-strip .lv-drop,
+body.pb-map-busy #traffic-card,
+body.pb-map-busy .pb-ac-list {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+@media (pointer: coarse), (max-width: 899px) {
+  #pb-header, #pb-bnav, #card, #live-pill, #traffic-card, #lv-strip .key {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    background: rgba(255, 255, 255, 0.94);
+  }
+  body.bm-dark #pb-header,
+  body.bm-dark #pb-bnav,
+  body.bm-dark #card,
+  body.bm-dark #live-pill,
+  body.bm-dark #traffic-card,
+  body.bm-dark #lv-strip .key {
+    background: rgba(22, 26, 36, 0.94);
+  }
+}
+
+body.pb-map-busy #live-pill .dot,
+body.pb-map-busy #live-pill .dot::after {
+  animation-play-state: paused !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     transition-duration: 0.01ms !important;
